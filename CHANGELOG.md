@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.4.1 — Result Screen Fit (2027-01-02)
+
+Real-phone playtest showed the result screen still overflowed phone landscape — the rank card and standings pushed the buttons off-screen. Root cause was percentage max-height overflow; fixed properly.
+
+- 📱 **Fits phone landscape** — the whole result screen now fits without scrolling on a phone in landscape
+- 🏅 **Compact rank card** — inline RP breakdown in one tight card
+- 📊 **Compact stats** — kills/deaths/accuracy/ranked in a slim row
+- 🏆 **Top-5 standings** — only the top 5 shown, no long list pushing buttons away
+- ↔️ **Two-column landscape** — rank + stats on the left, standings on the right
+- 🔘 **Fixed footer buttons** — Next Match / Quit to Lobby always visible, never covered, no scroll needed
+- 🖥 **Desktop compact too** — same tighter result screen on Windows
+
+### Notes
+- Rank Points/profile still live for the session only (no account backend yet)
+- Real-phone feel still needs playtest confirmation per device
+
 ## v2.4.0 — Mobile Fix (2027-01-02)
 
 Found by playtesting on a real phone (Windows was smooth, mobile was hard) and fixed. No new content; desktop unchanged.

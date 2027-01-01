@@ -1,17 +1,17 @@
-# Bangla War v2.4.0 — Release Notes
+# Bangla War v2.4.1 — Release Notes
 
 **Play now:** https://kobitalha.github.io/Bangla-War/
 **Date:** 2027-01-02
 
-তোমার শহর, তোমার যুদ্ধ — v2.4.0 is the Mobile Fix release. Playtesting showed Windows was smooth but phone play was hard: sensitivity felt low, aiming was a fight, and the rank-up message covered the Next / Quit buttons. This release fixes mobile properly. No new maps or guns; desktop is unchanged.
+তোমার শহর, তোমার যুদ্ধ — v2.4.1 is the Result Screen Fit release. After the v2.4.0 mobile fix, a real-phone playtest showed the end-of-match result screen still overflowed phone landscape: the big rank card and standings list pushed Next Match / Quit to Lobby off-screen. Root cause was percentage max-height overflow. This release makes the result screen fit properly.
 
 ## What's fixed
-1. **Rank-up card** — the promotion message is now a small top-corner card and never covers the Next / Exit / Quit to Lobby buttons, on mobile landscape or desktop.
-2. **Result & pause screens** — scrollable on mobile landscape, with action buttons fixed and always reachable.
-3. **Sensitivity** — touch look defaults to 135% and there is a sensitivity slider in the lobby.
-4. **Aim assist** — gentle snap/slowdown near enemies, bigger FIRE/AIM buttons, and a floating joystick that starts where your thumb lands.
-5. **Gyro aim** — optional toggle, off by default.
-6. **Smoothness** — auto graphics step-down on frame drops, compact landscape HUD, clearer hit markers/damage numbers, slightly fairer bots on touch.
+1. **Fits phone landscape** — the whole result screen fits a phone in landscape with no scrolling.
+2. **Compact rank card** — promotion and RP breakdown inline in one tight card.
+3. **Compact stats + top-5 standings** — slim stats row and only the top 5 players listed.
+4. **Two-column landscape layout** — rank + stats on the left, standings on the right.
+5. **Fixed footer** — Next Match / Quit to Lobby always visible and reachable.
+6. **Desktop compact too** — the same tighter result screen on Windows.
 
 ## Known limits
 - Rank Points and profile live for the session only (no account backend yet).
