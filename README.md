@@ -8,7 +8,7 @@
 - **Mirpur Circle** — roundabout, red BRTC double-decker, CNG, rickshaw, metro rail, foot overbridge, Bangla signboards
 - **Hatirjheel** — bridge, lake, arch, boat, skyline
 - **Puran Dhaka** — narrow alleys, tea stalls, launch ghat, minaret
-- **Cox's Bazar** — Sugandha Beach, sea, palm trees, umbrellas, lifeguard tower, boats, hotels *(new in v2.0.0)*
+- **Cox's Bazar** — Sugandha Beach, sea, palm trees, umbrellas, lifeguard tower, boats, hotels
 
 ## Weapons
 - 🐅 **Royal Bengal** — assault rifle, tiger-stripe skin, claw-mark kill effect
@@ -16,6 +16,7 @@
 - 🌸 **Shapla** — SMG
 
 ## Features
+- 🎮 **Three-way controls (v2.1.0)** — Desktop (WASD + mouse, pointer lock), game controller (sticks, triggers, vibration), and mobile landscape (fullscreen + landscape lock, rotate prompt in portrait)
 - 👥 **Multiplayer** — 4v5 Squad Team Deathmatch with squad bots, plus real WebRTC peer-to-peer rooms: create a room, share the code, and position/shots/chat sync with your friend — no server needed
 - 🎙 **Voice chat** — mic on/off, mute, **V** push-to-talk, mic level meter
 - 💥 **Physics** — explosive barrels with chain explosions, knockable crates, rolling beach ball, gravity and bounce
@@ -30,12 +31,12 @@
 - Ambient city sound, Auto/High/Low graphics, FPS meter, fullscreen
 
 ## Controls
-See [docs/CONTROLS.md](docs/CONTROLS.md). PC: WASD + mouse. Phone: joystick + drag look + FIRE/AIM/JUMP/RELOAD buttons.
+See [docs/CONTROLS.md](docs/CONTROLS.md). PC: WASD + mouse. Controller: sticks + RT/LT. Phone: landscape joystick + drag look + FIRE/AIM/JUMP/RELOAD buttons.
 
 ## Tech
-Single-file build: HTML/CSS/JavaScript + [Three.js](https://threejs.org/) (WebGL/WebGPU), WebRTC for peer-to-peer multiplayer and voice. The whole game ships as `index.html` — no build step, hosted on GitHub Pages.
+Single-file build: HTML/CSS/JavaScript + [Three.js](https://threejs.org/) (WebGL/WebGPU), WebRTC for peer-to-peer multiplayer and voice, Gamepad API for controllers. The whole game ships as `index.html` — no build step, hosted on GitHub Pages.
 
 ## Release notes
-See [CHANGELOG.md](CHANGELOG.md) — latest: **v2.0.0**.
+See [CHANGELOG.md](CHANGELOG.md) and [RELEASE_NOTES.md](RELEASE_NOTES.md) — latest: **v2.1.0**.
 
 Made by [KobiTalha](https://github.com/KobiTalha).
