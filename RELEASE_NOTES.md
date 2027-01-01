@@ -1,16 +1,16 @@
-# Bangla War v2.3.0 — Release Notes
+# Bangla War v2.3.1 — Release Notes
 
 **Play now:** https://kobitalha.github.io/Bangla-War/
 **Date:** 2027-01-01
 
-তোমার শহর, তোমার যুদ্ধ — v2.3.0 brings a proper ranked ladder and a big 3D modelling upgrade. Same browser FPS, no download.
+তোমার শহর, তোমার যুদ্ধ — v2.3.1 is a playtest bugfix release. The game was played end-to-end (lobby → match → pause → rematch), bugs were found and fixed. No new content; everything from v2.3.0 (ranked system, 3D models, HDR graphics) is still here, just smoother.
 
-## What's new
-1. **Season 1 Dhaka Ranked** — PUBG/CODM-style tiers: Rookie (Bronze) → Veteran (Silver) → Elite (Gold) → Pro (Platinum) → Master (Diamond) → Grandmaster (Crown) → Legendary (Ace) → Conqueror, each tier split into V→I divisions.
-2. **Rank Points & ladder** — lobby rank strip, full Ranked Ladder overlay, end-of-match RP breakdown (win/kills/headshots/MVP/streak/accuracy), promotion banner, rank protection and win-streak bonus. Rank emblems appear in the HUD, leaderboard and profile.
-3. **Soldier & view-gun models** — camo soldier with articulated arms and helmet/NVG/radio/chest-rig kit; detailed view-gun with rails, red-dot, sling and camo sleeves.
-4. **World model detail** — bus/CNG/rickshaw mirrors, grille, cage, spokes, mudguards; building parapets/shopfronts/rooftop dishes, solar panels and railings; branched layered trees, detailed wheels and contact shadows.
-5. **Graphics polish** — 512px textures, camera-tracking crisp shadows, sky haze + sun halo, aerial-perspective fog and sharpening over the existing HDR bloom/SSAO/PBR pipeline.
+## What's fixed
+1. **Rematch freeze** — Play used to rebuild the whole map and freeze; same-map rematch now only resets props/health/bots, and GPU memory leaks between matches are closed.
+2. **Touch & mouse** — multi-touch no longer yanks the camera, and click-to-lock no longer fires a shot.
+3. **Pause behaviour** — Esc (leaving pointer lock) auto-pauses; bots no longer shoot behind the portrait rotate prompt.
+4. **Fair fights** — bots re-check line of sight per shot (no through-wall burst hits), and you get 1s spawn protection.
+5. **Stability** — low-FPS phones no longer run in slow-motion, stale airstrike/reload timers can't leak into the next match, and Enter on a focused Play button can't restart a match.
 
 ## Known limits
 - Rank Points and profile live for the session only (no account backend yet).
