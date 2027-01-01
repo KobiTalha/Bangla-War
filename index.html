@@ -384,6 +384,104 @@ body.has-pad #padHud{display:block}
   .play-row{margin-top:8px}
   #playBtn{min-height:52px;font-size:26px;padding:9px 10px}
 }
+
+/* ---------- v6: RANKED system (PUBG / CODM style) ---------- */
+#rankStrip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:#f2f5f0;
+  background:linear-gradient(100deg,rgba(10,22,17,.92),rgba(24,20,8,.88) 62%,rgba(40,10,16,.9));
+  border:1px solid rgba(255,215,94,.55);padding:9px 14px 9px 11px;backdrop-filter:blur(9px);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+#rankStrip:active{transform:translateY(1px)}
+.rank-emblem{--rc:#c47b4a;--rc2:#7a3f1d;position:relative;flex:0 0 auto;width:58px;height:64px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background:linear-gradient(165deg,#fff8 0%,transparent 34%),linear-gradient(180deg,var(--rc),var(--rc2));
+  clip-path:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%);
+  color:#10130d;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.rank-emblem .ri{font-size:25px;line-height:1;font-weight:800}
+.rank-emblem .rd{font-family:"Barlow Condensed";font-size:14px;font-weight:800;letter-spacing:.08em;line-height:1.05}
+.rank-emblem.sm{width:34px;height:38px}.rank-emblem.sm .ri{font-size:15px}.rank-emblem.sm .rd{font-size:9.5px}
+.rank-emblem.xs{width:24px;height:27px;vertical-align:-7px;display:inline-flex;margin-right:5px}
+.rank-emblem.xs .ri{font-size:11px}.rank-emblem.xs .rd{display:none}
+#rankStrip .rk-main{flex:1;min-width:0;display:block;text-align:left}
+#rankStrip .rk-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#rankStrip .rk-season{font-family:"Barlow Condensed";font-weight:800;letter-spacing:.2em;font-size:12px;color:#ffd75e}
+#rankTierName{font-family:"Barlow Condensed";font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:.05em;line-height:1;text-transform:uppercase}
+#rankMeta{font-size:13px;color:#cfe0d2;font-weight:600}
+#rankBar,.rank-bar{display:block;width:100%;height:10px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.32);margin-top:6px;position:relative;overflow:hidden}
+#rankBarFill{height:100%;width:0%;background:linear-gradient(90deg,#00a86b,#ffd75e,#f42a41);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#rankBar .segline,.rank-bar .segline{position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.55)}
+#rankStrip .rk-side{text-align:right;flex:0 0 auto}
+#rankRp{font-family:"Barlow Condensed";font-size:30px;font-weight:800;line-height:1;color:#ffd75e}
+#rankStrip .rk-side small{display:block;font-size:11px;letter-spacing:.14em;color:#a9c4b2;font-weight:700}
+#rankProt{font-size:12.5px;font-weight:700;color:#8fd8ff;margin-top:3px}
+#rankStrip .rk-open{font-family:"Barlow Condensed";font-weight:800;letter-spacing:.1em;color:#0b1110;background:#ffd75e;padding:7px 10px;font-size:14px}
+.ladder{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.ladder-row{display:flex;align-items:center;gap:12px;padding:7px 11px 7px 8px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.12);opacity:.62}
+.ladder-row.unlocked{opacity:1}
+.ladder-row.current{border-color:#ffd75e;background:rgba(255,215,94,.12);box-shadow:0 0 0 1px rgba(255,215,94,.35)}
+.ladder-row .lr-name{font-family:"Barlow Condensed";font-size:21px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+.ladder-row .lr-sub{font-size:12.5px;color:#b9cec0}
+.ladder-row .lr-divs{margin-left:auto;text-align:right;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.08em;font-size:14px;color:#d8e8dc}
+.ladder-row .lr-divs .dot{display:inline-block;width:11px;height:11px;margin-left:4px;transform:rotate(45deg);
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.ladder-row .lr-divs .dot.on{background:#ffd75e;border-color:#ffd75e}
+.rp-how{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;font-size:13.5px}
+.rp-how div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:8px 11px;line-height:1.45;color:#c3d4c7}
+.rp-how b{color:#ffd75e}
+#rankResult{margin-top:12px;border:1px solid rgba(255,215,94,.55);background:rgba(20,18,6,.72);padding:11px 13px;text-align:left}
+#rankResult .rr-head{display:flex;align-items:center;gap:11px}
+#rankResult .rr-title{font-family:"Barlow Condensed";font-size:25px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+#rankDelta{margin-left:auto;font-family:"Barlow Condensed";font-size:34px;font-weight:800;line-height:1}
+#rankDelta.up{color:#2ee59d}#rankDelta.down{color:#ff5566}
+#rankBreakdown{margin-top:8px;font-size:13.5px;color:#c3d4c7;line-height:1.55}
+#rankBreakdown .plus{color:#2ee59d;font-weight:700}#rankBreakdown .minus{color:#ff8896;font-weight:700}
+#promoBanner{position:fixed;inset:0;z-index:48;display:none;align-items:center;justify-content:center;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(255,215,94,.20),rgba(4,9,8,.55) 72%)}
+#promoBanner.on{display:flex}
+#promoBanner .pb-in{text-align:center;animation:pbpop .55s cubic-bezier(.16,1.4,.3,1)}
+@keyframes pbpop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#promoBanner .pb-in{animation:none}#rankBarFill{transition:none}}
+#promoBanner .rank-emblem{width:118px;height:130px;margin:0 auto}
+#promoBanner .rank-emblem .ri{font-size:52px}#promoBanner .rank-emblem .rd{font-size:26px}
+#promoBanner h2{margin:10px 0 0;font-family:"Barlow Condensed";font-size:clamp(40px,9vw,68px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd75e;text-shadow:0 5px 28px #000;line-height:1}
+#promoBanner p{margin:5px 0 0;font-weight:700;color:#fff;text-shadow:0 2px 10px #000;font-size:17px}
+@media(max-width:640px){
+  #rankStrip{gap:9px;padding:7px 9px}
+  .rank-emblem{width:44px;height:49px}.rank-emblem .ri{font-size:19px}.rank-emblem .rd{font-size:11px}
+  #rankStrip .rk-season{display:none}
+  #rankMeta{font-size:11px;line-height:1.25}
+  #rankRp{font-size:22px}#rankProt{font-size:11px}
+  #rankStrip .rk-open{display:none}
+  .rp-how{grid-template-columns:1fr}
+  .ladder-row .lr-name{font-size:18px}.ladder-row .lr-divs{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #rankStrip{padding:5px 10px;gap:10px}
+  .rank-emblem{width:40px;height:44px}.rank-emblem .ri{font-size:17px}.rank-emblem .rd{font-size:10px}
+  #rankTierName{font-size:22px}#rankBar{height:7px;margin-top:3px}
+  #rankRp{font-size:21px}#rankMeta{font-size:11.5px}
+}
+
+@media(min-width:901px) and (min-height:561px){
+  .logo h1{font-size:clamp(44px,5.2vw,62px)}
+  .logo .tag{font-size:16px;margin-top:2px}
+  #rankStrip{padding:6px 12px 6px 9px;gap:11px}
+  #rankStrip .rank-emblem{width:46px;height:51px}
+  #rankStrip .rank-emblem .ri{font-size:20px}
+  #rankTierName{font-size:27px}
+  .sec-label{margin:8px 0 5px}
+  .card{padding:8px 12px 7px;min-height:56px}
+  .card .nm{font-size:22px}
+  .card .ds{font-size:12px;margin-top:2px}
+  .card .stat{margin-top:2px}
+  .opt-row{margin-top:8px}.upgrade-bar{margin-top:7px}.support-bar{margin-top:7px}
+  .up-btn{min-height:36px;padding:5px 12px}
+  .sup-chip{padding:4px 11px 4px 8px}
+  #landscapeBtn{min-height:38px}
+  .play-row{margin-top:9px}
+  #playBtn{min-height:54px;font-size:30px;padding:9px 10px}
+  .controls-hint{font-size:12px;line-height:1.42;padding:6px 12px}
+}
 </style>
 </head>
 <body>
@@ -405,7 +503,7 @@ body.has-pad #padHud{display:block}
   <div id="cross"><i></i><i></i><i></i><i></i></div>
   <div id="hitmark"><i></i><i></i><i></i><i></i></div>
   <div id="healthBox">
-    <div class="row"><span id="hpNum">100</span><span id="rankLab">Goli Rookie</span></div>
+    <div class="row"><span id="hpNum">100</span><span id="rankLab">◆ Rookie V · 0 RP</span></div>
     <div id="hpBar"><div id="hpFill"></div></div>
   </div>
   <div id="ammoBox">
@@ -438,6 +536,15 @@ body.has-pad #padHud{display:block}
     <div class="mode-chip"><b>SQUAD TDM · 4 vs 5</b><small>First to 12 · 3:00 · squad bots + P2P room<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
   </div>
   <div class="panel">
+    <button id="rankStrip" aria-label="Ranked — rank ladder dekho">
+      <span id="rankEmblemBox"></span>
+      <span class="rk-main">
+        <span class="rk-top"><span class="rk-season">SEASON 1 · DHAKA RANKED</span><span id="rankTierName">Rookie V</span><span id="rankMeta">Bronze · 0 RP</span></span>
+        <span id="rankBar"><span id="rankBarFill" style="display:block"></span></span>
+      </span>
+      <span class="rk-side"><span id="rankRp">0 RP</span><small id="rankNext">NEXT: ROOKIE IV</small><span id="rankProt">🛡 Protection ×1</span></span>
+      <span class="rk-open">LADDER ›</span>
+    </button>
     <div class="sec-label">Map বাছো · Choose map</div>
     <div class="cards" id="mapCards">
       <button class="card sel" data-map="mirpur"><span class="tick">✓ SELECTED</span>
@@ -511,7 +618,14 @@ body.has-pad #padHud{display:block}
     <div><b id="stKills">0</b><small>Kills</small></div>
     <div><b id="stDeaths">0</b><small>Deaths</small></div>
     <div><b id="stAcc">0%</b><small>Accuracy</small></div>
-    <div><b id="stRank" style="font-size:19px;padding-top:5px">Rookie</b><small>Rank</small></div>
+    <div><b id="stRank" style="font-size:19px;padding-top:5px">Rookie V</b><small>Ranked</small></div>
+  </div>
+  <div id="rankResult">
+    <div class="rr-head"><span id="rrEmblem"></span>
+      <div><div class="rr-title" id="rrTitle">Rookie V</div><div style="font-size:13px;color:#b9cec0" id="rrSub">Ranked Points</div></div>
+      <div id="rankDelta" class="up">+0 RP</div></div>
+    <div class="rank-bar" style="margin-top:9px"><div id="rrBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#00a86b,#ffd75e,#f42a41);transition:width .9s"></div></div>
+    <div id="rankBreakdown"></div>
   </div>
   <div id="endBoard"></div>
   <button class="btn-red" id="againBtn">↻ Play again</button>
@@ -588,6 +702,26 @@ body.has-pad #padHud{display:block}
 <div id="tabBoard"><div class="sheet">
   <h2 style="font-size:34px">🏆 Standings</h2>
   <table id="boardTable2" style="width:100%;border-collapse:collapse;font-size:15px"><tbody id="tabBoardBody"></tbody></table>
+</div></div>
+
+
+<div class="overlay" id="rankOv"><div class="sheet wide">
+  <h2>🎖 Ranked Ladder</h2><div class="bnline">Season 1 · Dhaka — Rookie theke Conqueror porjonto utho!</div>
+  <div class="f-note" id="rankOvSummary" style="text-align:center"></div>
+  <div class="ladder" id="rankLadder"></div>
+  <div class="rp-how">
+    <div><b>RP bare:</b> match win, kill, headshot, MVP, kill-streak ar accuracy bonus-e.</div>
+    <div><b>RP kome:</b> harle ar beshi death hole — kintu bhalo performance harleo loss komiye dey, kokhono plus-o hoy.</div>
+    <div><b>🛡 Rank Protection:</b> division/tier theke namar mukhe protection thakle ekbar banchiye dey. 3 win-streak-e notun protection.</div>
+    <div><b>Division:</b> prottek tier-e V → IV → III → II → I. Uporer tier-e division boro, RP-o beshi lage — PUBG / CODM style.</div>
+  </div>
+  <div class="btn-row"><button class="btn-red" data-close="rankOv">✔ Bujhlam · Rank Push Koro</button></div>
+</div></div>
+
+<div id="promoBanner"><div class="pb-in">
+  <div id="promoEmblem"></div>
+  <h2 id="promoTitle">Promotion!</h2>
+  <p id="promoSub"></p>
 </div></div>
 
 <div class="overlay" id="controlsOv"><div class="sheet wide">
@@ -735,7 +869,7 @@ var hemi=new THREE.HemisphereLight(0xd8ecff,0x5a6b52,0.55);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff1d6,2.6);
 sun.position.set(45,70,28);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-72;sun.shadow.camera.right=72;sun.shadow.camera.top=72;sun.shadow.camera.bottom=-72;
+sun.shadow.camera.left=-58;sun.shadow.camera.right=58;sun.shadow.camera.top=58;sun.shadow.camera.bottom=-58;
 sun.shadow.camera.near=8;sun.shadow.camera.far=230;
 sun.shadow.bias=-0.00035;sun.shadow.normalBias=0.035;sun.shadow.radius=2.2;
 scene.add(sun);scene.add(sun.target);
@@ -778,8 +912,9 @@ var SKY_FRAG=[
 " vec3 dir=normalize(vDir);float h=dir.y;",
 " vec3 col=mix(uHorizon,uTop,pow(smoothstep(-0.02,0.62,h),0.78));",
 " col=mix(uBottom,col,smoothstep(-0.22,0.015,h));",
+" col=mix(col,uHorizon,pow(1.0-abs(h),7.0)*0.42);",
 " float sd=max(dot(dir,normalize(uSunDir)),0.0);",
-" col+=uSunColor*(pow(sd,9.0)*0.14+pow(sd,90.0)*0.38)*uSunI;",
+" col+=uSunColor*(pow(sd,9.0)*0.14+pow(sd,90.0)*0.38+pow(sd,420.0)*0.85)*uSunI;",
 " col+=uSunColor*smoothstep(0.99925,0.99965,sd)*4.2*uSunI;",
 " if(h>0.012&&uCloudAmt>0.01){",
 "   vec2 cp=dir.xz/(h+0.16)*1.35+vec2(uTime*0.006,uTime*0.0022);",
@@ -870,13 +1005,14 @@ var compUniforms={
   uRes:{value:new THREE.Vector2(1,1)},uTime:{value:0},uExposure:{value:1.12},
   uBloom:{value:0.5},uSSAO:{value:0.85},uNear:{value:camera.near},uFar:{value:camera.far},
   uSunUv:{value:new THREE.Vector2(0.5,0.5)},uSunVis:{value:0},
-  uSunColor:{value:new THREE.Color(0xfff1d6)},uGrade:{value:new THREE.Vector3(1.06,1.13,0.012)}
+  uSunColor:{value:new THREE.Color(0xfff1d6)},uGrade:{value:new THREE.Vector3(1.06,1.13,0.012)},
+  uFogColor:{value:new THREE.Color(0xc4ded2)}
 };
 var compMat=postMat([
 "uniform sampler2D tSrc;uniform sampler2D tBloom;uniform sampler2D tBloom2;uniform sampler2D tDepth;",
 "uniform vec2 uRes;uniform float uTime;uniform float uExposure;uniform float uBloom;uniform float uSSAO;",
 "uniform float uNear;uniform float uFar;uniform vec2 uSunUv;uniform float uSunVis;",
-"uniform vec3 uSunColor;uniform vec3 uGrade;varying vec2 vUv;",
+"uniform vec3 uSunColor;uniform vec3 uGrade;uniform vec3 uFogColor;varying vec2 vUv;",
 "float viewZ(float d){return (uNear*uFar)/((uFar-uNear)*d-uFar);}",
 "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
 "vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}",
@@ -903,6 +1039,12 @@ var compMat=postMat([
 "   }",
 "   col*=1.0-clamp(occ/8.0,0.0,1.0)*0.5*uSSAO;",
 " }",
+" vec2 px=1.0/uRes;",
+" vec3 lap=texture2D(tSrc,vUv+vec2(px.x,0.0)).rgb+texture2D(tSrc,vUv-vec2(px.x,0.0)).rgb",
+"   +texture2D(tSrc,vUv+vec2(0.0,px.y)).rgb+texture2D(tSrc,vUv-vec2(0.0,px.y)).rgb;",
+" col+=(col*4.0-lap)*0.16;",
+" float aerial=smoothstep(48.0,235.0,dist)*0.36;",
+" col=mix(col,uFogColor*0.82,aerial);",
 " col+=texture2D(tBloom,vUv).rgb*uBloom;",
 " col+=texture2D(tBloom2,vUv).rgb*uBloom*0.85;",
 " if(uSunVis>0.003){",
@@ -963,6 +1105,11 @@ function postPass(mat,target){
 var _sunProj=new THREE.Vector3(),_camDir=new THREE.Vector3();
 function renderFrame(){
   skyUniforms.uTime.value=elapsed;
+  /* shadow frustum tracks the camera on a snapped grid: crisp shadows
+     anywhere on the map, no swimming */
+  var stx=Math.round(camera.position.x/2)*2,stz=Math.round(camera.position.z/2)*2;
+  sun.target.position.set(stx,0,stz);
+  sun.position.set(stx+sunDirWorld.x*115,sunDirWorld.y*115,stz+sunDirWorld.z*115);
   for(var wi=0;wi<waterMats.length;wi++)waterMats[wi].uniforms.uTime.value=elapsed;
   if(!postOn){renderer.setRenderTarget(null);renderer.render(scene,camera);return;}
   resizePost();
@@ -993,6 +1140,7 @@ function renderFrame(){
   compUniforms.tDepth.value=rtScene.depthTexture;
   compUniforms.uTime.value=elapsed;
   compUniforms.uExposure.value=gfxExposure;
+  compUniforms.uFogColor.value.copy(scene.fog.color);
   compUniforms.uBloom.value=postBloom;
   compUniforms.uSSAO.value=postSSAO;
   postPass(compMat,null);
@@ -1023,11 +1171,11 @@ function canvasTex(w,h,draw,rx,ry){
 }
 /* facade with matching bump (recessed windows) + emissive (lit windows) maps */
 function facadeTex(base,win,floors,cols){
-  var bumpC=document.createElement("canvas");bumpC.width=bumpC.height=256;
-  var bg=bumpC.getContext("2d");bg.fillStyle="#b4b4b4";bg.fillRect(0,0,256,256);
-  var emisC=document.createElement("canvas");emisC.width=emisC.height=256;
-  var eg=emisC.getContext("2d");eg.fillStyle="#000";eg.fillRect(0,0,256,256);
-  var tex=canvasTex(256,256,function(g){
+  var bumpC=document.createElement("canvas");bumpC.width=bumpC.height=512;
+  var bg=bumpC.getContext("2d");bg.scale(2,2);bg.fillStyle="#b4b4b4";bg.fillRect(0,0,256,256);
+  var emisC=document.createElement("canvas");emisC.width=emisC.height=512;
+  var eg=emisC.getContext("2d");eg.scale(2,2);eg.fillStyle="#000";eg.fillRect(0,0,256,256);
+  var tex=canvasTex(512,512,function(g){g.scale(2,2);
     g.fillStyle=base;g.fillRect(0,0,256,256);
     /* concrete panel seams + grime streaks */
     g.strokeStyle="rgba(0,0,0,0.13)";g.lineWidth=2;
@@ -1090,18 +1238,18 @@ function signTex(text,bg,fg,sub){
     if(sub){g.font="600 27px 'Hind Siliguri',sans-serif";g.fillText(sub,256,96);}
   });
 }
-var roadTex=canvasTex(256,256,function(g){
+var roadTex=canvasTex(512,512,function(g){g.scale(2,2);
   g.fillStyle="#3b4046";g.fillRect(0,0,256,256);
   for(var i=0;i<900;i++){g.fillStyle="rgba(255,255,255,"+(Math.random()*0.07)+")";g.fillRect(Math.random()*256,Math.random()*256,2,2);}
   for(var j=0;j<26;j++){g.fillStyle="rgba(0,0,0,0.18)";g.beginPath();g.arc(Math.random()*256,Math.random()*256,rand(6,26),0,7);g.fill();}
 },26,26);
-var paveTex=canvasTex(256,256,function(g){
+var paveTex=canvasTex(512,512,function(g){g.scale(2,2);
   g.fillStyle="#8d8d84";g.fillRect(0,0,256,256);
   g.strokeStyle="rgba(0,0,0,0.3)";g.lineWidth=3;
   for(var i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,256);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(256,i*64);g.stroke();}
   for(var j=0;j<500;j++){g.fillStyle="rgba(0,0,0,"+(Math.random()*0.12)+")";g.fillRect(Math.random()*256,Math.random()*256,3,3);}
 },20,20);
-var grassTex=canvasTex(256,256,function(g){
+var grassTex=canvasTex(512,512,function(g){g.scale(2,2);
   g.fillStyle="#4a7a3e";g.fillRect(0,0,256,256);
   for(var i=0;i<2600;i++){g.fillStyle=pick(["#558a46","#3e6c34","#639c50","#7a9a4a"]);g.fillRect(Math.random()*256,Math.random()*256,2,rand(3,7));}
 },18,18);
@@ -1150,12 +1298,39 @@ var shaplaTex=canvasTex(256,128,function(g){
   }
 },2,1);
 
-var sandTex=canvasTex(256,256,function(g){
+var sandTex=canvasTex(512,512,function(g){g.scale(2,2);
   g.fillStyle="#e3c98f";g.fillRect(0,0,256,256);
   for(var i=0;i<2400;i++){g.fillStyle=pick(["#d9bd7d","#eed9a4","#cbb073","#f4e6ba"]);g.fillRect(Math.random()*256,Math.random()*256,2,2);}
   for(var j=0;j<20;j++){g.strokeStyle="rgba(160,130,80,0.25)";g.lineWidth=2;g.beginPath();
     g.arc(Math.random()*256,Math.random()*256,rand(14,44),0,Math.PI);g.stroke();}
 },22,22);
+/* military camo (soldier uniforms) + carbon fibre (gun furniture) */
+function camoTex(base,blobs){
+  return canvasTex(256,256,function(g){
+    g.fillStyle=base;g.fillRect(0,0,256,256);
+    blobs.forEach(function(col){
+      g.fillStyle=col;
+      for(var i=0;i<46;i++){
+        var x=Math.random()*256,y=Math.random()*256;
+        g.beginPath();
+        g.ellipse(x,y,rand(12,42),rand(7,20),rand(0,3.2),0,7);g.fill();
+        g.beginPath();
+        g.ellipse(x+rand(-24,24),y+rand(-14,14),rand(8,24),rand(5,13),rand(0,3.2),0,7);g.fill();
+      }
+    });
+    for(var j=0;j<1600;j++){g.fillStyle="rgba(0,0,0,"+(Math.random()*0.14)+")";g.fillRect(Math.random()*256,Math.random()*256,2,2);}
+  },2,2);
+}
+var camoGreen=camoTex("#3d5c3a",["#2c4630","#587a45","#6b7a4a","#24382a"]);
+var camoRust=camoTex("#6b4034",["#4e2e28","#8a5a3c","#5c4a34","#3c2a2e"]);
+var carbonTex=canvasTex(128,128,function(g){
+  g.fillStyle="#15181c";g.fillRect(0,0,128,128);
+  for(var y=0;y<16;y++)for(var x=0;x<16;x++){
+    g.fillStyle=(x+y)%2?"#23282f":"#0e1114";
+    g.fillRect(x*8,y*8,7,7);
+    g.fillStyle="rgba(255,255,255,0.13)";g.fillRect(x*8,y*8,7,2);
+  }
+},3,3);
 
 /* ============ WORLD BUILDING ============ */
 var world=null,colliders=[],occluders=[],animProps=[],spawnYou=[],spawnFoe=[],bounds={type:"circle",r:46};
@@ -1171,6 +1346,54 @@ function cyl(parent,rt,rb,h,x,y,z,mat,seg){
 }
 function collide(x,z,hw,hd){colliders.push({x:x,z:z,hw:hw,hd:hd});}
 function occlude(mesh){occluders.push(mesh);return mesh;}
+/* v6 model detail: shared unit geometry + materials so hundreds of
+   small parts (mirrors, rails, pouches, spokes) stay cheap */
+var _unitBox=new THREE.BoxGeometry(1,1,1);
+var _unitCyl=new THREE.CylinderGeometry(0.5,0.5,1,14);
+var _unitSph=new THREE.SphereGeometry(0.5,16,12);
+var MAT={
+  darkMetal:new THREE.MeshStandardMaterial({color:0x22262c,roughness:0.42,metalness:0.72,envMapIntensity:1.1}),
+  gunMetal:new THREE.MeshStandardMaterial({map:carbonTex,color:0xbfc6ce,roughness:0.38,metalness:0.62,envMapIntensity:1.15}),
+  rubber:new THREE.MeshStandardMaterial({color:0x14161a,roughness:0.94,metalness:0}),
+  chrome:new THREE.MeshStandardMaterial({color:0xd7dde3,roughness:0.22,metalness:0.92,envMapIntensity:1.5}),
+  steel:new THREE.MeshStandardMaterial({color:0x8a929a,roughness:0.38,metalness:0.8,envMapIntensity:1.2}),
+  glass:new THREE.MeshPhysicalMaterial({color:0x9fd4e8,roughness:0.08,metalness:0.1,transparent:true,opacity:0.62,envMapIntensity:1.8,clearcoat:1,clearcoatRoughness:0.12}),
+  glassDark:new THREE.MeshPhysicalMaterial({color:0x14202c,roughness:0.1,metalness:0.35,envMapIntensity:1.7,clearcoat:1,clearcoatRoughness:0.1}),
+  concrete:new THREE.MeshStandardMaterial({color:0xb9bdb4,roughness:0.92,bumpMap:groundBump,bumpScale:0.3}),
+  concreteDark:new THREE.MeshStandardMaterial({color:0x6e7268,roughness:0.95,bumpMap:groundBump,bumpScale:0.35}),
+  whitePaint:new THREE.MeshStandardMaterial({color:0xf3ead2,roughness:0.42,metalness:0.12,envMapIntensity:0.9}),
+  solar:new THREE.MeshPhysicalMaterial({color:0x123a6b,roughness:0.16,metalness:0.45,envMapIntensity:1.6,clearcoat:1}),
+  trunk:new THREE.MeshStandardMaterial({color:0x5a4230,roughness:0.98,bumpMap:groundBump,bumpScale:0.8})
+};
+function dbox(parent,w,h,d,x,y,z,mat,ry,rx,rz){
+  var m=new THREE.Mesh(_unitBox,mat);
+  m.scale.set(w,h,d);m.position.set(x,y,z);
+  if(ry)m.rotation.y=ry;if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;
+  m.receiveShadow=true;parent.add(m);return m;
+}
+function dcyl(parent,r,h,x,y,z,mat,rx,rz,ry){
+  var m=new THREE.Mesh(_unitCyl,mat);
+  m.scale.set(r*2,h,r*2);m.position.set(x,y,z);
+  if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;if(ry)m.rotation.y=ry;
+  m.receiveShadow=true;parent.add(m);return m;
+}
+function dsph(parent,r,x,y,z,mat,sx,sy,sz){
+  var m=new THREE.Mesh(_unitSph,mat);
+  m.scale.set(r*2*(sx||1),r*2*(sy||1),r*2*(sz||1));m.position.set(x,y,z);
+  m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+var _shadowTex=null;
+function contactShadow(parent,w,d,x,z,opacity){
+  if(!_shadowTex){
+    var c=document.createElement("canvas");c.width=c.height=128;var g=c.getContext("2d");
+    var gr=g.createRadialGradient(64,64,6,64,64,64);
+    gr.addColorStop(0,"rgba(0,0,0,0.85)");gr.addColorStop(0.62,"rgba(0,0,0,0.42)");gr.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=gr;g.fillRect(0,0,128,128);_shadowTex=new THREE.CanvasTexture(c);
+  }
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
+    new THREE.MeshBasicMaterial({map:_shadowTex,transparent:true,opacity:opacity==null?0.5:opacity,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.position.set(x||0,0.035,z||0);m.renderOrder=1;parent.add(m);return m;
+}
 function sign(parent,text,bg,fg,w,x,y,z,ry,sub){
   var tex=signTex(text,bg,fg,sub);
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,w*0.25,0.18),
@@ -1190,23 +1413,72 @@ function building(parent,x,z,w,d,h,ry,tex){
   b.position.y=h/2;b.castShadow=true;b.receiveShadow=true;g.add(b);occlude(b);
   box(g,w*0.4,1.1,d*0.4,rand(-w/5,w/5),h+0.55,0,M(0x77776f,0.95)); /* rooftop tank room */
   cyl(g,0.9,0.9,1.6,w*0.3,h+0.8,d*0.25,M(0x1c1c1c,0.7),12);     /* black water tank */
+  /* v6 architecture detail */
+  dbox(g,w+0.5,0.42,d+0.5,0,h+0.1,0,MAT.concrete);                 /* parapet cap */
+  dbox(g,w+0.34,0.3,d+0.34,0,h-0.55,0,MAT.concreteDark);           /* cornice band */
+  dbox(g,w+0.22,0.5,d+0.22,0,0.25,0,MAT.concreteDark);             /* plinth */
+  /* ground-floor shopfront: lit glass + canopy on the street face */
+  var shopW=Math.min(w*0.72,9);
+  dbox(g,shopW,2.5,0.16,0,1.55,d/2+0.06,MAT.glassDark);
+  for(var sp=-2;sp<=2;sp++)dbox(g,0.12,2.5,0.2,sp*shopW/5,1.55,d/2+0.08,MAT.darkMetal);
+  dbox(g,shopW+0.7,0.14,1.15,0,2.95,d/2+0.55,M(pick([0x0d7a43,0xb8122a,0x1d4e89,0xe8960f]),0.65),0,-0.16);
+  /* rooftop: railing, dish, antenna, solar panel, tank legs */
+  var railM=MAT.steel;
+  dbox(g,w-0.6,0.07,0.07,0,h+0.95,d/2-0.35,railM);dbox(g,w-0.6,0.07,0.07,0,h+0.95,-d/2+0.35,railM);
+  dbox(g,0.07,0.07,d-0.6,w/2-0.35,h+0.95,0,railM);dbox(g,0.07,0.07,d-0.6,-w/2+0.35,h+0.95,0,railM);
+  for(var rp=0;rp<4;rp++){
+    dbox(g,0.07,0.95,0.07,-w/2+0.4+rp*(w-0.8)/3,h+0.48,d/2-0.35,railM);
+    dbox(g,0.07,0.95,0.07,-w/2+0.4+rp*(w-0.8)/3,h+0.48,-d/2+0.35,railM);
+  }
+  var dish=new THREE.Mesh(new THREE.SphereGeometry(0.85,14,8,0,Math.PI*2,0,Math.PI*0.42),MAT.whitePaint);
+  dish.position.set(-w*0.32,h+0.75,-d*0.28);dish.rotation.set(2.25,0,0.5);g.add(dish);
+  dcyl(g,0.035,3.4,w*0.38,h+1.7,-d*0.32,MAT.steel);
+  dbox(g,1.15,0.06,0.06,w*0.38,h+2.9,-d*0.32,MAT.steel);
+  dbox(g,0.85,0.06,0.06,w*0.38,h+2.35,-d*0.32,MAT.steel);
+  var solar=dbox(g,2.6,0.09,1.7,-w*0.18,h+0.62,d*0.26,MAT.solar,rand(-0.3,0.3),-0.42);
+  solar.castShadow=true;
+  dcyl(g,0.07,0.55,-w*0.18,h+0.28,d*0.26,MAT.steel);
   return g;
 }
+var _leafMats=[0x2f6b2e,0x3a7d36,0x478a3c,0x55a047,0x2a5c34,0x6aa84f].map(function(c){
+  return new THREE.MeshStandardMaterial({color:c,roughness:0.95,flatShading:true});
+});
+var _leafGeo=new THREE.IcosahedronGeometry(1,1);
 function tree(parent,x,z,s){
-  s=s||1;var g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
-  cyl(g,0.16*s,0.24*s,2.6*s,0,1.3*s,0,M(0x5a4230,0.95),8);
-  var greens=[0x2f6b2e,0x3a7d36,0x478a3c,0x55a047,0x2a5c34];
-  for(var i=0;i<6;i++){
-    var m=new THREE.Mesh(new THREE.IcosahedronGeometry(rand(1.0,1.75)*s,1),M(pick(greens),0.95,0,true));
-    m.position.set(rand(-0.95,0.95)*s,(2.9+i*0.42)*s,rand(-0.95,0.95)*s);m.rotation.set(rand(0,3),rand(0,3),rand(0,3));
-    m.castShadow=true;g.add(m);
+  s=s||1;var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rand(0,6.3);parent.add(g);
+  contactShadow(g,4.6*s,4.6*s,0,0,0.42);
+  /* tapered, slightly leaning trunk with root flare */
+  var trunk=cyl(g,0.15*s,0.3*s,2.9*s,0,1.45*s,0,MAT.trunk,9);
+  trunk.rotation.z=rand(-0.05,0.05);
+  dcyl(g,0.42*s,0.34*s,0,0.16*s,0,MAT.trunk);
+  /* branches reaching into the canopy */
+  for(var b=0;b<5;b++){
+    var ba=b/5*Math.PI*2+rand(-0.4,0.4);
+    var br=dcyl(g,0.07*s,1.7*s,Math.cos(ba)*0.55*s,3.15*s,Math.sin(ba)*0.55*s,MAT.trunk);
+    br.rotation.set(Math.sin(ba)*0.75,0,-Math.cos(ba)*0.75);
+  }
+  /* layered canopy: big core blobs + smaller bright tips */
+  for(var i=0;i<9;i++){
+    var core=i<5;
+    var r=(core?rand(1.05,1.6):rand(0.55,0.9))*s;
+    var m=new THREE.Mesh(_leafGeo,pick(_leafMats));
+    var a=rand(0,6.3),rad=core?rand(0,0.85)*s:rand(0.9,1.45)*s;
+    m.position.set(Math.cos(a)*rad,(core?rand(3.3,4.5):rand(3.0,4.9))*s,Math.sin(a)*rad);
+    m.scale.set(r,r*rand(0.78,0.95),r);
+    m.rotation.set(rand(0,3),rand(0,3),rand(0,3));
+    m.castShadow=true;m.receiveShadow=true;g.add(m);
   }
   collide(x,z,0.35*s,0.35*s);
 }
 function lampPost(parent,x,z,ry){
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;parent.add(g);
+  dcyl(g,0.3,0.55,0,0.27,0,MAT.concreteDark);
+  dcyl(g,0.17,0.3,0,0.68,0,MAT.darkMetal);
   cyl(g,0.07,0.1,5.6,0,2.8,0,M(0x2c3438,0.5,0.6),8);
+  dbox(g,0.34,0.5,0.12,0,1.5,0.13,MAT.darkMetal);       /* control box */
   var arm=box(g,1.5,0.09,0.09,0.7,5.55,0,M(0x2c3438,0.5,0.6));
+  var brace=dbox(g,1.15,0.06,0.06,0.52,5.28,0,MAT.darkMetal);brace.rotation.z=0.42;
+  dbox(g,0.62,0.13,0.3,1.4,5.56,0,MAT.darkMetal);       /* lamp housing */
   var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8),
     new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:2.2}));
   bulb.position.set(1.4,5.42,0);g.add(bulb);
@@ -1222,6 +1494,15 @@ function crateStack(parent,x,z,ry){
   occlude(box(g,1.5,1.5,1.5,0,0.75,0,cm));
   occlude(box(g,1.5,1.5,1.5,1.55,0.75,0.2,cm));
   occlude(box(g,1.3,1.3,1.3,0.7,2.15,0.1,cm,0.4));
+  contactShadow(g,4.6,3.2,0.4,0,0.45);
+  /* corner battens + rope handles on the front crates */
+  [[0,0.75,0.76],[1.55,0.75,0.96]].forEach(function(c){
+    [-0.68,0.68].forEach(function(off){
+      dbox(g,0.14,1.52,0.08,c[0]+off,c[1],c[2],M(0x6e5227,0.9));
+    });
+    dbox(g,1.52,0.14,0.08,c[0],c[1]+0.68,c[2],M(0x6e5227,0.9));
+    dbox(g,1.52,0.14,0.08,c[0],c[1]-0.68,c[2],M(0x6e5227,0.9));
+  });
   collide(x,z,1.7,1.0);
 }
 function sandbags(parent,x,z,ry){
@@ -1232,13 +1513,25 @@ function sandbags(parent,x,z,ry){
     m.scale.set(1.25,0.55,0.8);m.position.set((i-(4-row)/2)*0.85,0.24+row*0.42,(row%2)*0.12);
     m.castShadow=true;m.receiveShadow=true;g.add(m);
   }
+  var tarp=dbox(g,3.4,0.07,0.95,-0.3,1.32,0.02,M(0x4a5c3a,0.95));tarp.rotation.z=0.05;
+  contactShadow(g,5,1.9,0,0,0.45);
   occlude(box(g,4.2,1.25,0.7,0,0.62,0,new THREE.MeshBasicMaterial({visible:false})));
   collide(x,z,2.15,0.5);
 }
 function wheel(parent,x,y,z,r,w){
-  var m=cyl(parent,r,r,w,x,y,z,M(0x14161a,0.9),16);m.rotation.x=Math.PI/2;
-  var hub=cyl(parent,r*0.45,r*0.45,w+0.04,x,y,z,M(0xb9bec4,0.35,0.8),12);hub.rotation.x=Math.PI/2;
-  return m;
+  var g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+  var tire=new THREE.Mesh(new THREE.TorusGeometry(r*0.82,r*0.3,12,26),MAT.rubber);
+  tire.castShadow=true;g.add(tire);
+  var rim=dcyl(g,r*0.52,w*0.82,0,0,0,MAT.steel,Math.PI/2);
+  rim.castShadow=true;
+  dcyl(g,r*0.2,w+0.06,0,0,0,MAT.darkMetal,Math.PI/2);
+  for(var i=0;i<6;i++){
+    var a=i/6*Math.PI*2;
+    dsph(g,r*0.09,Math.cos(a)*r*0.36,Math.sin(a)*r*0.36,(w/2+0.02)*(z>=0?1:-1),MAT.chrome);
+    var spoke=dbox(g,r*0.85,r*0.13,w*0.5,0,0,0,MAT.darkMetal);
+    spoke.rotation.z=a;
+  }
+  return g;
 }
 function bus(parent,x,z,ry,doubleDecker){
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;parent.add(g);
@@ -1261,6 +1554,39 @@ function bus(parent,x,z,ry,doubleDecker){
   wheel(g,-3.4,0.55,W/2,0.55,0.35);wheel(g,-3.4,0.55,-W/2,0.55,0.35);
   var route=sign(g,"মিরপুর ১০ → মতিঝিল","#f7f3e2","#b8122a",3.6,0,1.35,W/2+0.06,0);
   route.scale.y=0.62;
+  /* v6 vehicle detail: rounded roof edges, grille, mirrors, arches */
+  contactShadow(g,L+1.6,W+1.7,0,0,0.5);
+  [-1,1].forEach(function(sd){
+    var roofEdge=dcyl(g,0.17,L-0.3,0,(doubleDecker?4.28:3.02),sd*(W/2-0.1),doubleDecker?red:cream);
+    roofEdge.rotation.z=Math.PI/2;
+    dbox(g,L-0.6,0.16,0.07,0,0.62,sd*(W/2+0.03),MAT.darkMetal);       /* skirt */
+    dbox(g,L-1.2,0.1,0.06,0,1.98,sd*(W/2+0.02),cream);                /* waist stripe */
+    [3.4,-3.4].forEach(function(wx){
+      var arch=new THREE.Mesh(new THREE.TorusGeometry(0.72,0.13,9,18,Math.PI),MAT.darkMetal);
+      arch.position.set(wx,0.58,sd*(W/2+0.04));g.add(arch);
+    });
+    /* mirrors on stalks */
+    var stalk=dbox(g,0.07,0.07,0.55,L/2-0.15,2.62,sd*(W/2+0.28),MAT.darkMetal);
+    dbox(g,0.09,0.52,0.3,L/2-0.15,2.45,sd*(W/2+0.55),MAT.glassDark);
+    /* passenger door outline + steps (near side) */
+    if(sd>0){
+      dbox(g,1.05,2.05,0.06,L/2-1.15,1.55,W/2+0.03,MAT.glassDark);
+      dbox(g,0.07,2.05,0.08,L/2-1.15,1.55,W/2+0.05,cream);
+      dbox(g,1.0,0.12,0.34,L/2-1.15,0.42,W/2+0.14,MAT.steel);
+    }
+  });
+  dbox(g,0.16,0.55,W-0.7,L/2+0.08,0.62,0,MAT.darkMetal);               /* grille */
+  for(var gi=-2;gi<=2;gi++)dbox(g,0.06,0.44,0.09,L/2+0.17,0.62,gi*0.34,MAT.chrome);
+  dbox(g,0.22,0.34,W+0.15,L/2+0.1,0.32,0,MAT.steel);                  /* bumper */
+  dbox(g,0.22,0.34,W+0.15,-L/2-0.1,0.32,0,MAT.steel);
+  [-0.8,0.8].forEach(function(hz){
+    dsph(g,0.17,L/2+0.13,0.95,hz,new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:1.6,roughness:0.3}),0.55,1,1);
+    dbox(g,0.09,0.3,0.42,-L/2-0.08,0.95,hz,new THREE.MeshStandardMaterial({color:0xb8122a,emissive:0x7a0a1a,emissiveIntensity:1.1,roughness:0.4}));
+    var wiper=dbox(g,0.05,0.85,0.06,L/2+0.12,1.95,hz*0.72,MAT.darkMetal);
+    wiper.rotation.x=hz>0?0.5:-0.5;
+  });
+  dcyl(g,0.09,0.7,-L/2-0.25,0.3,-W/2+0.4,MAT.darkMetal,0,Math.PI/2);   /* exhaust */
+  sign(g,"BRTC","#006a4e","#ffffff",1.7,-L/2-0.12,2.0,0,-Math.PI/2).scale.y=0.7;
   var c=Math.cos(ry),s=Math.sin(ry);
   collide(x,z,Math.abs(c)*L/2+Math.abs(s)*W/2,Math.abs(s)*L/2+Math.abs(c)*W/2);
   return g;
@@ -1274,6 +1600,23 @@ function cng(parent,x,z,ry){
   box(g,0.7,0.14,1.3,1.05,0.42,0,green);
   wheel(g,1.25,0.34,0,0.34,0.22);
   wheel(g,-0.95,0.36,0.68,0.36,0.22);wheel(g,-0.95,0.36,-0.68,0.36,0.22);
+  /* v6: cage bars, curved canopy, headlamp, mirrors, mudguards */
+  contactShadow(g,3.6,2.5,0,0,0.5);
+  var canopy=dcyl(g,0.72,1.42,-0.35,1.86,0,black,Math.PI/2);
+  canopy.scale.y=1.42;canopy.scale.x=1.44;canopy.scale.z=0.62;
+  [-0.62,0.62].forEach(function(cz){
+    for(var cb=0;cb<4;cb++)dcyl(g,0.028,0.82,-0.95+cb*0.42,1.52,cz,MAT.steel);
+    dbox(g,1.5,0.06,0.06,-0.32,1.92,cz,MAT.steel);
+    var stalk2=dbox(g,0.05,0.05,0.4,0.95,1.62,cz*1.25,MAT.darkMetal);
+    dbox(g,0.07,0.3,0.2,0.95,1.56,cz*1.48,MAT.glassDark);
+    var mg=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.09,8,16,Math.PI),green);
+    mg.position.set(-0.95,0.4,cz>0?0.7:-0.7);g.add(mg);
+  });
+  dsph(g,0.16,1.42,1.02,0,new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffdf8a,emissiveIntensity:1.8,roughness:0.3}),0.6,1,1);
+  dbox(g,0.5,0.12,1.05,-0.55,1.06,0,M(0x7a2e2e,0.85));                 /* bench cushion */
+  dbox(g,0.12,0.55,1.05,-0.98,1.32,0,M(0x7a2e2e,0.85));
+  sign(g,"CNG · ঢাকা","#f7b500","#1a1a1a",1.15,-1.28,1.05,0,-Math.PI/2).scale.y=0.72;
+  dcyl(g,0.06,0.55,-1.35,0.32,0.45,MAT.darkMetal,0,Math.PI/2);
   var c=Math.cos(ry),s=Math.sin(ry);
   collide(x,z,Math.abs(c)*1.35+Math.abs(s)*0.75,Math.abs(s)*1.35+Math.abs(c)*0.75);
 }
@@ -1293,6 +1636,26 @@ function rickshaw(parent,x,z,ry){
     t.position.set(p[0],0.42,p[1]);t.castShadow=true;g.add(t);
   });
   for(var i=0;i<5;i++){var f=box(g,0.07,0.34,0.07,-1.18,1.78,-0.5+i*0.25,M(cols[i%5],0.6));f.rotation.z=0.3;}
+  /* v6: spokes, mudguards, handlebar, painted back panel, pedals */
+  contactShadow(g,3.4,2.3,0,0,0.48);
+  [[-0.75,0.68],[-0.75,-0.68],[1.25,0]].forEach(function(p){
+    for(var sp2=0;sp2<4;sp2++){
+      var spoke=dcyl(g,0.016,0.8,p[0],0.42,p[1],MAT.chrome);
+      spoke.rotation.z=sp2*Math.PI/4;
+    }
+    dsph(g,0.07,p[0],0.42,p[1],MAT.darkMetal);
+    var mg2=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.055,8,18,Math.PI),main);
+    mg2.position.set(p[0],0.44,p[1]);g.add(mg2);
+  });
+  var hbar=dcyl(g,0.03,0.72,1.18,1.28,0,MAT.chrome,Math.PI/2);
+  dcyl(g,0.03,0.5,1.12,1.08,0,MAT.steel,0,0.35);
+  dsph(g,0.06,1.18,1.34,0.3,MAT.chrome);                              /* bell */
+  dbox(g,0.07,0.62,1.18,-1.24,0.92,0,main);                           /* painted back panel */
+  sign(g,"রিকশা","#fff7e0","#b8122a",1.0,-1.29,0.95,0,-Math.PI/2).scale.y=0.75;
+  dbox(g,0.55,0.3,0.06,0.72,0.42,0.3,MAT.darkMetal);                  /* chain guard */
+  dbox(g,0.3,0.06,0.16,0.62,0.3,0.42,MAT.rubber);
+  dbox(g,0.3,0.06,0.16,0.86,0.56,-0.42,MAT.rubber);
+  dbox(g,0.16,0.5,0.5,-0.55,0.5,0,accent);                            /* footrest box */
   collide(x,z,1.15,0.8);
 }
 function helicopter(parent){
@@ -1958,9 +2321,8 @@ function updateHealthPacks(dt){
 var wetSheen=null,envBaseHemi=0.85,nextBolt=9,boltFlash=0;
 function applyEnv(){
   var rain=selWeather==="rain",golden=selTime==="golden";
-  if(golden){sun.position.set(-58,20,20);sun.color.set(0xff9a3c);sun.intensity=rain?1.15:2.9;}
-  else{sun.position.set(45,70,28);sun.color.set(0xfff1d6);sun.intensity=rain?0.85:2.7;}
-  sunDirWorld.copy(sun.position).normalize();
+  if(golden){sunDirWorld.set(-58,26,20).normalize();sun.color.set(0xff9a3c);sun.intensity=rain?1.15:2.9;}
+  else{sunDirWorld.set(45,70,28).normalize();sun.color.set(0xfff1d6);sun.intensity=rain?0.85:2.7;}
   fillLight.intensity=rain?0.22:(golden?0.2:0.34);
   fillLight.color.set(golden?0x8a7ab8:0x9fc4e8);
   hemi.intensity=envBaseHemi=(rain?0.6:(golden?0.42:0.55))*(isSoftwareGL?1.7:1);
@@ -2104,12 +2466,87 @@ var GUNS={
   shapla:{name:"🪷 Shapla SMG",short:"Shapla SMG",auto:true,rate:0.068,dmg:13,mag:40,reload:1.45,spread:0.026,adsSpread:0.009,kick:0.007,zoom:58,range:85}
 };
 var MAP_NAMES={mirpur:"মিরপুর সার্কেল",hatirjheel:"হাতিরঝিল",puran:"পুরান ঢাকা",cox:"কক্সবাজার বিচ"};
-var RANKS=[[0,"Goli Rookie"],[3,"Para Fighter"],[6,"Zila Elite"],[9,"Bengal Tiger"],[12,"Legendary"]];
+/* ===== RANKED: PUBG / CODM style — 8 tiers, V→I divisions, Rank Points =====
+   Rookie(Bronze) → Veteran(Silver) → Elite(Gold) → Pro(Platinum) →
+   Master(Diamond) → Grandmaster(Crown) → Legendary(Ace) → Conqueror   */
+var RANK_TIERS=[
+  {name:"Rookie",     bn:"গলি রুকি",       medal:"Bronze",   icon:"◆", color:"#d98d55",color2:"#7a3f1d",start:0,   div:20},
+  {name:"Veteran",    bn:"পাড়া ভেটেরান",  medal:"Silver",   icon:"★", color:"#e6eef5",color2:"#7d8b99",start:100, div:30},
+  {name:"Elite",      bn:"জিলা এলিট",      medal:"Gold",     icon:"✦", color:"#ffe27a",color2:"#b8860b",start:250, div:40},
+  {name:"Pro",        bn:"ঢাকা প্রো",      medal:"Platinum", icon:"⬟", color:"#7ff0d4",color2:"#0f766e",start:450, div:50},
+  {name:"Master",     bn:"বেঙ্গল মাস্টার", medal:"Diamond",  icon:"⬥",color:"#8be9ff",color2:"#0369a1",start:700, div:60},
+  {name:"Grandmaster",bn:"গ্র্যান্ডমাস্টার",medal:"Crown",   icon:"♛", color:"#d8b4fe",color2:"#6d28d9",start:1000,div:80},
+  {name:"Legendary",  bn:"লেজেন্ডারি",     medal:"Ace",      icon:"♜",color:"#ffb03a",color2:"#b8122a",start:1400,div:100},
+  {name:"Conqueror",  bn:"বাংলাদেশ কনকোয়েরর",medal:"Conqueror",icon:"♔",color:"#fff3a6",color2:"#d97706",start:1900,div:0}
+];
+var RANK_ROMAN=["V","IV","III","II","I"];
+function rankInfo(rp){
+  rp=Math.max(0,Math.floor(rp||0));
+  var ti=0;
+  for(var i=0;i<RANK_TIERS.length;i++)if(rp>=RANK_TIERS[i].start)ti=i;
+  var t=RANK_TIERS[ti],top=ti===RANK_TIERS.length-1;
+  var di=top?4:clamp(Math.floor((rp-t.start)/t.div),0,4);
+  var divStart=top?t.start:t.start+di*t.div;
+  var nextAt=top?null:divStart+t.div;
+  var nextTier=top?null:RANK_TIERS[ti+1];
+  var nextLabel=top?null:(di<4?(t.name+" "+RANK_ROMAN[di+1]):(nextTier.name+" V"));
+  return {rp:rp,tier:t,tierIdx:ti,divIdx:di,roman:top?"":RANK_ROMAN[di],
+    label:top?t.name:(t.name+" "+RANK_ROMAN[di]),
+    divStart:divStart,nextAt:nextAt,nextLabel:nextLabel,
+    progress:top?1:clamp((rp-divStart)/t.div,0,1),
+    tierProgress:top?1:clamp((rp-t.start)/(t.div*5),0,1),
+    toNext:top?0:nextAt-rp,top:top};
+}
+function currentRp(){return (typeof profile!=="undefined"&&profile&&typeof profile.rp==="number")?profile.rp:0;}
+function rankLabel(){var r=rankInfo(currentRp());return r.tier.icon+" "+r.label+" · "+r.rp+" RP";}
+function rankEmblemHtml(info,cls){
+  return '<span class="rank-emblem '+(cls||"")+'" style="--rc:'+info.tier.color+';--rc2:'+info.tier.color2+'" title="'+info.label+'">'+
+    '<span class="ri">'+info.tier.icon+'</span><span class="rd">'+(info.roman||"MAX")+'</span></span>';
+}
+function updateRankUI(){
+  var info=rankInfo(currentRp());
+  var prot=(typeof profile!=="undefined"&&profile)?(profile.protection||0):1;
+  var streak=(typeof profile!=="undefined"&&profile)?(profile.winStreak||0):0;
+  if($("rankEmblemBox"))$("rankEmblemBox").innerHTML=rankEmblemHtml(info);
+  if($("rankTierName")){$("rankTierName").textContent=info.label;$("rankTierName").style.color=info.tier.color;}
+  if($("rankMeta"))$("rankMeta").textContent=info.tier.medal+" · "+info.tier.bn+
+    (info.top?" · Top rank — RP baralei naam upore!":" · "+info.toNext+" RP baki "+info.nextLabel+"-te");
+  if($("rankBarFill"))$("rankBarFill").style.width=Math.round(info.tierProgress*100)+"%";
+  var bar=$("rankBar");
+  if(bar&&!bar.querySelector(".segline")){
+    for(var i=1;i<5;i++){var d=document.createElement("span");d.className="segline";d.style.left=(i*20)+"%";bar.appendChild(d);}
+  }
+  if($("rankRp"))$("rankRp").textContent=info.rp+" RP";
+  if($("rankNext"))$("rankNext").textContent=info.top?"👑 CONQUEROR":"NEXT: "+info.nextLabel.toUpperCase();
+  if($("rankProt"))$("rankProt").textContent="🛡 Protection ×"+prot+(streak>1?" · 🔥 "+streak+" win streak":"");
+  var lad=$("rankLadder");
+  if(lad){
+    lad.innerHTML=RANK_TIERS.map(function(t,i){
+      var unlocked=info.rp>=t.start,current=i===info.tierIdx;
+      var dots="";
+      if(t.div){
+        for(var d=0;d<5;d++)dots+='<span class="dot'+((current&&d<=info.divIdx)||info.tierIdx>i?" on":"")+'"></span>';
+      }else dots='<span style="color:#ffd75e">👑 TOP</span>';
+      var fake={tier:t,roman:current?info.roman:(t.div?"V":"MAX"),label:t.name};
+      return '<div class="ladder-row'+(unlocked?" unlocked":"")+(current?" current":"")+'">'+
+        rankEmblemHtml(fake,"sm")+
+        '<div><div class="lr-name" style="color:'+t.color+'">'+t.name+'</div>'+
+        '<div class="lr-sub">'+t.medal+' · '+t.bn+' · '+t.start+'+ RP'+(current?" · <b style=\"color:#ffd75e\">TUMI EKHANE</b>":"")+'</div></div>'+
+        '<div class="lr-divs">'+(t.div?"V → I":"")+'<div>'+dots+'</div></div></div>';
+    }).join("");
+  }
+  if($("rankOvSummary")){
+    var peak=(typeof profile!=="undefined"&&profile)?rankInfo(profile.peakRp||0):info;
+    $("rankOvSummary").innerHTML="Tumar rank: <b>"+info.label+"</b> ("+info.tier.medal+") · <b>"+info.rp+" RP</b>"+
+      " · Peak: <b>"+peak.label+"</b> · 🛡 Protection ×"+prot+
+      "<br>Match khelle RP uthbe-nambe — win + kill + MVP-te beshi, harleo bhalo khelle loss kom.";
+  }
+}
 var state="lobby",selMap="mirpur",selGun="bengal";
 var selWeather="clear",selTime="day",selQuality="auto",curPR=Math.min(window.devicePixelRatio||1,1.6);
 var shake=0,swayX=0,swayY=0,crouching=false,touchCrouch=false,eyeH=1.66,nadeCool=0;
 var player={pos:new THREE.Vector3(0,0,38),vel:new THREE.Vector3(),yaw:0,pitch:0,hp:100,alive:true,vy:0,onGround:true,lastHurt:-99,respawnT:0,nades:2};
-var match={you:0,foe:0,time:180,kills:0,deaths:0,shots:0,hits:0,streak:0,bestStreak:0,totalKills:0,lastKillAt:-99,chain:0};
+var match={you:0,foe:0,time:180,kills:0,deaths:0,shots:0,hits:0,headshots:0,streak:0,bestStreak:0,totalKills:0,lastKillAt:-99,chain:0};
 var gun={ammo:30,reloading:0,cool:0,ads:false,recoil:0,bob:0};
 var keys={},firing=false,joyVec={x:0,y:0},sprinting=false;
 var elapsed=0;
@@ -2125,7 +2562,7 @@ function syncAds(){
 }
 function clearAds(){mouseAds=touchAds=padAds=false;syncAds();}
 
-function rankFor(k){var r=RANKS[0][1];RANKS.forEach(function(x){if(k>=x[0])r=x[1];});return r;}
+function rankFor(){return rankInfo(currentRp()).label;}
 
 /* ============ VIEWMODEL GUN ============ */
 var viewGun=new THREE.Group();camera.add(viewGun);
@@ -2184,9 +2621,55 @@ function buildViewGun(kind){
     vb(0.072,0.018,0.5,0,0.04,-0.55,glow);
     muzzleLocal.set(0,0.025,-1.26);
   }
-  /* hands hint: glove */
-  var glove=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),M(0x3a3f35,0.9));
-  glove.position.set(0.01,-0.1,-0.62);glove.scale.set(1,0.8,1.4);viewGun.add(glove);
+  /* ---- v6 viewmodel detail: rails, controls, optic, arms ---- */
+  var carbon=MAT.gunMetal;
+  for(var rl=0;rl<7;rl++)vb(0.082,0.018,0.032,0,0.068,-0.14-rl*0.075,dark);      /* top rail slots */
+  for(var sl=0;sl<5;sl++)vb(0.012,0.03,0.055,0.042,-0.005,-0.5-sl*0.085,dark);   /* side rail */
+  vb(0.014,0.045,0.11,0.042,0.012,-0.3,carbon);                                  /* ejection port */
+  vb(0.02,0.02,0.05,0.05,-0.035,-0.18,glow);                                     /* selector switch */
+  vb(0.07,0.025,0.04,0,0.055,-0.06,dark);                                        /* charging handle */
+  vb(0.075,0.03,0.11,0,-0.245,-0.35,dark,0.32);                                  /* mag baseplate */
+  for(var mg2=0;mg2<3;mg2++)vb(0.068,0.016,0.1,0,-0.16-mg2*0.055,-0.325-mg2*0.018,carbon,0.32);
+  var fgZ=muzzleLocal.z+0.34;
+  vb(0.05,0.13,0.06,0,-0.1,fgZ,grip,0.28);                                       /* foregrip */
+  if(kind!=="kalboishakhi"){
+    vb(0.055,0.075,0.1,0,0.115,-0.3,dark);                                       /* red-dot housing */
+    var rd=new THREE.Mesh(new THREE.CircleGeometry(0.026,16),
+      new THREE.MeshBasicMaterial({color:0xff2233,side:THREE.DoubleSide}));
+    rd.material.color.multiplyScalar(2.2);
+    rd.position.set(0,0.12,-0.352);viewGun.add(rd);
+    var rdGlass=new THREE.Mesh(new THREE.CircleGeometry(0.034,16),MAT.glass);
+    rdGlass.position.set(0,0.12,-0.353);viewGun.add(rdGlass);
+  }
+  /* sling: two straps drooping from the receiver */
+  var slingM=M(0x2c3324,0.95);
+  var sl1=vb(0.035,0.3,0.012,0.045,-0.2,-0.12,slingM);sl1.rotation.z=0.22;sl1.rotation.x=0.3;
+  var sl2=vb(0.035,0.26,0.012,0.045,-0.18,fgZ+0.05,slingM);sl2.rotation.z=-0.18;sl2.rotation.x=-0.35;
+  /* arms: camo sleeves + gloves gripping foregrip and pistol grip */
+  var sleeve=new THREE.MeshStandardMaterial({map:camoGreen,roughness:0.92});
+  var gloveM=M(0x2c2f26,0.88);
+  function arm(fromX,fromY,fromZ,toX,toY,toZ){
+    var a=new THREE.Vector3(fromX,fromY,fromZ),b=new THREE.Vector3(toX,toY,toZ);
+    var len=a.distanceTo(b);
+    var m=new THREE.Mesh(new THREE.CylinderGeometry(0.052,0.062,len,12),sleeve);
+    m.position.copy(a).lerp(b,0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());
+    viewGun.add(m);
+    var cuff=new THREE.Mesh(new THREE.TorusGeometry(0.058,0.016,8,16),gloveM);
+    cuff.position.copy(a).lerp(b,0.82);
+    cuff.quaternion.copy(m.quaternion);cuff.rotateX(Math.PI/2);viewGun.add(cuff);
+  }
+  arm(-0.16,-0.34,-0.02,-0.015,-0.13,fgZ+0.01);                                  /* support arm */
+  arm(0.14,-0.36,0.24,0.02,-0.15,-0.08);                                         /* trigger arm */
+  var glove=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,10),gloveM);
+  glove.position.set(-0.01,-0.11,fgZ);glove.scale.set(1,0.82,1.35);viewGun.add(glove);
+  var glove2=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,10),gloveM);
+  glove2.position.set(0.015,-0.14,-0.09);glove2.scale.set(1,0.85,1.3);glove2.rotation.x=0.45;viewGun.add(glove2);
+  for(var fi=0;fi<3;fi++){
+    var finger=new THREE.Mesh(new THREE.TorusGeometry(0.042,0.013,7,14,Math.PI*1.25),gloveM);
+    finger.position.set(0,-0.1,fgZ-0.035+fi*0.035);
+    finger.rotation.set(0,Math.PI/2,2.2);viewGun.add(finger);
+  }
   muzzleFlash=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.34),
     new THREE.MeshBasicMaterial({color:kind==="bengal"?0xffc44d:(kind==="shapla"?0xffb7dd:0x9fe8ff),transparent:true,opacity:0,
       blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
@@ -2315,8 +2798,10 @@ function nameSprite(name,color){
 function buildSoldier(team,name){
   var grp=new THREE.Group();
   var isSquad=team==="squad";
-  var uniform=M(isSquad?pick([0x2e5c3a,0x35684a,0x2a5240]):pick([0x8c2f2f,0x6b3a2a,0x7a2e3e,0x5c3a4a]),0.9);
-  var pants=M(isSquad?0x2c3a30:0x2e3338,0.95),skinM=M(pick([0x8a5a3b,0x9c6b45,0x7a4e30]),0.75);
+  var camo=isSquad?camoGreen:camoRust;
+  var uniform=new THREE.MeshStandardMaterial({map:camo,roughness:0.92,bumpMap:groundBump,bumpScale:0.18});
+  var pants=new THREE.MeshStandardMaterial({map:camo,color:0xb9beb4,roughness:0.95,bumpMap:groundBump,bumpScale:0.18});
+  var skinM=M(pick([0x8a5a3b,0x9c6b45,0x7a4e30]),0.72);
   var vest=M(0x23272c,0.85),accent=M(isSquad?0x2ee59d:0xf42a41,0.55);
   var hit=[];
   function part(w,h,d,x,y,z,mat,partName,parent){
@@ -2347,16 +2832,70 @@ function buildSoldier(team,name){
     var pad=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,9),uniform);
     pad.position.set(sd*0.37,1.58,0);pad.scale.set(1,0.75,1);pad.castShadow=true;grp.add(pad);
   });
-  var armL=part(0.17,0.62,0.19,0.38,1.32,0.14,uniform,"body");armL.rotation.x=-1.05;
-  var armR=part(0.17,0.62,0.19,-0.38,1.32,0.14,uniform,"body");armR.rotation.x=-1.22;
-  box(grp,0.14,0.14,0.16,0.3,1.42,0.52,skinM);                     /* hands on rifle */
-  box(grp,0.14,0.14,0.16,-0.12,1.46,0.34,skinM);
+  /* articulated arms: shoulder groups so they can swing / aim */
+  function makeArm(side,raise){
+    var sh=new THREE.Group();sh.position.set(side*0.38,1.56,0.02);grp.add(sh);
+    var upper=box(sh,0.17,0.4,0.19,0,-0.18,0.02,uniform);
+    upper.userData.part="body";hit.push(upper);
+    dbox(sh,0.19,0.16,0.21,0,-0.36,0.03,vest);                     /* elbow pad */
+    var fore=box(sh,0.15,0.38,0.17,side*-0.06,-0.42,0.24,uniform);
+    fore.rotation.x=-1.25;fore.userData.part="body";hit.push(fore);
+    dsph(sh,0.085,side*-0.1,-0.4,0.44,M(0x2c2f26,0.9),1,0.85,1.25); /* glove */
+    sh.rotation.x=raise;sh.rotation.z=side*0.12;
+    return sh;
+  }
+  var armL=makeArm(1,-0.92),armR=makeArm(-1,-1.08);
   var bgun=new THREE.Group();bgun.position.set(0.08,1.48,0.42);grp.add(bgun);
   box(bgun,0.07,0.11,0.78,0,0,0.05,M(0x1b1e23,0.45,0.6));
   box(bgun,0.05,0.2,0.08,0,-0.14,-0.02,M(0x26221e,0.85));
   box(bgun,0.045,0.09,0.16,0,0.1,0.12,M(0x1b1e23,0.45,0.6));       /* sight */
   var bmuz=cyl(bgun,0.028,0.028,0.14,0,0.01,0.5,M(0x33383f,0.4,0.7),8);bmuz.rotation.x=Math.PI/2;
   box(bgun,0.075,0.03,0.3,0,0.045,0.28,accent);
+  /* ---- v6 kit detail ---- */
+  contactShadow(grp,1.35,1.35,0,0,0.5);
+  /* face: mask, nose bridge, ears */
+  dbox(grp,0.3,0.17,0.05,0,1.74,0.18,M(isSquad?0x24382a:0x3a2426,0.95));   /* balaclava mask */
+  dbox(grp,0.07,0.1,0.06,0,1.83,0.19,skinM);
+  dsph(grp,0.055,0.19,1.86,0,skinM);dsph(grp,0.055,-0.19,1.86,0,skinM);
+  /* helmet: brim, rails, NVG mount, chin strap, rank chevron */
+  var brim=new THREE.Mesh(new THREE.TorusGeometry(0.27,0.045,8,22),M(isSquad?0x2e4a34:0x3a4238,0.7));
+  brim.position.y=1.99;brim.rotation.x=Math.PI/2;brim.castShadow=true;grp.add(brim);
+  dbox(grp,0.09,0.14,0.1,0,2.06,0.24,MAT.darkMetal);                        /* NVG mount */
+  [-1,1].forEach(function(sd){
+    dbox(grp,0.05,0.09,0.34,sd*0.27,2.02,0,MAT.darkMetal);                 /* helmet rail */
+    dbox(grp,0.04,0.24,0.05,sd*0.17,1.78,0.1,M(0x1c1e22,0.9));             /* chin strap */
+  });
+  dbox(grp,0.16,0.05,0.03,0,2.16,-0.24,accent);                             /* rear rank stripe */
+  /* chest rig: mag pouches with flaps, radio + antenna, medkit, glow stick */
+  for(var mp=-1;mp<=1;mp++){
+    dbox(grp,0.16,0.05,0.1,mp*0.18,1.3,0.27,M(0x2e332a,0.92));
+    dcyl(grp,0.022,0.16,mp*0.18,1.38,0.27,MAT.steel);
+  }
+  dbox(grp,0.13,0.2,0.08,-0.26,1.52,0.24,MAT.darkMetal);                    /* radio */
+  dcyl(grp,0.012,0.52,-0.3,1.86,0.2,MAT.darkMetal,0,0.14);                  /* antenna */
+  dbox(grp,0.17,0.17,0.09,0.27,1.06,0.24,M(0xf3ead2,0.8));                  /* medkit */
+  dbox(grp,0.12,0.04,0.03,0.27,1.06,0.29,new THREE.MeshStandardMaterial({color:0xf42a41,emissive:0x7a0a1a,emissiveIntensity:0.8}));
+  var glowStick=dcyl(grp,0.025,0.2,0.24,1.54,0.25,
+    new THREE.MeshStandardMaterial({color:isSquad?0x2ee59d:0xff5566,emissive:isSquad?0x00a86b:0xb8122a,emissiveIntensity:2.4}));
+  glowStick.rotation.z=0.25;
+  /* belt, buckle, thigh holster, dump pouch */
+  dbox(grp,0.58,0.11,0.36,0,0.94,0,M(0x23272c,0.9));
+  dbox(grp,0.14,0.09,0.04,0,0.94,0.19,MAT.chrome);
+  dbox(grp,0.13,0.3,0.2,0.3,0.72,0.08,M(0x2c2f26,0.9));                      /* holster */
+  dbox(grp,0.2,0.24,0.14,-0.3,0.78,-0.12,M(0x3a4038,0.92));                 /* dump pouch */
+  /* backpack: bedroll, straps, flag patch */
+  var roll=dcyl(grp,0.13,0.46,0,1.68,-0.36,M(isSquad?0x35543c:0x54383a,0.95),0,Math.PI/2);
+  dbox(grp,0.09,0.5,0.05,0.16,1.34,-0.47,M(0x23272c,0.9));
+  dbox(grp,0.09,0.5,0.05,-0.16,1.34,-0.47,M(0x23272c,0.9));
+  dbox(grp,0.2,0.13,0.03,0,1.42,-0.48,M(0x006a4e,0.85));
+  dsph(grp,0.045,0,1.42,-0.5,M(0xf42a41,0.7),1,1,0.4);
+  /* rifle detail: stock, rail slots, foregrip, red-dot, suppressor */
+  dbox(bgun,0.06,0.13,0.24,0,-0.03,-0.42,MAT.gunMetal);
+  for(var rs=0;rs<5;rs++)dbox(bgun,0.085,0.035,0.05,0,0.075,-0.05+rs*0.13,MAT.darkMetal);
+  dbox(bgun,0.05,0.15,0.06,0,-0.13,0.34,MAT.darkMetal);
+  dbox(bgun,0.07,0.1,0.11,0,0.17,0.1,MAT.darkMetal);
+  dsph(bgun,0.032,0,0.18,0.16,new THREE.MeshStandardMaterial({color:0xff2233,emissive:0xff2233,emissiveIntensity:2.6}),1,1,0.5);
+  var supp=dcyl(bgun,0.045,0.2,0,0.01,0.62,MAT.gunMetal,Math.PI/2);
   var barBg=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.13),
     new THREE.MeshBasicMaterial({color:0x111111,transparent:true,opacity:0.65,depthWrite:false,side:THREE.DoubleSide}));
   barBg.position.y=2.46;grp.add(barBg);
@@ -2364,7 +2903,7 @@ function buildSoldier(team,name){
     new THREE.MeshBasicMaterial({color:isSquad?0x2ee59d:0xff4455,depthWrite:false,side:THREE.DoubleSide}));
   barFg.position.set(0,2.46,0.012);grp.add(barFg);
   var nameSp=nameSprite(name,isSquad?"#2ee59d":"#ff5566");grp.add(nameSp);
-  return {grp:grp,legL:legL,legR:legR,barBg:barBg,barFg:barFg,bgun:bgun,nameSp:nameSp,hitMeshes:hit};
+  return {grp:grp,legL:legL,legR:legR,armL:armL,armR:armR,barBg:barBg,barFg:barFg,bgun:bgun,nameSp:nameSp,hitMeshes:hit};
 }
 var botFlashLight=null;
 function clearBots(){
@@ -2376,7 +2915,7 @@ function makeBot(spawn,idx,team){
   var botName=team==="squad"?SQUAD_NAMES[idx%SQUAD_NAMES.length]:BOT_NAMES[idx%BOT_NAMES.length];
   var model=buildSoldier(team,botName);
   model.grp.position.set(spawn.x,0,spawn.z);scene.add(model.grp);
-  var bot={grp:model.grp,legL:model.legL,legR:model.legR,barBg:model.barBg,barFg:model.barFg,
+  var bot={grp:model.grp,legL:model.legL,legR:model.legR,armL:model.armL,armR:model.armR,barBg:model.barBg,barFg:model.barFg,
     bgun:model.bgun,nameSp:model.nameSp,team:team,
     hp:100,alive:true,idx:idx,name:botName,kills:0,deaths:0,crouchT:rand(2,5),crouched:false,
     speed:team==="squad"?rand(3.6,4.4):rand(3.1,4.3),prefDist:rand(11,20),strafePh:rand(0,9),
@@ -2444,7 +2983,8 @@ function updateHUD(){
   $("hpNum").textContent=Math.max(0,Math.ceil(player.hp));
   $("hpFill").style.width=clamp(player.hp,0,100)+"%";
   $("hpFill").style.background=player.hp>35?"linear-gradient(90deg,#00a86b,#2ee59d)":"linear-gradient(90deg,#b8122a,#ff5566)";
-  $("rankLab").textContent=(typeof profile!=="undefined"&&profile.loggedIn?profile.name+" · ":"")+rankFor(match.totalKills);
+  $("rankLab").textContent=rankLabel();
+  $("rankLab").style.color=rankInfo(currentRp()).tier.color;
   $("gunName").textContent=GUNS[selGun].name;
   $("ammoNum").innerHTML=gun.ammo+" <small>/ ∞</small>";
   $("reloadLab").textContent=gun.reloading>0?"RELOADING…":(gun.ammo===0?"R / RELOAD চাপো":"");
@@ -2563,7 +3103,7 @@ function killBot(bot,headshot,source){
   if(bot.team==="foe"){
     match.you++;
     if(source==="player"){
-      match.kills++;match.totalKills++;match.streak++;
+      match.kills++;match.totalKills++;match.streak++;if(headshot)match.headshots++;
       match.bestStreak=Math.max(match.bestStreak,match.streak);
       if(selGun==="bengal"){clawFx(pos);sfx.roar();}
       else if(selGun==="shapla"){burst(pos,0xf472b6,46,5.2,0.24,0.9,3.2);burst(pos,0x2ee59d,24,3.6,0.2,0.8,3);tone(520,0.3,0.25,"sine",980);}
@@ -2779,6 +3319,13 @@ function animateBot(bot,dt,moving){
   if(moving)bot.walkPh+=dt*9;
   bot.legL.rotation.x=Math.sin(bot.walkPh)*0.65;
   bot.legR.rotation.x=-Math.sin(bot.walkPh)*0.65;
+  if(bot.armL){
+    var swing=moving?Math.sin(bot.walkPh)*0.16:Math.sin(elapsed*1.7+bot.strafePh)*0.03;
+    bot.armL.rotation.x=-0.92+swing;
+    bot.armR.rotation.x=-1.08-swing*0.7;
+    bot.bgun.position.y=1.48+(moving?Math.abs(Math.sin(bot.walkPh))*0.035:Math.sin(elapsed*1.7+bot.strafePh)*0.012);
+    bot.bgun.rotation.x=moving?Math.sin(bot.walkPh)*0.05:0;
+  }
   bot.grp.position.y=Math.abs(Math.sin(bot.walkPh))*0.05;
   bot.barBg.lookAt(camera.position);
   bot.barFg.lookAt(camera.position);
@@ -2986,7 +3533,7 @@ function startMatch(){
   audio();sfx.click();
   loadMap(selMap);
   buildViewGun(selGun);
-  match={you:0,foe:0,time:180,kills:0,deaths:0,shots:0,hits:0,streak:0,bestStreak:0,totalKills:match.totalKills||0,lastKillAt:-99,chain:0};
+  match={you:0,foe:0,time:180,kills:0,deaths:0,shots:0,hits:0,headshots:0,streak:0,bestStreak:0,totalKills:match.totalKills||0,lastKillAt:-99,chain:0};
   player.nades=2;nadeCool=0;grenades.forEach(function(gr){scene.remove(gr.obj);});grenades=[];
   gun={ammo:GUNS[selGun].mag,reloading:0,cool:0,ads:false,recoil:0,bob:0};
   player.hp=100;player.alive=true;
@@ -3016,7 +3563,7 @@ function endMatch(won){
   $("stKills").textContent=match.kills;
   $("stDeaths").textContent=match.deaths;
   $("stAcc").textContent=(match.shots?Math.min(100,Math.round(match.hits/match.shots*100)):0)+"%";
-  $("stRank").textContent=rankFor(match.totalKills);
+  $("stRank").textContent=rankInfo(currentRp()).label;
   if(typeof onMatchEnd==="function")onMatchEnd(won);
   $("endOv").classList.add("on");
   if(won){sfx.kill();setTimeout(function(){sfx.roar();},350);}
@@ -3083,7 +3630,7 @@ function setShadow(size,on){
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
   }
 }
-var gfxSuffix="✨ Bloom · SSAO · PBR";
+var gfxSuffix="✨ HDR · Bloom · SSAO · PBR";
 function applyQuality(){
   var dpr=window.devicePixelRatio||1,mobile=window.innerWidth<900;
   if(selQuality==="ultra"){
@@ -3109,7 +3656,7 @@ function applyQuality(){
   if(rtScene){disposeRT(rtScene);rtScene=null;}   /* force post targets to rebuild */
   gfxSuffix=(selQuality==="auto"&&isSoftwareGL)?"⚡ Auto · software GPU — direct render":
     selQuality==="low"?"⚡ Low · direct render":
-    "✨ "+selQuality.toUpperCase()+" · Bloom · SSAO · PBR · ACES";
+    "✨ "+selQuality.toUpperCase()+" · HDR Bloom · SSAO · PBR · ACES · Aerial fog";
   $("fpsLab").textContent=gfxSuffix;
 }
 
@@ -3327,18 +3874,23 @@ function closeOv(id){$(id).classList.remove("on");}
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){closeOv(b.getAttribute("data-close"));});
 });
-["profileOv","roomOv","boardOv","controlsOv"].forEach(function(id){
+["profileOv","roomOv","boardOv","controlsOv","rankOv"].forEach(function(id){
   $(id).addEventListener("click",function(e){if(e.target===$(id))closeOv(id);});
 });
+$("rankStrip").addEventListener("click",function(){audio();sfx.click();updateRankUI();openOv("rankOv");});
 
 /* ---------- profile / login (session) ---------- */
-var profile={name:"Bengal-1",color:"#00a86b",loggedIn:false,xp:0,level:1,wins:0,matches:0,sessionKills:0};
+var profile={name:"Bengal-1",color:"#00a86b",loggedIn:false,xp:0,level:1,wins:0,matches:0,sessionKills:0,
+  rp:0,peakRp:0,protection:1,winStreak:0,mvps:0,rankedMatches:0};
 function profileName(){return profile.name;}
 function updateProfileUI(){
-  $("profileChip").textContent=profile.loggedIn?(profile.name+" · Lv "+profile.level):"Login";
-  $("profileStats").innerHTML=profile.loggedIn?
-    ("<b>"+esc(profile.name)+"</b> · Level <b>"+profile.level+"</b> · XP <b>"+profile.xp+"</b><br>Match: "+profile.matches+" · Win: "+profile.wins+" · Session kills: "+profile.sessionKills+"<br>Profile ei session-e save ache.") :
-    "Guest mode-e khelcho. Login korle XP, level ar leaderboard-e nam thakbe — <b>ei session-e</b> save thakbe.";
+  $("profileChip").textContent=(profile.loggedIn?profile.name+" · ":"")+rankInfo(profile.rp).label;
+  var rk=rankInfo(profile.rp);
+  $("profileStats").innerHTML=(profile.loggedIn?
+    ("<b>"+esc(profile.name)+"</b> · Level <b>"+profile.level+"</b> · XP <b>"+profile.xp+"</b><br>Match: "+profile.matches+" · Win: "+profile.wins+" · Session kills: "+profile.sessionKills+"<br>") :
+    "Guest mode-e khelcho — ranked RP guest-eo uthbe. Login korle callsign leaderboard-e thakbe.<br>")+
+    rankEmblemHtml(rk,"xs")+"<b>"+rk.label+"</b> ("+rk.tier.medal+") · <b>"+rk.rp+" RP</b> · Peak "+rankInfo(profile.peakRp).label+
+    " · 🛡 ×"+profile.protection+" · MVP ×"+profile.mvps+"<br>Rank ei session-e save ache — lobby-r rank bar-e ladder dekho.";
 }
 $("avatarRow").addEventListener("click",function(e){
   var dot=e.target.closest("[data-color]");if(!dot)return;
@@ -3361,11 +3913,12 @@ $("profileBtn").addEventListener("click",function(){audio();sfx.click();updatePr
 
 /* ---------- leaderboard ---------- */
 function boardRows(){
-  var rows=[{name:profileName()+(profile.loggedIn?"":" (Guest)"),team:"Squad 🟢",kills:match.kills,deaths:match.deaths,me:true,cls:"squad"}];
+  var rows=[{name:profileName()+(profile.loggedIn?"":" (Guest)"),team:"Squad 🟢",kills:match.kills,deaths:match.deaths,me:true,cls:"squad",rank:rankInfo(profile.rp)}];
   if(peerConnected)rows.push({name:remoteName+" 🌐",team:"Squad 🟢",kills:remoteKills,deaths:remoteDeaths,cls:"squad"});
   if(bots.length){
-    bots.forEach(function(b){
-      rows.push({name:b.name,team:b.team==="squad"?"Squad 🟢":"Foe 🔴",kills:b.kills,deaths:b.deaths,cls:b.team});
+    bots.forEach(function(b,i){
+      var botRp=[820,640,520,390,300,210,150,90][i%8]+b.kills*12;
+      rows.push({name:b.name,team:b.team==="squad"?"Squad 🟢":"Foe 🔴",kills:b.kills,deaths:b.deaths,cls:b.team,rank:rankInfo(botRp)});
     });
   }else{
     SQUAD_NAMES.forEach(function(n){rows.push({name:n,team:"Squad 🟢",kills:0,deaths:0,cls:"squad"});});
@@ -3379,7 +3932,9 @@ function renderBoard(){
   var rows=boardRows();
   body.innerHTML=rows.map(function(r,i){
     var kd=r.deaths?(r.kills/r.deaths).toFixed(2):r.kills.toFixed(2);
-    return "<tr class=\""+r.cls+(r.me?" me":"")+"\"><td>"+(i+1)+". "+esc(r.name)+(i===0?" 👑":"")+"</td><td>"+r.team+"</td><td>"+r.kills+"</td><td>"+r.deaths+"</td><td>"+kd+"</td></tr>";
+    return "<tr class=\""+r.cls+(r.me?" me":"")+"\"><td>"+(i+1)+". "+(r.rank?rankEmblemHtml(r.rank,"xs"):"")+esc(r.name)+(i===0?" 👑":"")+
+      (r.rank?"<div style=\"font-size:11.5px;color:"+r.rank.tier.color+";font-weight:700\">"+r.rank.label+" · "+r.rank.rp+" RP</div>":"")+
+      "</td><td>"+r.team+"</td><td>"+r.kills+"</td><td>"+r.deaths+"</td><td>"+kd+"</td></tr>";
   }).join("");
   $("tabBoardBody").innerHTML=rows.map(function(r,i){
     return "<tr style=\"border-bottom:1px solid rgba(255,255,255,.09)"+(r.me?";background:rgba(255,215,94,.13);font-weight:700":"")+"\">"+
@@ -3396,13 +3951,80 @@ function onMatchEnd(won){
   profile.xp+=gain;
   var newLevel=Math.floor(profile.xp/200)+1;
   var leveled=newLevel>profile.level;profile.level=newLevel;
-  updateProfileUI();renderBoard();
+  /* ----- RANKED POINTS (PUBG/CODM style) ----- */
+  var before=rankInfo(profile.rp);
+  var acc=match.shots?match.hits/match.shots:0;
+  var rowsAll=boardRows();
+  var isMvp=rowsAll.length&&rowsAll[0].me&&match.kills>0;
+  if(isMvp)profile.mvps++;
+  profile.winStreak=won?profile.winStreak+1:0;
+  var tierScale=1+before.tierIdx*0.12;              /* uporer tier-e loss beshi, gain ektu kom */
+  var parts=[];
+  var base=won?Math.round(18/Math.sqrt(tierScale)):-Math.round(13*tierScale);
+  parts.push([(won?"🏆 Match win":"Match loss"),base]);
+  if(match.kills)parts.push(["🎯 Kill ×"+match.kills,match.kills*2]);
+  if(match.headshots)parts.push(["🎯 Headshot ×"+match.headshots,match.headshots]);
+  if(isMvp)parts.push(["👑 MVP",7]);
+  if(match.bestStreak>=3)parts.push(["🔥 "+match.bestStreak+" kill streak",Math.min(8,(match.bestStreak-2)*2)]);
+  if(acc>=0.35&&match.shots>=8)parts.push(["🎯 Accuracy "+Math.round(acc*100)+"%",4]);
+  else if(acc>=0.22&&match.shots>=8)parts.push(["🎯 Accuracy "+Math.round(acc*100)+"%",2]);
+  var diff=match.you-match.foe;
+  if(won&&diff>=6)parts.push(["💪 Dominant win ("+match.you+"-"+match.foe+")",4]);
+  if(!won&&diff>=-2)parts.push(["⚔ Close fight ("+match.you+"-"+match.foe+")",5]);
+  if(match.deaths>match.kills+3)parts.push(["💀 Beshi death ("+match.deaths+")",-Math.min(6,match.deaths-match.kills-2)]);
+  var delta=parts.reduce(function(a,p){return a+p[1];},0);
+  if(!won&&delta>14)delta=14;                        /* harle cap, kintu bhalo khelle plus hote pare */
+  if(won&&delta<8)delta=8;                           /* win-e minimum RP */
+  var newRp=Math.max(0,profile.rp+delta);
+  var after=rankInfo(newRp);
+  var protectedUsed=false;
+  if(delta<0&&(after.tierIdx<before.tierIdx||(after.tierIdx===before.tierIdx&&after.divIdx<before.divIdx))){
+    if(profile.protection>0){
+      profile.protection--;protectedUsed=true;
+      newRp=before.divStart;after=rankInfo(newRp);delta=newRp-profile.rp;
+    }
+  }
+  var promoted=after.tierIdx>before.tierIdx||(after.tierIdx===before.tierIdx&&after.divIdx>before.divIdx);
+  var demoted=after.tierIdx<before.tierIdx||(after.tierIdx===before.tierIdx&&after.divIdx<before.divIdx);
+  profile.rp=newRp;profile.rankedMatches++;
+  profile.peakRp=Math.max(profile.peakRp,newRp);
+  var protEarned=false;
+  if(won&&profile.winStreak>0&&profile.winStreak%3===0&&profile.protection<3){profile.protection++;protEarned=true;}
+  /* rank result panel */
+  $("rrEmblem").innerHTML=rankEmblemHtml(after,"sm");
+  $("rrTitle").textContent=after.label+" · "+after.tier.medal;
+  $("rrTitle").style.color=after.tier.color;
+  $("rrSub").textContent=promoted?("🎉 PROMOTION! "+before.label+" → "+after.label):
+    demoted?("📉 Demotion: "+before.label+" → "+after.label):
+    protectedUsed?"🛡 Rank Protection banchiye dilo — division thaklo!":
+    (after.top?"👑 Conqueror — ekhon RP baranoi khela":after.toNext+" RP baki "+after.nextLabel+"-te");
+  var dEl=$("rankDelta");
+  dEl.textContent=(delta>=0?"+":"")+delta+" RP";
+  dEl.className=delta>=0?"up":"down";
+  $("rrBarFill").style.width="0%";
+  setTimeout(function(){$("rrBarFill").style.width=Math.round(after.tierProgress*100)+"%";},60);
+  $("rankBreakdown").innerHTML=parts.map(function(p){
+      return p[0]+" <span class=\""+(p[1]>=0?"plus":"minus")+"\">"+(p[1]>=0?"+":"")+p[1]+"</span>";
+    }).join(" · ")+
+    (protectedUsed?"<br>🛡 <b>Protection used</b> — baki ×"+profile.protection:"")+
+    (protEarned?"<br>🛡 <b>+1 Rank Protection</b> — "+profile.winStreak+" win streak! 🔥":"")+
+    "<br>Mot: <b>"+after.rp+" RP</b> · Peak "+rankInfo(profile.peakRp).label;
+  $("stRank").textContent=after.label;
+  if(promoted){
+    $("promoEmblem").innerHTML=rankEmblemHtml(after);
+    $("promoTitle").textContent=after.tierIdx>before.tierIdx?"Tier Up! 🎉":"Promotion! 🎉";
+    $("promoSub").textContent=before.label+" → "+after.label+" · "+after.tier.medal+" · "+after.rp+" RP";
+    var pb=$("promoBanner");pb.classList.add("on");
+    setTimeout(function(){pb.classList.remove("on");},2600);
+    sfx.kill();setTimeout(function(){sfx.roar();},300);
+  }
+  updateProfileUI();updateRankUI();updateHUD();renderBoard();
   var rows=boardRows().slice(0,6);
   $("endBoard").innerHTML="<div style=\"font-family:'Barlow Condensed';letter-spacing:.16em;color:#9fd8ba;font-weight:700\"><span>🏆 TOP STANDINGS</span><span>+"+gain+" XP"+(leveled?" · LEVEL UP "+newLevel+"! 🎉":"")+"</span></div>"+
     rows.map(function(r,i){
       return "<div"+(r.me?" style=\"background:rgba(255,215,94,.13);font-weight:700\"":"")+"><span>"+(i+1)+". "+esc(r.name)+" · "+r.team+"</span><span>"+r.kills+"K / "+r.deaths+"D</span></div>";
     }).join("");
-  toast("+"+gain+" XP"+(leveled?" — Level "+newLevel+"! 🎉":"")+" · "+profile.name+" Lv "+profile.level);
+  toast((delta>=0?"+":"")+delta+" RP · "+after.label+" ("+after.rp+" RP) · +"+gain+" XP");
 }
 
 /* ---------- physics props: barrels, crates, balls ---------- */
@@ -4268,10 +4890,10 @@ function dz(v,dead){
   return Math.sign(v)*Math.min(1,(Math.abs(v)-dead)/(1-dead));
 }
 function anyOverlayOpen(){
-  return ["profileOv","roomOv","boardOv","controlsOv"].some(function(id){return $(id).classList.contains("on");});
+  return ["profileOv","roomOv","boardOv","controlsOv","rankOv"].some(function(id){return $(id).classList.contains("on");});
 }
 function closeAllOverlays(){
-  ["profileOv","roomOv","boardOv","controlsOv"].forEach(closeOv);
+  ["profileOv","roomOv","boardOv","controlsOv","rankOv"].forEach(closeOv);
 }
 var MAP_ORDER=["mirpur","hatirjheel","puran","cox"],GUN_ORDER=["bengal","kalboishakhi","shapla"];
 function cycleMap(dir){
@@ -4370,6 +4992,7 @@ setInterval(function(){pollGamepad(0);},40);
 
 loadMap("mirpur");
 buildViewGun("bengal");
+updateRankUI();
 applyQuality();
 updateHUD();
 requestAnimationFrame(loop);
