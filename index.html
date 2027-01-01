@@ -565,6 +565,54 @@ body.input-touch .dmg-num.kill{font-size:43px}
   .play-row{margin-top:6px}
   #playBtn{min-height:48px;font-size:24px;padding:7px 10px}
 }
+
+/* ---------- v2.4.1 result screen compact: Next/Quit button sobsomoy dekha jabe ---------- */
+/* explicit dvh cap — percentage max-height phone-e sheet-ke viewport-er baire pathiye disilo */
+#endOv .sheet,#pauseOv .sheet{max-height:calc(100dvh - 16px);min-height:0}
+#endOv .sheet{width:min(560px,100%);padding:14px 18px 12px}
+#endOv .sheet h2{font-size:38px}
+#endOv .bnline{margin-top:2px;font-size:14px}
+#endOv .stats{margin:10px 0;gap:6px}
+#endOv .stats div{padding:6px 2px}
+#endOv .stats b{font-size:24px}
+#endOv .stats small{font-size:10px}
+#rankResult{margin-top:8px;padding:9px 12px}
+#rankResult .rr-head{gap:9px}
+#rankResult .rank-emblem.sm{width:30px;height:34px}
+#rankResult .rank-emblem.sm .ri{font-size:13px}
+#rankResult .rank-emblem.sm .rd{font-size:8.5px}
+#rankResult .rr-title{font-size:21px}
+#rankDelta{font-size:28px}
+#rankResult .rank-bar{height:8px}
+#rankBreakdown{margin-top:6px;font-size:12.5px;line-height:1.45}
+#endBoard{margin-top:8px;font-size:13.5px}
+#endBoard div{padding:3px 8px;line-height:1.35}
+/* action footer: scroll area-r baire, sobsomoy niche fixed reachable */
+.end-actions{display:flex;gap:8px;padding-top:10px;margin-top:10px;
+  border-top:1px solid rgba(255,255,255,.14)}
+.end-actions button{flex:1;margin-top:0;min-height:48px;font-size:20px;padding:10px 8px}
+/* phone landscape: two column — left rank+stats, right standings, footer full width */
+@media(orientation:landscape) and (max-height:560px){
+  #endOv{padding:6px calc(8px + env(safe-area-inset-right))
+    calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+    calc(8px + env(safe-area-inset-left))}
+  #endOv .sheet{width:min(900px,100%);max-height:calc(100dvh - 12px);
+    padding:10px 14px 8px;border-top-width:4px}
+  #endOv .end-scroll{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;align-items:start}
+  #endOv .sheet h2{font-size:27px;text-align:left}
+  #endOv .bnline{text-align:left;font-size:13px}
+  #endOv .stats{margin:7px 0}
+  #endOv .stats b{font-size:20px}
+  #endOv #stRank{font-size:15px!important;padding-top:2px!important}
+  #rankResult{margin-top:6px;padding:7px 10px}
+  #rankResult .rr-title{font-size:19px}
+  #rankDelta{font-size:24px}
+  #rankBreakdown{font-size:11.5px;line-height:1.4}
+  #endBoard{margin-top:2px;font-size:13px}
+  #endBoard div{padding:2.5px 7px}
+  .end-actions{padding-top:8px;margin-top:8px}
+  .end-actions button{min-height:44px;font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -616,7 +664,7 @@ body.input-touch .dmg-num.kill{font-size:43px}
       <h1>Bangla <span>War</span></h1>
       <div class="tag">তোমার শহর, তোমার যুদ্ধ — Your city, your war.</div>
     </div>
-    <div class="mode-chip"><b>SQUAD TDM · 4 vs 5 · <span class="ver-chip">v2.4.0</span></b><small>First to 12 · 3:00 · squad bots + P2P room<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
+    <div class="mode-chip"><b>SQUAD TDM · 4 vs 5 · <span class="ver-chip">v2.4.1</span></b><small>First to 12 · 3:00 · squad bots + P2P room<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
   </div>
   <div class="panel">
     <button id="rankStrip" aria-label="Ranked — rank ladder dekho">
@@ -698,22 +746,24 @@ body.input-touch .dmg-num.kill{font-size:43px}
 
 <div class="overlay" id="endOv"><div class="sheet">
   <div class="end-scroll">
+  <div class="end-left">
   <h2 id="endTitle" class="win">Victory</h2>
   <div class="bnline" id="endBn">ঢাকা তোমার!</div>
   <div class="stats">
     <div><b id="stKills">0</b><small>Kills</small></div>
     <div><b id="stDeaths">0</b><small>Deaths</small></div>
     <div><b id="stAcc">0%</b><small>Accuracy</small></div>
-    <div><b id="stRank" style="font-size:19px;padding-top:5px">Rookie V</b><small>Ranked</small></div>
+    <div><b id="stRank" style="font-size:17px;padding-top:3px">Rookie V</b><small>Ranked</small></div>
   </div>
   <div id="rankResult">
     <div class="rr-head"><span id="rrEmblem"></span>
-      <div><div class="rr-title" id="rrTitle">Rookie V</div><div style="font-size:13px;color:#b9cec0" id="rrSub">Ranked Points</div></div>
+      <div><div class="rr-title" id="rrTitle">Rookie V</div><div style="font-size:12px;color:#b9cec0" id="rrSub">Ranked Points</div></div>
       <div id="rankDelta" class="up">+0 RP</div></div>
-    <div class="rank-bar" style="margin-top:9px"><div id="rrBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#00a86b,#ffd75e,#f42a41);transition:width .9s"></div></div>
+    <div class="rank-bar" style="margin-top:6px"><div id="rrBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#00a86b,#ffd75e,#f42a41);transition:width .9s"></div></div>
     <div id="rankBreakdown"></div>
   </div>
-  <div id="endBoard"></div>
+  </div>
+  <div class="end-right"><div id="endBoard"></div></div>
   </div>
   <div class="end-actions">
   <button class="btn-red" id="againBtn">↻ Play again · Next</button>
@@ -847,7 +897,7 @@ body.input-touch .dmg-num.kill{font-size:43px}
       <li>Portrait-e khela para — tai rotate prompt asbe, chaile “tobuo khelo” o ache</li>
     </ul></div>
   </div>
-  <div class="f-note"><b>v2.4.0 · Mobile Fix:</b> sensitivity barano + slider, aim assist, floating joystick, boro FIRE/AIM button, gyro aim option, rank-up message ekhon choto corner card (button dhakbe na), result screen scroll + button niche fixed, frame drop hole auto smooth graphics, mobile-e bot halka easy.</div>
+  <div class="f-note"><b>v2.4.1 · Result Fix:</b> result screen compact — landscape-e two column (rank + standings pasapasi), Next / Quit button sobsomoy niche fixed, scroll charai dekha jay. <b>v2.4.0 · Mobile Fix:</b> sensitivity barano + slider, aim assist, floating joystick, boro FIRE/AIM button, gyro aim option, rank-up message choto corner card, frame drop hole auto smooth graphics, mobile-e bot halka easy.</div>
   <div class="btn-row"><button class="btn-red" data-close="controlsOv">✔ Bujhlam · Khelay Firo</button></div>
 </div></div>
 
@@ -4316,9 +4366,9 @@ function onMatchEnd(won){
   $("rankBreakdown").innerHTML=parts.map(function(p){
       return p[0]+" <span class=\""+(p[1]>=0?"plus":"minus")+"\">"+(p[1]>=0?"+":"")+p[1]+"</span>";
     }).join(" · ")+
-    (protectedUsed?"<br>🛡 <b>Protection used</b> — baki ×"+profile.protection:"")+
-    (protEarned?"<br>🛡 <b>+1 Rank Protection</b> — "+profile.winStreak+" win streak! 🔥":"")+
-    "<br>Mot: <b>"+after.rp+" RP</b> · Peak "+rankInfo(profile.peakRp).label;
+    (protectedUsed?" · 🛡 <b>Protection used</b> — baki ×"+profile.protection:"")+
+    (protEarned?" · 🛡 <b>+1 Rank Protection</b> — "+profile.winStreak+" win streak! 🔥":"")+
+    " · Mot: <b>"+after.rp+" RP</b> · Peak "+rankInfo(profile.peakRp).label;
   $("stRank").textContent=after.label;
   if(promoted){
     $("promoEmblem").innerHTML=rankEmblemHtml(after);
@@ -4329,7 +4379,7 @@ function onMatchEnd(won){
     sfx.kill();setTimeout(function(){sfx.roar();},300);
   }
   updateProfileUI();updateRankUI();updateHUD();renderBoard();
-  var rows=boardRows().slice(0,6);
+  var rows=boardRows().slice(0,5);
   $("endBoard").innerHTML="<div style=\"font-family:'Barlow Condensed';letter-spacing:.16em;color:#9fd8ba;font-weight:700\"><span>🏆 TOP STANDINGS</span><span>+"+gain+" XP"+(leveled?" · LEVEL UP "+newLevel+"! 🎉":"")+"</span></div>"+
     rows.map(function(r,i){
       return "<div"+(r.me?" style=\"background:rgba(255,215,94,.13);font-weight:700\"":"")+"><span>"+(i+1)+". "+esc(r.name)+" · "+r.team+"</span><span>"+r.kills+"K / "+r.deaths+"D</span></div>";
