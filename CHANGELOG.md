@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.3.1 — Playtest Bugfix (2027-01-01)
+
+Found by playing the game end-to-end (lobby → match → pause → rematch) and fixed:
+
+- ⚡ **Rematch freeze** — Play no longer rebuilds the whole map every time; same-map rematch only resets props/health/bots
+- 🧹 **GPU memory leaks** — map/gun/bot/FX resources are disposed properly between matches
+- 📱 **Multi-touch camera yank** — joystick/fire fingers no longer yank the camera
+- 🖱 **Click-to-lock firing** — clicking to lock the mouse no longer fires a shot
+- ⏸ **Esc pause** — leaving pointer lock now auto-pauses instead of the game running on
+- 🔄 **Portrait rotate gate** — bots no longer shoot you behind the rotate prompt
+- 🐢 **Low-FPS slow-motion** — game speed stays real-time on slower phones
+- 🧱 **Through-wall bot hits** — bots re-check line of sight per shot, no more burst hits through walls
+- ⌨️ **Enter restart** — a focused Play button no longer restarts the match on Enter/Space
+- ⏱ **Stale timers** — airstrike/reload timers from the previous match no longer fire in the next one
+- 🛡 **Spawn protection** — 1 second of protection after spawning
+
+### Notes
+- Rank Points/profile still live for the session only (no account backend yet)
+- Post effects still activate on a real GPU with WebGL fallback
+
 ## v2.3.0 — Ranked System & 3D Model Upgrade (2027-01-01)
 
 PUBG / CODM-style ranked play plus a full 3D modelling pass:
