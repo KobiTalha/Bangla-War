@@ -1,44 +1,194 @@
+<div align="center">
+
+![Bangla War banner](assets/banner.svg)
+
 # Bangla War — বাংলা ওয়ার
 
-**তোমার শহর, তোমার যুদ্ধ** — a browser FPS set in Bangladesh. No download: open the page and play.
+### তোমার শহর, তোমার যুদ্ধ — *Your city, your war.*
 
-🎮 **Play:** https://kobitalha.github.io/Bangla-War/
+**A browser FPS set in Bangladesh. No download, no install — open the link and play.**
 
-## Maps
-- **Mirpur Circle** — roundabout, red BRTC double-decker, CNG, rickshaw, metro rail, foot overbridge, Bangla signboards
-- **Hatirjheel** — bridge, lake, arch, boat, skyline
-- **Puran Dhaka** — narrow alleys, tea stalls, launch ghat, minaret
-- **Cox's Bazar** — Sugandha Beach, sea, palm trees, umbrellas, lifeguard tower, boats, hotels
+[![Play Now](https://img.shields.io/badge/▶_PLAY_NOW-kobitalha.github.io%2FBangla--War-0a7a3d?style=for-the-badge)](https://kobitalha.github.io/Bangla-War/)
+![Version](https://img.shields.io/badge/version-v2.3.0-blue?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Browser%20%7C%20PC%20%7C%20Mobile%20%7C%20Controller-orange?style=for-the-badge)
+![Tech](https://img.shields.io/badge/Three.js-WebGL%20%2F%20WebGPU-purple?style=for-the-badge)
 
-## Weapons
-- 🐅 **Royal Bengal** — assault rifle, tiger-stripe skin, claw-mark kill effect
-- ⚡ **Kalboishakhi** — bolt sniper with scope, lightning kill effect
-- 🌸 **Shapla** — SMG
+[🎮 Play](#-play-now) · [📸 Screenshots](#-screenshots) · [🗺 Maps](#-maps) · [🔫 Weapons](#-weapons) · [✨ Features](#-features) · [🎖 Ranked](#-ranked-system) · [🕹 Controls](#-controls) · [🚀 Releases](#-releases) · [🛠 Tech](#-tech-stack)
 
-## Features
-- 🏅 **Ranked system (v2.3.0)** — Season 1 Dhaka Ranked, PUBG/CODM-style tiers Rookie (Bronze) → Veteran (Silver) → Elite (Gold) → Pro (Platinum) → Master (Diamond) → Grandmaster (Crown) → Legendary (Ace) → Conqueror, each with V→I divisions, Rank Points, lobby rank strip + full ladder, end-of-match RP breakdown, promotion banner, rank protection and win-streak bonus
-- 🪖 **3D model upgrade (v2.3.0)** — camo soldier with articulated arms and helmet/NVG/radio/chest-rig kit, detailed view-gun (rails, red-dot, sling, camo sleeves), richer bus/CNG/rickshaw/buildings/trees, contact shadows, 512px textures, crisper shadows, sky haze and sharpening
-- ✨ **Graphics overhaul (v2.2.0)** — HDR post-processing: two-level bloom, SSAO, sun lens flare, ACES tonemapping + colour grade, chromatic aberration, film grain, MSAA; PMREM/PBR environment lighting, procedural shader sky, animated shader water, detailed building facades, wet-road reflections, instanced ground detail, and a new **Ultra** graphics mode (Auto scales by FPS)
-- 🎮 **Three-way controls (v2.1.0)** — Desktop (WASD + mouse, pointer lock), game controller (sticks, triggers, vibration), and mobile landscape (fullscreen + landscape lock, rotate prompt in portrait)
-- 👥 **Multiplayer** — 4v5 Squad Team Deathmatch with squad bots, plus real WebRTC peer-to-peer rooms: create a room, share the code, and position/shots/chat sync with your friend — no server needed
-- 🎙 **Voice chat** — mic on/off, mute, **V** push-to-talk, mic level meter
-- 💥 **Physics** — explosive barrels with chain explosions, knockable crates, rolling beach ball, gravity and bounce
-- 🏆 **Leaderboard + login** — callsign/avatar profile, XP and levels, live standings (hold **Tab**)
-- ⚡ **WebGPU** particle FX (rain/dust) where supported, with automatic WebGL fallback
-- 🪖 **glTF soldier model** loaded into every map
-- 📱 **PWA** — manifest, icon and Install App button (Add to Home Screen)
-- Minimap, killfeed, damage numbers, hit-direction indicator
-- 3-kill streak airstrike, helicopter flyby, grenade, crouch, health packs
-- Weather: Brishti (rain + thunder) and Bikel (golden hour)
-- Ambient city sound, Auto/Ultra/High/Low graphics, FPS meter, fullscreen
+</div>
 
-## Controls
-See [docs/CONTROLS.md](docs/CONTROLS.md). PC: WASD + mouse. Controller: sticks + RT/LT. Phone: landscape joystick + drag look + FIRE/AIM/JUMP/RELOAD buttons.
+---
 
-## Tech
-Single-file build: HTML/CSS/JavaScript + [Three.js](https://threejs.org/) (WebGL/WebGPU), WebRTC for peer-to-peer multiplayer and voice, Gamepad API for controllers. The whole game ships as `index.html` — no build step, hosted on GitHub Pages.
+## 🎮 Play Now
 
-## Release notes
-See [CHANGELOG.md](CHANGELOG.md) and [RELEASE_NOTES.md](RELEASE_NOTES.md) — latest: **v2.3.0**.
+👉 **https://kobitalha.github.io/Bangla-War/**
 
-Made by [KobiTalha](https://github.com/KobiTalha).
+| | |
+|---|---|
+| **Mode** | Squad Team Deathmatch — 4 vs 5, first to 12, 3:00 matches |
+| **Players** | You + squad bots, plus real peer-to-peer rooms with friends |
+| **Download** | None — runs in the browser as a single page |
+| **Devices** | Desktop, phone (landscape recommended) and game controller |
+
+> **Tip:** On phone, press **Play** and the game tries fullscreen + landscape lock automatically. Low-end phone? Switch graphics to **Low** in the lobby.
+
+---
+
+## 📸 Screenshots
+
+### Lobby — choose map, weapon, weather and rank
+![Bangla War lobby](assets/lobby.svg)
+
+### Gameplay — Mirpur Circle, HUD, minimap and squad bots
+![Bangla War gameplay](assets/gameplay.svg)
+
+### Ranked Ladder — Season 1 · Dhaka
+![Bangla War ranked ladder](assets/ranked.svg)
+
+---
+
+## 🗺 Maps
+
+Four hand-built Bangladesh locations, each with its own layout and fight style:
+
+| Map | Setting | Highlights |
+|---|---|---|
+| **Mirpur Circle** (মিরপুর ১০) | Roundabout, close combat | Red BRTC double-decker, CNG, rickshaw, metro-rail pillars, foot overbridge, Bangla signboards |
+| **Hatirjheel** | Bridge over the lake | Lake, arch bridge, boats, city skyline, animated shader water |
+| **Puran Dhaka** | Old-town alleys | Narrow goli, tea stalls, tangled wires, launch ghat, minaret |
+| **Cox's Bazar** | Sugandha Beach | Sea, palm trees, umbrellas, lifeguard tower, boats, hotels, rolling beach ball |
+
+**Weather & time:** 🌧 **Brishti** (rain + thunder + wet-road reflections) and 🌇 **Bikel** (golden hour), with clouds, birds, dust and ambient city sound (horns, rickshaw bells).
+
+---
+
+## 🔫 Weapons
+
+| Weapon | Type | Special |
+|---|---|---|
+| 🐅 **Royal Bengal** | Assault rifle | Tiger-stripe skin — kill effect leaves claw marks with a roar |
+| ⚡ **Kalboishakhi** | Bolt sniper | Lightning skin, scope — kill effect calls a storm cloud and lightning |
+| 🌸 **Shapla** | SMG | Fast close-range fire, 40-round magazine |
+
+Plus grenades, a 3-kill-streak **airstrike**, helicopter flyby, health packs, shell casings, weapon sway and camera shake.
+
+---
+
+## ✨ Features
+
+### 👥 Multiplayer & voice
+- **4v5 Squad TDM** — squad bots (Rahim, Karim, Sumon) fight on your side against 5 enemy bots with names and crouch AI.
+- **Real WebRTC peer-to-peer rooms** — create a room, share the code, and position / shots / chat sync with your friend. **No server needed.**
+- **Voice chat** — mic on/off, mute, mic-level meter and **V** push-to-talk on PC; hear your room partner when connected.
+
+### 💥 Physics & combat feel
+- Red **explosive barrels** with chain explosions, knockable crates and a rolling beach ball — gravity and bounce on props.
+- Damage numbers, hit-direction indicator, double/triple-kill banners, killfeed and minimap with squad/foe dots.
+
+### 🏆 Profile & leaderboard
+- Callsign/avatar **login**, XP and levels, live standings any time (hold **Tab** on PC).
+- *Note: profile and rank currently live for the session only — no account backend yet.*
+
+### ✨ Graphics
+- **HDR post-processing** — two-level bloom, depth-based SSAO, sun lens flare, ACES tonemapping + colour grade, chromatic aberration, film grain and MSAA anti-aliasing.
+- **PMREM/PBR environment lighting**, procedural shader sky (sun disc + animated clouds), animated shader water with fresnel reflection, sun glint and foam.
+- Detailed building facades (bump + emissive windows), wet-road reflections, lamp halos, instanced grass/debris, contact shadows and 512px textures.
+- **Ultra / Auto / High / Low** graphics modes — Auto scales quality by FPS; **WebGPU** rain/dust particle FX where supported, with automatic WebGL fallback.
+
+### 🪖 3D models
+- Camo soldier with articulated arms and helmet / NVG / radio / chest-rig kit.
+- Detailed view-gun with rails, red-dot sight, sling and camo sleeves.
+- Bus / CNG / rickshaw with mirrors, grille, cage, spokes and mudguards; buildings with parapets, shopfronts, rooftop dishes, solar panels and railings; branched layered trees.
+- A **glTF soldier model** (`bengal-soldier.glb`, embedded) loads into every map.
+
+### 📱 PWA
+- Manifest, icon and **Install App** button — use *Add to Home Screen*. Offline play is not guaranteed on this single-file host.
+
+---
+
+## 🎖 Ranked System
+
+**Season 1 · Dhaka Ranked** — a PUBG / CODM-style ladder:
+
+```
+Rookie (Bronze) → Veteran (Silver) → Elite (Gold) → Pro (Platinum)
+→ Master (Diamond) → Grandmaster (Crown) → Legendary (Ace) → Conqueror
+```
+
+- Every tier has **V → IV → III → II → I** divisions; higher tiers need more Rank Points.
+- Lobby **rank strip** opens the full Ranked Ladder with protection rules.
+- **RP breakdown** after every match — win, kills, headshots, MVP, streak and accuracy all count; a strong performance in a loss can still gain RP.
+- **Promotion banner**, **rank protection** (saves you once from demotion; 3-win streak earns a new one) and win-streak bonus.
+- Rank emblems shown in the HUD, leaderboard and profile.
+
+---
+
+## 🕹 Controls
+
+Full mapping: **[docs/CONTROLS.md](docs/CONTROLS.md)** — also in the in-game 🕹 Controls overlay.
+
+### 🖥 Desktop
+| Key | Action | Key | Action |
+|---|---|---|---|
+| **WASD** | Move | **Space** | Jump |
+| **Mouse** | Look (pointer lock) | **Shift** | Sprint |
+| **Click / hold** | Fire | **R** | Reload |
+| **Right-click** | Aim / sniper scope | **G** | Grenade |
+| **E** | Airstrike (when unlocked) | **C** | Crouch |
+| **V** | Push-to-talk | **Tab** (hold) | Leaderboard |
+
+### 🎮 Controller (Xbox-style)
+Left stick move · right stick look · **RT** fire · **LT** aim · **A** jump/Play · **B** crouch · **X** reload · **Y** airstrike · **LB** grenade · **RB/L3** sprint · **Start** pause · **Back** leaderboard · **D-pad** changes map/gun in the lobby · vibration on shoot/hurt/kill.
+
+### 📱 Phone (landscape)
+Left joystick move (push fully = sprint) · drag right side to look · **FIRE / AIM / JUMP / RELOAD / NADE / CROUCH** buttons · notch-safe HUD · portrait shows a rotate prompt, with a “play in portrait anyway” option.
+
+---
+
+## 🚀 Releases
+
+| Version | Date | Highlights |
+|---|---|---|
+| **v2.3.0** | 2027-01-01 | 🎖 Ranked system (Season 1 Dhaka, Rookie → Conqueror) + 3D model upgrade |
+| **v2.2.0** | 2027-01-01 | ✨ Graphics overhaul — HDR bloom/SSAO, shader sky & water, Ultra mode |
+| **v2.1.0** | 2027-01-01 | 🖥🎮📱 Desktop, controller & mobile-landscape controls |
+| **v2.0.0** | 2027-01-01 | 👥 Squad multiplayer, WebRTC rooms, voice chat, physics, Cox's Bazar, leaderboard, WebGPU, glTF, PWA |
+| **v1.1.0** | 2027-01-01 | Renamed to **Bangla War**; Puran Dhaka, Shapla SMG, weather, grenade/crouch |
+| **v1.0.0** | 2027-01-01 | First release as *Dhaka Strike* — Mirpur Circle & Hatirjheel, Royal Bengal & Kalboishakhi |
+
+Full details: **[CHANGELOG.md](CHANGELOG.md)** · Latest release: **[RELEASE_NOTES.md](RELEASE_NOTES.md)**
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Rendering | [Three.js](https://threejs.org/) — WebGL, with WebGPU particle FX where supported |
+| Language | HTML / CSS / JavaScript — single-file build, no build step |
+| Multiplayer & voice | WebRTC peer-to-peer (no game server) |
+| Controller | Gamepad API with vibration |
+| Models | Procedural 3D + embedded glTF (`bengal-soldier.glb`) |
+| Hosting | GitHub Pages |
+
+The whole game ships as one `index.html` (~1.5 MB). Clone the repo and open `index.html`, or just play the live link above.
+
+---
+
+## ⚠️ Known Limits
+
+- Rank Points and profile live for the session only (no account backend yet).
+- Post effects activate on a real GPU; software/headless WebGL falls back to direct rendering.
+- WebGPU FX need a supporting browser/device; others get the WebGL fallback.
+- PWA offline service worker cannot be served from this single-file host.
+- Orientation lock depends on the browser — iOS has no lock, so the rotate prompt guides you there.
+
+---
+
+<div align="center">
+
+**Made by [KobiTalha](https://github.com/KobiTalha)** · তোমার শহর, তোমার যুদ্ধ 🇧🇩
+
+⭐ Star the repo if you enjoyed it — and share the room code with a friend!
+
+</div>
