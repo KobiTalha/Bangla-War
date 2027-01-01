@@ -9,7 +9,7 @@
 **A browser FPS set in Bangladesh. No download, no install — open the link and play.**
 
 [![Play Now](https://img.shields.io/badge/▶_PLAY_NOW-kobitalha.github.io%2FBangla--War-0a7a3d?style=for-the-badge)](https://kobitalha.github.io/Bangla-War/)
-![Version](https://img.shields.io/badge/version-v2.3.1-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v2.4.0-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-Browser%20%7C%20PC%20%7C%20Mobile%20%7C%20Controller-orange?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Three.js-WebGL%20%2F%20WebGPU-purple?style=for-the-badge)
 
@@ -145,10 +145,24 @@ Left joystick move (push fully = sprint) · drag right side to look · **FIRE / 
 
 ---
 
+## 📱 Mobile Fix (v2.4.0)
+
+Phone play got a full pass after real-device playtesting — desktop is unchanged:
+
+- 🎚 **Sensitivity** — touch look defaults to 135% with a lobby slider, so aiming no longer feels slow
+- 🎯 **Aim assist** — gentle snap/slowdown near enemies on touch
+- 🕹 **Floating joystick** — movement starts where your thumb lands; bigger FIRE/AIM buttons
+- 🧭 **Gyro aim** — optional toggle (off by default)
+- 🏅 **Rank-up card** — small top-corner card that never covers the Next / Quit buttons (mobile + desktop)
+- 📜 **Result & pause screens** — scrollable, with action buttons fixed and always reachable
+- ⚡ **Auto smooth mode** — graphics step down automatically when frame rate drops
+- 🤖 Slightly fairer bots on touch devices, clearer hit markers and damage numbers
+
 ## 🚀 Releases
 
 | Version | Date | Highlights |
 |---|---|---|
+| **v2.4.0** | 2027-01-02 | 📱 Mobile fix — sensitivity slider, aim assist, floating joystick, gyro, rank-up card bug |
 | **v2.3.1** | 2027-01-01 | 🐛 Playtest bugfix — rematch freeze, GPU leaks, touch/pointer-lock, spawn protection |
 | **v2.3.0** | 2027-01-01 | 🎖 Ranked system (Season 1 Dhaka, Rookie → Conqueror) + 3D model upgrade |
 | **v2.2.0** | 2027-01-01 | ✨ Graphics overhaul — HDR bloom/SSAO, shader sky & water, Ultra mode |
