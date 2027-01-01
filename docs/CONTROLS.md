@@ -35,9 +35,12 @@ Three ways to play: desktop, controller, and mobile landscape. The lobby shows a
 
 ## 📱 Phone / touch (landscape recommended)
 - Pressing **Play** tries fullscreen + landscape lock automatically
-- **Left joystick** — move (push fully to sprint)
+- **Floating joystick** — touch the left side and move; the joystick starts where your thumb lands (push fully to sprint)
 - **Drag right side** — look
-- **FIRE / AIM / JUMP / RELOAD / NADE / CROUCH** buttons
+- **Sensitivity slider** (lobby) — touch look speed, defaults to 135%; raise it if aiming feels slow
+- **Aim assist** — gentle snap/slowdown near enemies on touch, always on for phone play
+- **Gyro aim toggle** (lobby) — tilt the phone to aim; off by default, browser may ask motion permission
+- **FIRE / AIM / JUMP / RELOAD / NADE / CROUCH** buttons — FIRE and AIM are extra large for thumbs
 - Voice button — toggle mic in a multiplayer room
 - Compact landscape lobby and notch-safe HUD
 - In **portrait**, a rotate-to-landscape prompt appears — you can still choose "play in portrait anyway"
