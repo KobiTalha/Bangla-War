@@ -9,7 +9,7 @@
 **A browser FPS set in Bangladesh. No download, no install — open the link and play.**
 
 [![Play Now](https://img.shields.io/badge/▶_PLAY_NOW-kobitalha.github.io%2FBangla--War-0a7a3d?style=for-the-badge)](https://kobitalha.github.io/Bangla-War/)
-![Version](https://img.shields.io/badge/version-v2.3.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v2.3.1-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-Browser%20%7C%20PC%20%7C%20Mobile%20%7C%20Controller-orange?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Three.js-WebGL%20%2F%20WebGPU-purple?style=for-the-badge)
 
@@ -149,6 +149,7 @@ Left joystick move (push fully = sprint) · drag right side to look · **FIRE / 
 
 | Version | Date | Highlights |
 |---|---|---|
+| **v2.3.1** | 2027-01-01 | 🐛 Playtest bugfix — rematch freeze, GPU leaks, touch/pointer-lock, spawn protection |
 | **v2.3.0** | 2027-01-01 | 🎖 Ranked system (Season 1 Dhaka, Rookie → Conqueror) + 3D model upgrade |
 | **v2.2.0** | 2027-01-01 | ✨ Graphics overhaul — HDR bloom/SSAO, shader sky & water, Ultra mode |
 | **v2.1.0** | 2027-01-01 | 🖥🎮📱 Desktop, controller & mobile-landscape controls |
