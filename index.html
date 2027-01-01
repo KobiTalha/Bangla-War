@@ -482,6 +482,89 @@ body.has-pad #padHud{display:block}
   #playBtn{min-height:54px;font-size:30px;padding:9px 10px}
   .controls-hint{font-size:12px;line-height:1.42;padding:6px 12px}
 }
+
+/* ---------- v2.4.0 mobile fix ---------- */
+/* rank-up: choto corner card — button kokhono dhaka porbe na (mobile + desktop) */
+#promoBanner{inset:auto;top:calc(10px + max(env(safe-area-inset-top),0px));
+  right:calc(10px + env(safe-area-inset-right));left:auto;bottom:auto;z-index:48;
+  width:min(292px,74vw);pointer-events:none;background:none}
+#promoBanner .pb-in{display:flex;align-items:center;gap:11px;text-align:left;
+  background:rgba(10,18,12,.94);border:1px solid #ffd75e;border-top:4px solid #ffd75e;
+  padding:9px 13px 9px 10px;box-shadow:0 12px 34px rgba(0,0,0,.6);animation:pbpop .45s cubic-bezier(.16,1.4,.3,1)}
+#promoBanner .rank-emblem{width:42px;height:47px;margin:0;flex:0 0 auto}
+#promoBanner .rank-emblem .ri{font-size:19px}#promoBanner .rank-emblem .rd{font-size:10px}
+#promoBanner h2{margin:0;font-size:26px;letter-spacing:.05em}
+#promoBanner p{margin:1px 0 0;font-size:13px;line-height:1.3}
+/* result / pause sheet: scroll hobe, action button niche fixed reachable */
+.overlay{padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+  calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(12px + env(safe-area-inset-left))}
+#endOv .sheet,#pauseOv .sheet{display:flex;flex-direction:column;max-height:100%;overflow:hidden}
+.end-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding-right:2px}
+.end-actions{flex:0 0 auto;padding-top:4px;background:rgba(8,18,15,.98)}
+.end-actions button{margin-top:8px}
+/* boro thumb-friendly touch button */
+body.input-touch #fireBtn{width:104px;height:104px;font-size:21px;right:calc(18px + env(safe-area-inset-right))}
+body.input-touch #aimBtn{width:68px;height:68px;font-size:15px;right:calc(26px + env(safe-area-inset-right));
+  bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.input-touch #jumpBtn{width:62px;height:62px;right:calc(134px + env(safe-area-inset-right))}
+body.input-touch #reloadBtn{width:62px;height:62px;right:calc(106px + env(safe-area-inset-right));
+  bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.input-touch #joy{width:122px;height:122px;will-change:left,top}
+body.input-touch #joy.floating{background:rgba(5,12,10,.55);border-color:rgba(255,215,94,.75)}
+/* sensitivity slider + gyro */
+#sensRange{width:118px;accent-color:#ffd75e;height:34px;cursor:pointer}
+#sensVal{font-family:"Barlow Condensed";font-size:16px;color:#ffd75e;min-width:44px}
+#gyroBtn.on{background:#ffd75e;color:#141a10;border-color:#ffd75e}
+.ver-chip{color:#ffd75e;font-weight:800}
+/* mobile-e hit marker + damage number clear */
+body.input-touch #hitmark{width:36px;height:36px;filter:drop-shadow(0 0 5px #000)}
+body.input-touch #hitmark i:nth-child(1),body.input-touch #hitmark i:nth-child(2){width:4px;height:11px}
+body.input-touch #hitmark i:nth-child(3),body.input-touch #hitmark i:nth-child(4){height:4px;width:11px}
+body.input-touch .dmg-num{font-size:31px;text-shadow:0 2px 0 #000,0 0 8px #000}
+body.input-touch .dmg-num.head{font-size:41px}
+body.input-touch .dmg-num.kill{font-size:43px}
+@media(orientation:landscape) and (max-height:560px){
+  body.input-touch #fireBtn{width:98px;height:98px;right:calc(16px + env(safe-area-inset-right));
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.input-touch #aimBtn{width:66px;height:66px;right:calc(24px + env(safe-area-inset-right));
+    bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.input-touch #jumpBtn{width:60px;height:60px;right:calc(124px + env(safe-area-inset-right));
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.input-touch #reloadBtn{width:60px;height:60px;right:calc(98px + env(safe-area-inset-right));
+    bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.input-touch #joy{width:112px;height:112px}
+  #healthBox{width:150px;bottom:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #ammoBox{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #ammoNum{font-size:34px}#gunName{font-size:13px}#reloadLab{font-size:11px;min-height:14px}
+  #minimap{width:68px;height:68px}
+  #killfeed{max-width:40vw;font-size:11.5px;top:52px}
+  #scorebar .side{min-width:52px;padding:2px 8px}#scorebar .side b{font-size:21px}
+  #scorebar .mid b{font-size:17px}
+  #promoBanner{width:min(264px,58vw)}
+  #promoBanner h2{font-size:23px}
+  #endOv .sheet{width:min(560px,100%);padding:12px 16px 10px}
+  #endOv .sheet h2{font-size:32px}
+  #endOv .stats{margin:8px 0}#endOv .stats b{font-size:22px}
+  #rankResult{margin-top:8px;padding:8px 11px}
+  #rankBreakdown{font-size:12.5px}
+  .end-actions{display:flex;gap:8px}
+  .end-actions button{flex:1;margin-top:8px;min-height:48px}
+  #pauseOv .sheet{padding:14px 18px 12px}#pauseOv .sheet h2{font-size:34px}
+}
+/* portrait lobby compact v2.4 */
+@media(orientation:portrait) and (max-width:640px){
+  #sensRange{width:82px;height:30px}
+  #gyroBtn{font-size:12.5px;padding:5px 9px;min-height:34px}
+  .sec-label{margin:5px 0 3px}
+  .card{min-height:42px;padding:5px 8px}
+  .opt-row{margin-top:5px;gap:5px}
+  .upgrade-bar{margin-top:5px;gap:5px}
+  .up-btn{min-height:32px;padding:4px 4px}
+  .support-bar{margin-top:5px;gap:5px}
+  #landscapeBtn{min-height:34px}
+  .play-row{margin-top:6px}
+  #playBtn{min-height:48px;font-size:24px;padding:7px 10px}
+}
 </style>
 </head>
 <body>
@@ -533,7 +616,7 @@ body.has-pad #padHud{display:block}
       <h1>Bangla <span>War</span></h1>
       <div class="tag">তোমার শহর, তোমার যুদ্ধ — Your city, your war.</div>
     </div>
-    <div class="mode-chip"><b>SQUAD TDM · 4 vs 5</b><small>First to 12 · 3:00 · squad bots + P2P room<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
+    <div class="mode-chip"><b>SQUAD TDM · 4 vs 5 · <span class="ver-chip">v2.4.0</span></b><small>First to 12 · 3:00 · squad bots + P2P room<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
   </div>
   <div class="panel">
     <button id="rankStrip" aria-label="Ranked — rank ladder dekho">
@@ -586,6 +669,8 @@ body.has-pad #padHud{display:block}
         <button class="sel" data-time="day">🌤 Din</button><button data-time="golden">🌇 Bikel</button></div></div>
       <div class="opt"><span>Graphics</span><div class="seg" id="qualitySeg">
         <button class="sel" data-quality="auto">Auto</button><button data-quality="ultra">Ultra</button><button data-quality="high">High</button><button data-quality="low">Low</button></div></div>
+      <div class="opt"><span>🎯 Sensitivity</span><input type="range" id="sensRange" min="50" max="220" step="5" value="135" aria-label="Touch sensitivity"><b id="sensVal">135%</b></div>
+      <button class="up-btn" id="gyroBtn" aria-pressed="false">🧭 Gyro Aim: Off</button>
       <button id="fsBtn">⛶ Fullscreen</button>
       <span id="fpsLab"></span>
     </div>
@@ -612,6 +697,7 @@ body.has-pad #padHud{display:block}
 </div>
 
 <div class="overlay" id="endOv"><div class="sheet">
+  <div class="end-scroll">
   <h2 id="endTitle" class="win">Victory</h2>
   <div class="bnline" id="endBn">ঢাকা তোমার!</div>
   <div class="stats">
@@ -628,14 +714,19 @@ body.has-pad #padHud{display:block}
     <div id="rankBreakdown"></div>
   </div>
   <div id="endBoard"></div>
-  <button class="btn-red" id="againBtn">↻ Play again</button>
-  <button class="btn-ghost" id="lobbyBtn">Map / Gun change করো</button>
+  </div>
+  <div class="end-actions">
+  <button class="btn-red" id="againBtn">↻ Play again · Next</button>
+  <button class="btn-ghost" id="lobbyBtn">Quit to Lobby · Map / Gun change করো</button>
+  </div>
 </div></div>
 
 <div class="overlay" id="pauseOv"><div class="sheet">
-  <h2>Paused</h2><div class="bnline">একটু চা খেয়ে নাও ☕</div>
+  <div class="end-scroll"><h2>Paused</h2><div class="bnline">একটু চা খেয়ে নাও ☕</div></div>
+  <div class="end-actions">
   <button class="btn-red" id="resumeBtn">▶ Resume</button>
-  <button class="btn-ghost" id="quitBtn">Lobby-te ফিরো</button>
+  <button class="btn-ghost" id="quitBtn">Quit to Lobby · Lobby-te ফিরো</button>
+  </div>
 </div></div>
 
 
@@ -718,10 +809,10 @@ body.has-pad #padHud{display:block}
   <div class="btn-row"><button class="btn-red" data-close="rankOv">✔ Bujhlam · Rank Push Koro</button></div>
 </div></div>
 
-<div id="promoBanner"><div class="pb-in">
+<div id="promoBanner" role="status"><div class="pb-in">
   <div id="promoEmblem"></div>
-  <h2 id="promoTitle">Promotion!</h2>
-  <p id="promoSub"></p>
+  <div><h2 id="promoTitle">Promotion!</h2>
+  <p id="promoSub"></p></div>
 </div></div>
 
 <div class="overlay" id="controlsOv"><div class="sheet wide">
@@ -748,13 +839,15 @@ body.has-pad #padHud{display:block}
     </ul></div>
     <div class="ctrl-col"><h3>📱 Mobile Landscape</h3><ul>
       <li>Phone <b>landscape</b> (aari) kore khelo — Play chaplei fullscreen + landscape lock try hobe</li>
-      <li><b>Left joystick</b> — move, pura push = <b>sprint</b></li>
-      <li><b>Right side drag</b> — look</li>
+      <li><b>Left side jekhane thumb rakho</b> sekhan thekei joystick shuru — pura push = <b>sprint</b></li>
+      <li><b>Right side drag</b> — look · enemy-r kache halka <b>aim assist</b> snap hobe</li>
+      <li>Lobby-te <b>🎯 Sensitivity slider</b> diye look speed nijer moto set koro · chaile <b>🧭 Gyro Aim</b> on koro</li>
       <li><b>FIRE</b> guli · <b>AIM</b> aim · <b>JUMP</b> laf</li>
       <li><b>RELOAD · NADE · CROUCH</b> pashei ache</li>
       <li>Portrait-e khela para — tai rotate prompt asbe, chaile “tobuo khelo” o ache</li>
     </ul></div>
   </div>
+  <div class="f-note"><b>v2.4.0 · Mobile Fix:</b> sensitivity barano + slider, aim assist, floating joystick, boro FIRE/AIM button, gyro aim option, rank-up message ekhon choto corner card (button dhakbe na), result screen scroll + button niche fixed, frame drop hole auto smooth graphics, mobile-e bot halka easy.</div>
   <div class="btn-row"><button class="btn-red" data-close="controlsOv">✔ Bujhlam · Khelay Firo</button></div>
 </div></div>
 
@@ -3048,7 +3141,8 @@ function feed(html){
 }
 function hitmarker(kill){
   var h=$("hitmark");h.className=kill?"kill":"";h.style.opacity=1;
-  setTimeout(function(){h.style.opacity=0;},kill?240:110);
+  var touchUi=(typeof inputMode!=="undefined"&&inputMode==="touch");
+  setTimeout(function(){h.style.opacity=0;},kill?(touchUi?340:240):(touchUi?190:110));
 }
 var mm=$("minimap").getContext("2d");
 function drawMinimap(){
@@ -3431,18 +3525,20 @@ function updateBot(bot,dt){
         if(tgt.isPlayer){
           var pmoving=Math.hypot(player.vel.x,player.vel.z)>4.5?0.5:0;
           hitChance=clamp(0.52-dist*0.008-pmoving*0.22-(gun.ads?0.03:0)-(crouching?0.13:0),0.08,0.52);
+          if(typeof inputMode!=="undefined"&&inputMode==="touch")hitChance*=0.7; /* mobile-e bot halka easy */
         }else hitChance=clamp(0.42-dist*0.007,0.08,0.42);
         var willHit=Math.random()<hitChance;
         if(!willHit)aim.add(new THREE.Vector3(rand(-1.4,1.4),rand(-0.7,1.1),rand(-1.4,1.4)));
         botShootFx(from,aim,0xff8855,pos.distanceTo(player.pos));
         if(willHit&&hasLOS(from,tgt.eye)){
-          if(tgt.isPlayer)hurtPlayer(rand(4.5,8.5)*(dist>40?0.6:1),pos,bot);
+          if(tgt.isPlayer)hurtPlayer(rand(4.5,8.5)*(dist>40?0.6:1)*
+            ((typeof inputMode!=="undefined"&&inputMode==="touch")?0.82:1),pos,bot);
           else damageBot(tgt.bot,rand(6,11),false,bot);
         }
       }
     }else{
       bot.shootT-=dt;
-      if(bot.shootT<=0){bot.burstLeft=3;bot.burstT=0;bot.shootT=rand(1.5,2.7);}
+      if(bot.shootT<=0){bot.burstLeft=3;bot.burstT=0;bot.shootT=(typeof inputMode!=="undefined"&&inputMode==="touch")?rand(2.0,3.3):rand(1.5,2.7);}
     }
   }
 }
@@ -3703,7 +3799,9 @@ function setShadow(size,on){
 }
 var gfxSuffix="✨ HDR · Bloom · SSAO · PBR";
 function applyQuality(){
-  var dpr=window.devicePixelRatio||1,mobile=window.innerWidth<900;
+  var dpr=window.devicePixelRatio||1;
+  var mobile=Math.min(window.innerWidth,window.innerHeight)<560||
+    (window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
   if(selQuality==="ultra"){
     curPR=Math.min(dpr,2);setShadow(mobile?2048:4096,true);
     postOn=true;postSSAO=1;postBloom=0.62;postSamples=4;postScale=1;
@@ -3718,8 +3816,8 @@ function applyQuality(){
       curPR=0.8;setShadow(1024,true);
       postOn=false;postSSAO=0;postBloom=0;postSamples=0;postScale=1;
     }else{
-      curPR=Math.min(dpr,1.6);setShadow(mobile?1024:2048,true);
-      postOn=true;postSSAO=0.8;postBloom=0.5;postSamples=mobile?2:4;postScale=1;
+      curPR=Math.min(dpr,mobile?1.35:1.6);setShadow(mobile?1024:2048,true);
+      postOn=true;postSSAO=mobile?0.55:0.8;postBloom=0.5;postSamples=mobile?0:4;postScale=mobile?0.85:1;
     }
   }
   renderer.setPixelRatio(curPR);
@@ -3782,32 +3880,121 @@ renderer.domElement.addEventListener("pointerdown",function(e){
     dragging=true;dragId=e.pointerId;lastPX=e.clientX;lastPY=e.clientY;
     mouseFire=true;syncFire();tryShoot();
     if(!GUNS[selGun].auto){mouseFire=false;syncFire();}
+  }else if(e.clientX<window.innerWidth*0.45&&e.clientY>window.innerHeight*0.3&&joyActiveId===null){
+    startFloatingJoy(e);            /* left thumb jekhane, joystick sekhane */
   }else if(dragId===null){
     dragging=true;dragId=e.pointerId;lastPX=e.clientX;lastPY=e.clientY;
   }
 });
 window.addEventListener("pointermove",function(e){
+  if(e.pointerId===joyActiveId){moveFloatingJoy(e);return;}
   if(state!=="playing")return;
   var dx=0,dy=0;
   if(document.pointerLockElement===renderer.domElement){dx=e.movementX;dy=e.movementY;}
   else if(dragging&&e.pointerId===dragId){dx=e.clientX-lastPX;dy=e.clientY-lastPY;lastPX=e.clientX;lastPY=e.clientY;}
   else return;
-  var sens=gun.ads?0.0013:0.0023;
+  var isTouchLook=(e.pointerType==="touch"||e.pointerType==="pen");
+  var sens;
+  if(isTouchLook){
+    sens=(gun.ads?0.0023:0.0038)*touchSens;
+    var at=aimAssistTarget();
+    if(at)sens*=0.55;               /* enemy-r kache slow — overshoot kom */
+  }else sens=gun.ads?0.0013:0.0023; /* desktop mouse: ager motoi */
   player.yaw-=dx*sens;
   player.pitch=clamp(player.pitch-dy*sens,-1.35,1.35);
+  if(isTouchLook){
+    var at2=aimAssistTarget();
+    if(at2&&at2.ang>0.004){
+      player.yaw+=clamp(at2.dyaw*0.2,-0.018,0.018);
+      player.pitch=clamp(player.pitch+clamp(at2.dp*0.2,-0.012,0.012),-1.35,1.35);
+    }
+  }
   swayX=clamp(swayX-dx*0.00022,-0.045,0.045);
   swayY=clamp(swayY+dy*0.00018,-0.035,0.035);
 });
 window.addEventListener("pointerup",function(e){
+  if(e.pointerId===joyActiveId)endFloatingJoy();
   if(e.pointerType==="mouse"&&e.button===2){mouseAds=false;syncAds();}
   if(e.pointerType==="mouse"&&e.button===0){mouseFire=false;syncFire();}
   if(e.pointerId===dragId){dragging=false;dragId=null;}
 });
 window.addEventListener("pointercancel",function(e){
+  if(e.pointerId===joyActiveId)endFloatingJoy();
   if(e.pointerId===dragId){dragging=false;dragId=null;}
   if(e.pointerType==="mouse"){mouseFire=false;mouseAds=false;syncFire();syncAds();}
 });
 window.addEventListener("contextmenu",function(e){e.preventDefault();});
+/* v2.4.0 mobile: sensitivity slider + gyro + aim assist */
+var touchSens=1.35,gyroOn=false,gyroLast=null;
+(function(){
+  var r=$("sensRange");if(!r)return;
+  r.addEventListener("input",function(){
+    touchSens=parseInt(r.value,10)/100;
+    $("sensVal").textContent=r.value+"%";
+  });
+  r.addEventListener("pointerdown",function(e){e.stopPropagation();});
+})();
+function setGyroBtn(){
+  var b=$("gyroBtn");if(!b)return;
+  b.textContent=gyroOn?"🧭 Gyro Aim: On":"🧭 Gyro Aim: Off";
+  b.classList.toggle("on",gyroOn);b.setAttribute("aria-pressed",gyroOn?"true":"false");
+}
+$("gyroBtn").addEventListener("click",function(){
+  audio();sfx.click();
+  if(gyroOn){gyroOn=false;gyroLast=null;setGyroBtn();toast("🧭 Gyro aim off");return;}
+  function enable(){
+    gyroOn=true;gyroLast=null;setGyroBtn();
+    toast("🧭 Gyro aim on — phone ghuriye aim koro (touch mode-e)");
+  }
+  try{
+    if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
+      DeviceOrientationEvent.requestPermission().then(function(res){
+        if(res==="granted")enable();else toast("🧭 Gyro permission paoa jay nai — browser settings theke allow koro");
+      }).catch(function(){toast("🧭 Gyro permission paoa jay nai");});
+    }else if(typeof DeviceOrientationEvent!=="undefined")enable();
+    else toast("🧭 Ei device-e gyro nai");
+  }catch(e){toast("🧭 Gyro on kora gelo na");}
+});
+window.addEventListener("deviceorientation",function(e){
+  if(!gyroOn||state!=="playing"||typeof inputMode==="undefined"||inputMode!=="touch")return;
+  if(e.alpha===null||e.beta===null||e.gamma===null)return;
+  var cur={a:e.alpha,b:e.beta,g:e.gamma};
+  if(gyroLast){
+    function d180(x){while(x>180)x-=360;while(x<-180)x+=360;return x;}
+    var da=d180(cur.a-gyroLast.a),dg=d180(cur.g-gyroLast.g),db=d180(cur.b-gyroLast.b);
+    if(Math.abs(da)<25&&Math.abs(dg)<25&&Math.abs(db)<25){
+      var ang=(window.screen&&screen.orientation&&screen.orientation.angle)||window.orientation||0;
+      var rad=Math.PI/180,f=0.85*touchSens*(gun.ads?0.55:1);
+      player.yaw+=da*rad*f;
+      if(ang===90)player.pitch=clamp(player.pitch-dg*rad*f,-1.35,1.35);
+      else if(ang===-90||ang===270)player.pitch=clamp(player.pitch+dg*rad*f,-1.35,1.35);
+      else player.pitch=clamp(player.pitch-db*rad*f,-1.35,1.35);
+    }
+  }
+  gyroLast=cur;
+});
+/* gentle aim assist: enemy-r kache look slow + halka snap (touch only) */
+var assistCache={t:0,target:null};
+function aimAssistTarget(){
+  var now=performance.now();
+  if(now-assistCache.t<90)return assistCache.target;
+  assistCache.t=now;assistCache.target=null;
+  var best=0.17,eye=player.pos.clone().add(new THREE.Vector3(0,1.62,0));
+  bots.forEach(function(b){
+    if(!b.alive||b.team!=="foe")return;
+    var dx=b.grp.position.x-player.pos.x,dz=b.grp.position.z-player.pos.z;
+    var dist=Math.hypot(dx,dz);if(dist<3.5||dist>68)return;
+    var tyaw=Math.atan2(-dx,-dz);
+    var dyaw=tyaw-player.yaw;while(dyaw>Math.PI)dyaw-=Math.PI*2;while(dyaw<-Math.PI)dyaw+=Math.PI*2;
+    var tpitch=Math.atan2(1.45-1.62,dist);
+    var dp=tpitch-player.pitch;
+    var ang=Math.hypot(dyaw,dp);
+    if(ang<best&&hasLOS(eye,b.grp.position.clone().add(new THREE.Vector3(0,1.45,0)))){
+      best=ang;assistCache.target={dyaw:dyaw,dp:dp,ang:ang};
+    }
+  });
+  return assistCache.target;
+}
 /* touch buttons */
 function holdBtn(id,on,off){
   var el=$(id);
@@ -3828,24 +4015,43 @@ holdBtn("nadeBtn",function(){throwGrenade();});
 holdBtn("crouchBtn",function(){
   touchCrouch=!touchCrouch;$("crouchBtn").classList.toggle("on",touchCrouch);
 });
-/* joystick */
+/* joystick — floating: thumb jekhane porbe sekhan thekei shuru */
+var joyActiveId=null,joyOrigin={x:0,y:0};
+function joyKnobSet(dx,dy){
+  $("joyKnob").style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
+}
+function startFloatingJoy(e){
+  var joy=$("joy"),r=joy.getBoundingClientRect(),rad=r.width/2;
+  var cx=clamp(e.clientX,rad+4,window.innerWidth*0.55-rad);
+  var cy=clamp(e.clientY,rad+4,window.innerHeight-rad-4);
+  joyOrigin={x:cx,y:cy};joyActiveId=e.pointerId;
+  joy.style.left=(cx-rad)+"px";joy.style.top=(cy-rad)+"px";joy.style.bottom="auto";
+  joy.classList.add("floating");
+  joyVec={x:0,y:0};joyKnobSet(0,0);
+}
+function moveFloatingJoy(e){
+  var joy=$("joy"),max=joy.getBoundingClientRect().width/2-8;
+  var dx=e.clientX-joyOrigin.x,dy=e.clientY-joyOrigin.y;
+  var d=Math.hypot(dx,dy);
+  if(d>max){dx*=max/d;dy*=max/d;}
+  joyKnobSet(dx,dy);
+  var vx=dx/max,vy=dy/max;
+  if(Math.hypot(vx,vy)<0.12){vx=0;vy=0;}   /* deadzone — drift hobe na */
+  joyVec={x:vx,y:vy};
+}
+function endFloatingJoy(){
+  var joy=$("joy");
+  joyActiveId=null;joyVec={x:0,y:0};joyKnobSet(0,0);
+  joy.classList.remove("floating");
+  joy.style.left="";joy.style.top="";joy.style.bottom="";
+}
 (function(){
-  var joy=$("joy"),knob=$("joyKnob"),activeId=null;
-  function setKnob(dx,dy){knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";}
+  var joy=$("joy");
   joy.addEventListener("pointerdown",function(e){
-    e.preventDefault();activeId=e.pointerId;joy.setPointerCapture(e.pointerId);move(e);
+    e.preventDefault();e.stopPropagation();audio();
+    if(state!=="playing"||joyActiveId!==null)return;
+    startFloatingJoy(e);
   });
-  joy.addEventListener("pointermove",function(e){if(e.pointerId===activeId)move(e);});
-  function end(e){if(e.pointerId===activeId){activeId=null;joyVec={x:0,y:0};setKnob(0,0);}}
-  joy.addEventListener("pointerup",end);joy.addEventListener("pointercancel",end);
-  function move(e){
-    var r=joy.getBoundingClientRect();
-    var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-    var d=Math.hypot(dx,dy),max=r.width/2-8;
-    if(d>max){dx*=max/d;dy*=max/d;}
-    setKnob(dx,dy);
-    joyVec={x:dx/max,y:dy/max};
-  }
 })();
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){
@@ -3900,18 +4106,23 @@ function loop(now){
     }
     /* fps meter + auto quality scaling */
     fpsFrames++;fpsT+=dt;
-    if(fpsT>=2.2){
+    if(fpsT>=1.6){
       fpsShown=Math.round(fpsFrames/fpsT);fpsFrames=0;fpsT=0;
       $("fpsLab").textContent=fpsShown+" FPS · "+gfxSuffix;
-      if(selQuality==="auto"){
-        var maxPR=Math.min(window.devicePixelRatio||1,1.8);
-        if(fpsShown<40&&curPR>1){curPR=Math.max(1,curPR-0.3);renderer.setPixelRatio(curPR);
+      if(selQuality==="auto"&&state==="playing"){
+        var touchDev=(typeof inputMode!=="undefined"&&inputMode==="touch");
+        var maxPR=Math.min(window.devicePixelRatio||1,touchDev?1.35:1.8);
+        function applyPR(){renderer.setPixelRatio(curPR);
           renderer.setSize(window.innerWidth,window.innerHeight);
           if(rtScene){disposeRT(rtScene);rtScene=null;}}
-        else if(fpsShown<34&&postSSAO>0){postSSAO=0;gfxSuffix="✨ AUTO · Bloom · PBR (SSAO off — FPS)";}
-        else if(fpsShown>57&&curPR<maxPR){curPR=Math.min(maxPR,curPR+0.2);renderer.setPixelRatio(curPR);
-          renderer.setSize(window.innerWidth,window.innerHeight);
-          if(rtScene){disposeRT(rtScene);rtScene=null;}}
+        if(fpsShown<45&&curPR>1){curPR=Math.max(1,curPR-0.25);applyPR();}
+        else if(fpsShown<38&&postSSAO>0){postSSAO=0;gfxSuffix="⚡ AUTO Smooth · Bloom (SSAO off — FPS)";}
+        else if(fpsShown<32&&postOn){postOn=false;postSamples=0;setShadow(512,false);
+          gfxSuffix="⚡ AUTO Smooth · direct render (FPS)";
+          if(!window._smoothToast){window._smoothToast=true;
+            toast("⚡ Smooth mode on — FPS-er jonno graphics halka kore dilam");}}
+        else if(fpsShown<26&&curPR>0.75){curPR=0.75;applyPR();}
+        else if(fpsShown>58&&curPR<maxPR&&postOn){curPR=Math.min(maxPR,curPR+0.15);applyPR();}
       }
     }
     if(state==="lobby"||state==="ended"){
@@ -4760,7 +4971,7 @@ $("installBtn").addEventListener("click",function(){
   }
 });
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("data:application/javascript;base64,LyogQmFuZ2xhIFdhciBzZXJ2aWNlIHdvcmtlciDigJQgY2FjaGVzIHRoZSBnYW1lIHNoZWxsIGZvciBvZmZsaW5lIHBsYXkuCiAgIE5vdGU6IHNvbWUgaG9zdHMgc2VydmUgdGhpcyBmcm9tIGFzc2V0cy8sIHdoaWNoIGxpbWl0cyBpdHMgc2NvcGU7CiAgIHJlZ2lzdHJhdGlvbiBpcyBhdHRlbXB0ZWQgZnJvbSBpbmRleC5odG1sIGFuZCBmYWlscyBncmFjZWZ1bGx5LiAqLwp2YXIgQ0FDSEUgPSAiYmFuZ2xhLXdhci12MyI7CnZhciBBU1NFVFMgPSBbCiAgIi4uL2luZGV4Lmh0bWwiLAogICJ0aHJlZS5taW4uanMiLAogICJiZW5nYWwtc29sZGllci5nbGIiLAogICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgImljb24tMTkyLnBuZyIsCiAgImljb24tNTEyLnBuZyIKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IHJldHVybiBjLmFkZEFsbChBU1NFVFMpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgICAgIC5jYXRjaChmdW5jdGlvbiAoKSB7fSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMuZmlsdGVyKGZ1bmN0aW9uIChrKSB7IHJldHVybiBrICE9PSBDQUNIRTsgfSkKICAgICAgICAubWFwKGZ1bmN0aW9uIChrKSB7IHJldHVybiBjYWNoZXMuZGVsZXRlKGspOyB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGUpIHsKICBpZiAoZS5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICBlLnJlc3BvbmRXaXRoKAogICAgZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgICByZXR1cm4gcmVzOwogICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICB9KQogICk7Cn0pOwo=").catch(function(){/* scope-limited in some hosts */});
+  navigator.serviceWorker.register("data:application/javascript;base64,LyogQmFuZ2xhIFdhciBzZXJ2aWNlIHdvcmtlciDigJQgY2FjaGVzIHRoZSBnYW1lIHNoZWxsIGZvciBvZmZsaW5lIHBsYXkuCiAgIE5vdGU6IHNvbWUgaG9zdHMgc2VydmUgdGhpcyBmcm9tIGFzc2V0cy8sIHdoaWNoIGxpbWl0cyBpdHMgc2NvcGU7CiAgIHJlZ2lzdHJhdGlvbiBpcyBhdHRlbXB0ZWQgZnJvbSBpbmRleC5odG1sIGFuZCBmYWlscyBncmFjZWZ1bGx5LiAqLwp2YXIgQ0FDSEUgPSAiYmFuZ2xhLXdhci12Mi40LjAiOwp2YXIgQVNTRVRTID0gWwogICIuLi9pbmRleC5odG1sIiwKICAidGhyZWUubWluLmpzIiwKICAiYmVuZ2FsLXNvbGRpZXIuZ2xiIiwKICAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciCl07CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyByZXR1cm4gYy5hZGRBbGwoQVNTRVRTKTsgfSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICAgICAuY2F0Y2goZnVuY3Rpb24gKCkge30pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLmZpbHRlcihmdW5jdGlvbiAoaykgeyByZXR1cm4gayAhPT0gQ0FDSEU7IH0pCiAgICAgICAgLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgZS5yZXNwb25kV2l0aCgKICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pOwogICAgfSkKICApOwp9KTsK").catch(function(){/* scope-limited in some hosts */});
 }
 window.addEventListener("offline",function(){toast("📴 Offline — game cholbe, multiplayer bondho thakbe.");});
 window.addEventListener("online",function(){toast("📶 Online fire eshecho!");});
@@ -4854,7 +5065,7 @@ window.addEventListener("pointerdown",function(e){
 window.addEventListener("keydown",function(e){
   if(/^(KeyW|KeyA|KeyS|KeyD|Arrow|Space|Shift)/.test(e.code)&&inputMode!=="pad")setInputMode("desktop");
 });
-window.addEventListener("blur",function(){keys={};clearFire();clearAds();dragging=false;dragId=null;joyVec={x:0,y:0};});
+window.addEventListener("blur",function(){keys={};clearFire();clearAds();dragging=false;dragId=null;joyVec={x:0,y:0};if(typeof endFloatingJoy==="function")endFloatingJoy();dragging=false;dragId=null;});
 
 function isLandscapeNow(){return window.innerWidth>=window.innerHeight;}
 var supportCache="";
