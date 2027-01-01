@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.4.0 — Mobile Fix (2027-01-02)
+
+Found by playtesting on a real phone (Windows was smooth, mobile was hard) and fixed. No new content; desktop unchanged.
+
+- 🏅 **Rank-up card** — promotion message is now a small top-corner card; it no longer covers the Next / Exit / Quit to Lobby buttons in mobile landscape or on desktop
+- 📜 **Result & pause screens** — scrollable in mobile landscape, action buttons fixed at the bottom and always reachable
+- 🎚 **Touch sensitivity** — default raised to 135% with a sensitivity slider in the lobby
+- 🎯 **Aim assist** — gentle snap/slowdown near enemies so touch aiming is fair
+- 🔘 **Bigger FIRE/AIM buttons** — thumb-friendly size and placement
+- 🕹 **Floating joystick** — movement joystick starts where your thumb touches
+- 🧭 **Gyro aim** — optional toggle, off by default, permission-safe
+- 📱 **Compact landscape HUD** — safe margins, screen stays clear
+- 💥 **Hit feedback** — clearer hit markers and damage numbers on mobile
+- ⚡ **Auto smooth graphics** — automatic step-down when frame rate drops, less buggy feel on weaker phones
+- 🤖 **Fairer bots** — slightly easier bots on touch devices
+
+### Notes
+- Rank Points/profile still live for the session only (no account backend yet)
+- Real-phone feel still needs playtest confirmation per device
+
 ## v2.3.1 — Playtest Bugfix (2027-01-01)
 
 Found by playing the game end-to-end (lobby → match → pause → rematch) and fixed:
