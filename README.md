@@ -1,13 +1,14 @@
 # Bangla War — বাংলা ওয়ার
 
-**তোমার শহর, তোমার যুদ্ধ** — a browser FPS set in Dhaka, Bangladesh. No download: open the page and play.
+**তোমার শহর, তোমার যুদ্ধ** — a browser FPS set in Bangladesh. No download: open the page and play.
 
-🎮 **Play:** https://kobitalha.github.io/Bangla/
+🎮 **Play:** https://kobitalha.github.io/Bangla-War/
 
 ## Maps
 - **Mirpur Circle** — roundabout, red BRTC double-decker, CNG, rickshaw, metro rail, foot overbridge, Bangla signboards
 - **Hatirjheel** — bridge, lake, arch, boat, skyline
 - **Puran Dhaka** — narrow alleys, tea stalls, launch ghat, minaret
+- **Cox's Bazar** — Sugandha Beach, sea, palm trees, umbrellas, lifeguard tower, boats, hotels *(new in v2.0.0)*
 
 ## Weapons
 - 🐅 **Royal Bengal** — assault rifle, tiger-stripe skin, claw-mark kill effect
@@ -15,7 +16,13 @@
 - 🌸 **Shapla** — SMG
 
 ## Features
-- Team Deathmatch vs 5 bots, first to 12
+- 👥 **Multiplayer** — 4v5 Squad Team Deathmatch with squad bots, plus real WebRTC peer-to-peer rooms: create a room, share the code, and position/shots/chat sync with your friend — no server needed
+- 🎙 **Voice chat** — mic on/off, mute, **V** push-to-talk, mic level meter
+- 💥 **Physics** — explosive barrels with chain explosions, knockable crates, rolling beach ball, gravity and bounce
+- 🏆 **Leaderboard + login** — callsign/avatar profile, XP and levels, live standings (hold **Tab**)
+- ⚡ **WebGPU** particle FX (rain/dust) where supported, with automatic WebGL fallback
+- 🪖 **glTF soldier model** loaded into every map
+- 📱 **PWA** — manifest, icon and Install App button (Add to Home Screen)
 - Minimap, killfeed, damage numbers, hit-direction indicator
 - Ranks: Goli Rookie → Para Fighter → Zila Elite → Bengal Tiger → Legendary
 - 3-kill streak airstrike, helicopter flyby, grenade, crouch, health packs
@@ -26,9 +33,9 @@
 See [docs/CONTROLS.md](docs/CONTROLS.md). PC: WASD + mouse. Phone: joystick + drag look + FIRE/AIM/JUMP/RELOAD buttons.
 
 ## Tech
-Single-file build: HTML/CSS/JavaScript + [Three.js](https://threejs.org/) (WebGL). The whole game ships as `index.html` — no build step.
+Single-file build: HTML/CSS/JavaScript + [Three.js](https://threejs.org/) (WebGL/WebGPU), WebRTC for peer-to-peer multiplayer and voice. The whole game ships as `index.html` — no build step, hosted on GitHub Pages.
 
-## Roadmap ideas
-Multiplayer (WebSocket), physics (Rapier), WebGPU renderer, Rust/WASM core, Node backend for accounts/leaderboards.
+## Release notes
+See [CHANGELOG.md](CHANGELOG.md) — latest: **v2.0.0**.
 
 Made by [KobiTalha](https://github.com/KobiTalha).
