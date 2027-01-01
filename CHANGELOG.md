@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.2.0 — Graphics Overhaul (2027-01-01)
+
+Full HDR graphics pipeline, still a single file with no download:
+
+- ✨ **Post-processing** — two-level bloom, depth-based SSAO, sun lens flare, ACES tonemapping + colour grade, chromatic aberration, film grain and MSAA anti-aliasing
+- 🌅 **Lighting & sky** — PMREM/PBR environment lighting and a procedural shader sky (sun disc + animated fbm clouds)
+- 🌊 **Shader water** — animated water with fresnel reflection, sun glint and foam in Hatirjheel, Puran Dhaka and Cox's Bazar
+- 🏢 **Detailed world** — building facades with bump + emissive window maps, wet-road PBR reflections in rain, lamp halos, instanced grass/debris ground detail
+- 🚀 **Ultra mode** — new Ultra graphics setting alongside Auto/High/Low; Auto scales quality by FPS, and software WebGL falls back to direct rendering so the page still loads
+
+### Notes
+- Post effects (bloom/SSAO/flare) activate on a real GPU; they were verified by source/shader review, not visually in the headless audit browser
+- Profile/leaderboard remain session-only; WebGPU FX still need a supporting device with WebGL fallback
+
 ## v2.1.0 — Desktop, Controller & Mobile Landscape Controls (2027-01-01)
 
 Three-way control support, so the game plays properly on every device:
