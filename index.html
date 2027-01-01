@@ -245,6 +245,143 @@ textarea.f-input{min-height:74px;font-size:12px;word-break:break-all;resize:vert
   #voiceBtn{top:calc(118px + max(env(safe-area-inset-top),0px));width:42px;height:42px}
   .sheet.wide h2{font-size:30px}
 }
+
+/* ---------- v4: desktop + controller + mobile landscape ---------- */
+.support-bar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:stretch}
+.sup-chip{display:flex;align-items:center;gap:8px;background:rgba(8,18,15,.82);border:1px solid rgba(255,255,255,.24);
+  padding:6px 12px 6px 9px;backdrop-filter:blur(8px);font-size:13px;color:#c3d4c7;line-height:1.25}
+.sup-chip .ic{font-size:21px;line-height:1}
+.sup-chip b{display:block;font-family:"Barlow Condensed";font-size:16px;letter-spacing:.09em;color:#fff;text-transform:uppercase;line-height:1.05}
+.sup-chip .st{color:#8fb8a0;font-weight:600}
+.sup-chip.ok{border-color:rgba(46,229,157,.65)}
+.sup-chip.ok .st{color:#2ee59d}
+.sup-chip.warn{border-color:rgba(255,215,94,.75)}
+.sup-chip.warn .st{color:#ffd75e}
+#landscapeBtn{border:1px solid #ffd75e;background:rgba(28,32,14,.9);color:#ffd75e;
+  font-family:"Barlow Condensed";font-weight:800;letter-spacing:.08em;font-size:16px;padding:7px 16px;min-height:44px}
+#landscapeBtn:active{background:#ffd75e;color:#141a10}
+body.is-landscape #landscapeBtn{border-color:rgba(46,229,157,.7);color:#2ee59d}
+/* touch controls only for touch input — desktop & controller get a clean screen */
+body.input-desktop #joy,body.input-desktop .tbtn,
+body.input-pad #joy,body.input-pad .tbtn{display:none!important}
+body.input-desktop #healthBox{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.input-desktop #ammoBox{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.input-pad #healthBox{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.input-pad #ammoBox{bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#padHud{position:absolute;left:12px;top:calc(62px + max(env(safe-area-inset-top),0px));display:none;
+  background:rgba(5,12,10,.72);border:1px solid rgba(46,229,157,.6);color:#c9f5de;
+  font-family:"Barlow Condensed";font-weight:700;letter-spacing:.08em;font-size:13px;padding:4px 10px}
+body.has-pad #padHud{display:block}
+#sprintLab{position:absolute;left:34px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-family:"Barlow Condensed";font-weight:800;letter-spacing:.18em;font-size:14px;color:#ffd75e;
+  text-shadow:0 2px 8px #000;opacity:0;transition:opacity .15s}
+#sprintLab.on{opacity:1}
+/* portrait rotate gate (touch only, during play) */
+#rotateGate{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;
+  background:rgba(4,10,8,.88);backdrop-filter:blur(6px);padding:20px;text-align:center}
+#rotateGate.on{display:flex}
+#rotateGate .rg-in{max-width:340px}
+#rotateGate .rg-phone{font-size:74px;line-height:1;display:inline-block;animation:rgturn 1.6s ease-in-out infinite}
+@keyframes rgturn{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){#rotateGate .rg-phone{animation:none;transform:rotate(90deg)}}
+#rotateGate h2{margin:14px 0 4px;font-family:"Barlow Condensed";font-size:38px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.02}
+#rotateGate h2 span{color:#ffd75e}
+#rotateGate p{margin:6px 0 0;color:#c3d4c7;font-size:15px;line-height:1.55}
+#rotateGate button{width:100%;border:0;padding:14px;font-family:"Barlow Condensed";font-size:23px;font-weight:800;
+  letter-spacing:.12em;margin-top:12px;min-height:54px;text-transform:uppercase}
+#rotateGate .rg-any{background:transparent;border:1px solid rgba(255,255,255,.4);color:#e6f2e8;font-size:17px;min-height:48px}
+/* controls overlay */
+.ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:left}
+.ctrl-col{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);padding:12px 13px}
+.ctrl-col h3{margin:0 0 8px;font-family:"Barlow Condensed";font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:#ffd75e}
+.ctrl-col ul{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.45;color:#c3d4c7}
+.ctrl-col li{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ctrl-col li:last-child{border-bottom:0}
+.ctrl-col b{color:#fff}
+@media(max-width:640px){
+  .ctrl-grid{grid-template-columns:1fr;gap:7px;margin-top:10px}
+  .ctrl-col{padding:9px 11px}.ctrl-col h3{font-size:18px;margin-bottom:5px}
+  .ctrl-col ul{font-size:12.5px;line-height:1.35}.ctrl-col li{padding:2px 0}
+}
+#controlsOv .btn-row{position:sticky;bottom:0;background:rgba(8,18,15,.97);padding:8px 0 2px;margin-top:8px}
+/* ---- mobile landscape: short height, wide screen ---- */
+@media(orientation:landscape) and (max-height:560px){
+  #lobby{padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right))
+    calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(14px,env(safe-area-inset-left))}
+  #lobby .top{top:max(8px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right))}
+  .logo .bn{font-size:11px}.logo h1{font-size:30px}.logo .tag{display:none}
+  .mode-chip{padding:5px 10px}.mode-chip b{font-size:16px}.mode-chip small{font-size:11px}
+  .panel{width:100%;padding-top:44px}
+  .sec-label{margin:6px 0 3px;font-size:12px}
+  .cards{gap:7px}
+  #mapCards{grid-template-columns:repeat(4,1fr)}
+  .card{min-height:42px;padding:6px 10px}
+  .card .nm{font-size:17px}.card .nm .bn2{display:inline;font-size:.72em}
+  .card .ds,.card .stat{display:none}
+  .gun-card .nm{font-size:16px}
+  .card .tick{bottom:5px;right:7px;font-size:0}.card .tick::after{content:"✓";font-size:15px}
+  .opt-row{margin-top:7px;gap:6px}.opt{padding:3px 4px 3px 8px}.opt>span{display:none}
+  .seg button{font-size:12.5px;padding:3px 8px;min-height:29px}
+  #fsBtn{min-height:34px;font-size:13.5px;padding:4px 11px}
+  .upgrade-bar{margin-top:7px;gap:6px}.up-btn{font-size:13px;padding:5px 10px;min-height:34px}
+  #gpuChip{display:none}
+  .support-bar{margin-top:6px;gap:6px}
+  .sup-chip{padding:4px 9px 4px 7px;font-size:11.5px}.sup-chip .ic{font-size:17px}.sup-chip b{font-size:13.5px}
+  #landscapeBtn{min-height:36px;font-size:14px;padding:5px 12px}
+  .play-row{margin-top:8px}.controls-hint{display:none}
+  #playBtn{font-size:24px;min-height:44px;padding:7px 10px}
+  /* HUD landscape */
+  #scorebar .side{min-width:58px;padding:2px 10px}#scorebar .side b{font-size:23px}
+  #scorebar .mid b{font-size:19px}#scorebar .mid{padding:2px 9px}
+  #minimap{width:76px;height:76px}#minimapWrap{right:max(10px,env(safe-area-inset-right));padding:4px}
+  #minimapWrap .mlab{font-size:10px}
+  #pauseBtn{left:max(10px,env(safe-area-inset-left));width:40px;height:40px}
+  #padHud{left:max(10px,env(safe-area-inset-left));top:calc(56px + max(env(safe-area-inset-top),0px))}
+  #killfeed{top:56px;left:max(10px,env(safe-area-inset-left));font-size:12px}
+  #voiceBtn{right:max(10px,env(safe-area-inset-right));top:calc(112px + max(env(safe-area-inset-top),0px));width:40px;height:40px;font-size:16px}
+  #streakBtn{bottom:auto;top:calc(56px + max(env(safe-area-inset-top),0px));font-size:12.5px;padding:5px 13px;min-height:34px}
+  #joy{left:calc(18px + env(safe-area-inset-left));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:108px;height:108px}
+  #joyKnob{width:46px;height:46px}
+  #sprintLab{left:calc(30px + env(safe-area-inset-left));bottom:calc(130px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #healthBox{left:calc(18px + env(safe-area-inset-left));bottom:calc(134px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:158px}
+  #hpNum{font-size:27px}#rankLab{font-size:11px;white-space:nowrap}
+  #fireBtn{right:calc(20px + env(safe-area-inset-right));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:86px;height:86px;font-size:18px}
+  #jumpBtn{right:calc(118px + env(safe-area-inset-right));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #aimBtn{right:calc(28px + env(safe-area-inset-right));bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #reloadBtn{right:calc(94px + env(safe-area-inset-right));bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:11.5px}
+  #nadeBtn{left:calc(140px + env(safe-area-inset-left));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #crouchBtn{left:calc(140px + env(safe-area-inset-left));bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #ammoBox{right:calc(20px + env(safe-area-inset-right));bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #ammoNum{font-size:38px}#gunName{font-size:14px}
+  .sheet{padding:16px 20px 14px}.sheet h2{font-size:38px}
+  .stats{margin:11px 0}.sheet button{padding:10px;min-height:46px;font-size:20px}
+}
+/* portrait touch: compact HUD if player stays portrait anyway */
+@media(orientation:portrait) and (max-width:640px){
+  #minimap{width:72px;height:72px}
+  #scorebar .side{min-width:50px;padding:3px 7px}
+  #voiceBtn{top:calc(108px + max(env(safe-area-inset-top),0px))}
+  /* lobby fits one portrait screen — Play stays above the bottom bar */
+  #lobby{padding-top:max(8px,env(safe-area-inset-top))}
+  .logo .bn{font-size:11px}.logo h1{font-size:31px}.logo .tag{display:none}
+  .panel{margin-top:52px}
+  .sec-label{margin:7px 0 4px;font-size:12px}
+  .cards{gap:6px}.card{min-height:48px;padding:7px 8px}
+  .card .nm{font-size:13.5px}.gun-card .nm{font-size:12px}
+  .opt-row{margin-top:7px;gap:5px}.opt{padding:3px 4px}
+  .seg button{font-size:12px;padding:3px 7px;min-height:29px}
+  #fsBtn{min-height:33px;font-size:13px;padding:4px 10px}
+  .upgrade-bar{margin-top:7px;gap:5px}
+  .up-btn{flex:1 1 30%;font-size:12.5px;padding:5px 4px;min-height:34px}
+  #gpuChip{display:none}
+  .support-bar{gap:5px;margin-top:7px}
+  .sup-chip{flex:1 1 0;padding:5px 6px;font-size:10.5px;gap:5px;min-width:0}
+  .sup-chip .ic{font-size:15px}.sup-chip b{font-size:11.5px;letter-spacing:.02em}
+  .sup-chip .st{display:block;line-height:1.2}
+  #landscapeBtn{flex:1 1 100%;min-height:38px;font-size:15px;padding:5px 10px}
+  .play-row{margin-top:8px}
+  #playBtn{min-height:52px;font-size:26px;padding:9px 10px}
+}
 </style>
 </head>
 <body>
@@ -275,6 +412,8 @@ textarea.f-input{min-height:74px;font-size:12px;word-break:break-all;resize:vert
     <div id="reloadLab"></div>
   </div>
   <button id="voiceBtn" aria-label="Voice chat">🎙</button>
+  <div id="padHud">🎮 Controller</div>
+  <div id="sprintLab">🏃 SPRINT</div>
   <button id="streakBtn">✈ AIRSTRIKE · 0/3 STREAK</button>
   <div id="joy"><div id="joyKnob"></div></div>
   <button class="tbtn" id="fireBtn">FIRE</button>
@@ -347,11 +486,18 @@ textarea.f-input{min-height:74px;font-size:12px;word-break:break-all;resize:vert
       <button class="up-btn" id="voiceLobbyBtn">🎙 Voice Chat</button>
       <button class="up-btn" id="boardBtn">🏆 Leaderboard</button>
       <button class="up-btn" id="installBtn">⬇ Install App</button>
+      <button class="up-btn" id="controlsBtn">🕹 Controls</button>
       <span id="gpuChip">WebGPU check…</span>
+    </div>
+    <div class="support-bar" aria-label="Input support">
+      <div class="sup-chip" id="supDesktop"><span class="ic">🖥️</span><span><b>Desktop</b><span class="st" id="supDesktopSt">WASD + Mouse</span></span></div>
+      <div class="sup-chip" id="supPad"><span class="ic">🎮</span><span><b>Controller</b><span class="st" id="supPadSt">Connect kore button chapao</span></span></div>
+      <div class="sup-chip" id="supMobile"><span class="ic">📱</span><span><b>Mobile</b><span class="st" id="supMobileSt">Landscape ready</span></span></div>
+      <button id="landscapeBtn">↔ Landscape Mode</button>
     </div>
     <div class="play-row">
       <button id="playBtn">▶ &nbsp;Play · খেলো</button>
-      <div class="controls-hint"><span><b>WASD</b> move · <b>Mouse</b> look (click to lock) · <b>Click</b> fire · <b>Right-click</b> aim · <b>R</b> reload · <b>Shift</b> sprint · <b>Space</b> jump · <b>E</b> airstrike · <b>G</b> grenade · <b>C</b> crouch · <b>Tab</b> leaderboard · <b>T</b> chat · <b>V</b> push-to-talk<br>Phone-e: joystick + drag look + FIRE button. Lal barrel-e guli = bishforon! 💥</span></div>
+      <div class="controls-hint"><span>🖥️ <b>WASD</b> move · <b>Mouse</b> look (click to lock) · <b>Click</b> fire · <b>Right-click</b> aim · <b>R</b> reload · <b>Shift</b> sprint · <b>Space</b> jump · <b>E</b> airstrike · <b>G</b> grenade · <b>C</b> crouch · <b>Tab</b> board · <b>T</b> chat · <b>V</b> voice<br>🎮 Controller: <b>LS</b> move · <b>RS</b> look · <b>RT</b> fire · <b>LT</b> aim · <b>A</b> jump · <b>X</b> reload · <b>Start</b> pause<br>📱 Phone-e <b>landscape</b>-e khelo — joystick pura push = sprint. Lal barrel-e guli = bishforon! 💥</span></div>
     </div>
   </div>
 </div>
@@ -440,6 +586,48 @@ textarea.f-input{min-height:74px;font-size:12px;word-break:break-all;resize:vert
 <div id="tabBoard"><div class="sheet">
   <h2 style="font-size:34px">🏆 Standings</h2>
   <table id="boardTable2" style="width:100%;border-collapse:collapse;font-size:15px"><tbody id="tabBoardBody"></tbody></table>
+</div></div>
+
+<div class="overlay" id="controlsOv"><div class="sheet wide">
+  <h2>🕹 Controls</h2><div class="bnline">তিনভাবেই খেলা যাবে — Desktop · Controller · Mobile Landscape</div>
+  <div class="ctrl-grid">
+    <div class="ctrl-col"><h3>🖥️ Desktop</h3><ul>
+      <li><b>WASD / Arrow</b> — move</li>
+      <li><b>Mouse</b> — look (click = lock)</li>
+      <li><b>Left click</b> — fire · <b>Right click</b> — aim</li>
+      <li><b>Shift</b> sprint · <b>Space</b> jump · <b>C</b> crouch</li>
+      <li><b>R</b> reload · <b>G</b> grenade · <b>E</b> airstrike</li>
+      <li><b>Tab</b> leaderboard · <b>T</b> chat · <b>V</b> voice</li>
+      <li><b>F</b> fullscreen · <b>P / Esc</b> pause</li>
+    </ul></div>
+    <div class="ctrl-col"><h3>🎮 Controller</h3><ul>
+      <li><b>Left stick</b> — move · <b>Right stick</b> — look</li>
+      <li><b>RT</b> fire · <b>LT</b> aim</li>
+      <li><b>A</b> jump / Play · <b>B</b> crouch / back</li>
+      <li><b>X</b> reload · <b>Y</b> airstrike</li>
+      <li><b>LB</b> grenade · <b>RB / L3</b> sprint</li>
+      <li><b>Back</b> leaderboard · <b>Start</b> pause / Play</li>
+      <li>Lobby-te <b>D-pad ◀▶</b> map · <b>▲▼</b> gun</li>
+      <li>Xbox / PlayStation / generic — USB ba Bluetooth, jekono button chaplei connect</li>
+    </ul></div>
+    <div class="ctrl-col"><h3>📱 Mobile Landscape</h3><ul>
+      <li>Phone <b>landscape</b> (aari) kore khelo — Play chaplei fullscreen + landscape lock try hobe</li>
+      <li><b>Left joystick</b> — move, pura push = <b>sprint</b></li>
+      <li><b>Right side drag</b> — look</li>
+      <li><b>FIRE</b> guli · <b>AIM</b> aim · <b>JUMP</b> laf</li>
+      <li><b>RELOAD · NADE · CROUCH</b> pashei ache</li>
+      <li>Portrait-e khela para — tai rotate prompt asbe, chaile “tobuo khelo” o ache</li>
+    </ul></div>
+  </div>
+  <div class="btn-row"><button class="btn-red" data-close="controlsOv">✔ Bujhlam · Khelay Firo</button></div>
+</div></div>
+
+<div id="rotateGate"><div class="rg-in">
+  <div class="rg-phone">📱</div>
+  <h2>Phone-ta <span>landscape</span> koro</h2>
+  <p>Portrait-e khela pura para, boss 😅<br>Phone aari kore dhorlei boro screen, joystick ar FIRE button shob jayga moto paba.</p>
+  <button class="btn-red" id="rgLandscapeBtn">↔ Landscape Koro</button>
+  <button class="rg-any" id="rgAnyBtn">Tobuo portrait-ei khelbo</button>
 </div></div>
 
 <div id="chatBar"><input id="chatInput" maxlength="120" placeholder="Squad-ke message… (Enter = pathao, Esc = bondho)" autocomplete="off"><button id="chatSend">➤</button></div>
@@ -1469,6 +1657,17 @@ var match={you:0,foe:0,time:180,kills:0,deaths:0,shots:0,hits:0,streak:0,bestStr
 var gun={ammo:30,reloading:0,cool:0,ads:false,recoil:0,bob:0};
 var keys={},firing=false,joyVec={x:0,y:0},sprinting=false;
 var elapsed=0;
+/* v4 input sources: desktop mouse / touch / gamepad — ekta arekta-ke cancel kore na */
+var mouseFire=false,touchFire=false,padFire=false;
+var mouseAds=false,touchAds=false,padAds=false;
+var padVec={x:0,y:0},padCrouch=false,padSprint=false,joySprint=false;
+function syncFire(){firing=mouseFire||touchFire||padFire;}
+function clearFire(){mouseFire=touchFire=padFire=false;firing=false;}
+function syncAds(){
+  gun.ads=mouseAds||touchAds||padAds;
+  var ab=$("aimBtn");if(ab)ab.classList.toggle("on",touchAds);
+}
+function clearAds(){mouseAds=touchAds=padAds=false;syncAds();}
 
 function rankFor(k){var r=RANKS[0][1];RANKS.forEach(function(x){if(k>=x[0])r=x[1];});return r;}
 
@@ -1911,6 +2110,7 @@ function killBot(bot,headshot,source){
       else if(selGun==="shapla"){burst(pos,0xf472b6,46,5.2,0.24,0.9,3.2);burst(pos,0x2ee59d,24,3.6,0.2,0.8,3);tone(520,0.3,0.25,"sine",980);}
       else{lightningFx(pos);sfx.thunder();}
       sfx.kill();
+      if(typeof padVibrate==="function")padVibrate(110,0.65,0.35);
       var gunIcon=selGun==="bengal"?"🐅":(selGun==="shapla"?"🪷":"⚡");
       feed(gunIcon+" <b>"+profileName()+"</b> "+(headshot?"🎯 headshot":"✕")+" <b>"+bot.name+"</b>");
       match.chain=(elapsed-match.lastKillAt<4)?match.chain+1:1;
@@ -1943,6 +2143,7 @@ function killBot(bot,headshot,source){
 function hurtPlayer(dmg,fromPos,sourceBot){
   if(!player.alive||state!=="playing")return;
   player.hp-=dmg;player.lastHurt=elapsed;sfx.hurt();
+  if(typeof padVibrate==="function")padVibrate(160,0.5,0.85);
   shake=Math.min(0.55,shake+0.22);
   if(fromPos){
     var bearing=Math.atan2(fromPos.x-player.pos.x,-(fromPos.z-player.pos.z));
@@ -1956,7 +2157,7 @@ function hurtPlayer(dmg,fromPos,sourceBot){
   updateHUD();
   if(player.hp<=0){
     player.alive=false;player.respawnT=2.6;match.foe++;match.deaths++;match.streak=0;
-    firing=false;gun.ads=false;$("aimBtn").classList.remove("on");
+    clearFire();clearAds();
     $("respawn").classList.add("on");
     if(sourceBot&&typeof sourceBot==="object")sourceBot.kills++;
     feed("💀 <b>"+(sourceBot&&typeof sourceBot==="object"?sourceBot.name:(sourceBot==="remote"?esc(remoteName):pick(BOT_NAMES)))+"</b> ✕ <b>"+esc(profileName())+"</b>");
@@ -1979,6 +2180,7 @@ function tryShoot(){
   if(state!=="playing"||!player.alive||gun.cool>0||gun.reloading>0)return;
   if(gun.ammo<=0){startReload();gun.cool=0.3;return;}
   gun.cool=spec.rate;gun.ammo--;match.shots++;
+  if(typeof padVibrate==="function")padVibrate(selGun==="kalboishakhi"?140:55,0.12,selGun==="kalboishakhi"?0.55:0.22);
   if(selGun==="bengal")sfx.shoot();else if(selGun==="shapla")sfx.smg();else sfx.sniper();
   if(selGun==="kalboishakhi")shake=Math.min(0.6,shake+0.28);
   gun.recoil=Math.min(1,gun.recoil+(selGun==="bengal"?0.55:1.4));
@@ -2249,10 +2451,13 @@ function updatePlayer(dt){
     if(player.respawnT<=0)respawnPlayer();
     return;
   }
-  var f=(keys["KeyW"]||keys["ArrowUp"]?1:0)-(keys["KeyS"]||keys["ArrowDown"]?1:0)-joyVec.y;
-  var r=(keys["KeyD"]||keys["ArrowRight"]?1:0)-(keys["KeyA"]||keys["ArrowLeft"]?1:0)+joyVec.x;
-  crouching=!!(keys["KeyC"]||keys["ControlLeft"]||touchCrouch);
-  sprinting=(keys["ShiftLeft"]||keys["ShiftRight"])&&f>0&&!gun.ads&&!crouching;
+  var f=(keys["KeyW"]||keys["ArrowUp"]?1:0)-(keys["KeyS"]||keys["ArrowDown"]?1:0)-joyVec.y-padVec.y;
+  var r=(keys["KeyD"]||keys["ArrowRight"]?1:0)-(keys["KeyA"]||keys["ArrowLeft"]?1:0)+joyVec.x+padVec.x;
+  crouching=!!(keys["KeyC"]||keys["ControlLeft"]||touchCrouch||padCrouch);
+  /* joystick pura shamne push = sprint (mobile), RB/L3 = controller sprint */
+  joySprint=joyVec.y<-0.92&&Math.abs(joyVec.x)<0.45;
+  sprinting=(keys["ShiftLeft"]||keys["ShiftRight"]||padSprint||joySprint)&&f>0.25&&!gun.ads&&!crouching;
+  var sl=$("sprintLab");if(sl)sl.classList.toggle("on",sprinting&&(joySprint||padSprint));
   var speed=crouching?2.7:(gun.ads?3.1:(sprinting?8.6:5.6));
   var sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
   var wish=new THREE.Vector3((-sin)*f+cos*r,0,(-cos)*f-sin*r);
@@ -2338,10 +2543,11 @@ function startMatch(){
   feed("🎯 Match start — "+GUNS[selGun].name+" হাতে! Squad: Rahim, Karim, Sumon 🟢");
   if(typeof renderBoard==="function")renderBoard();
   updateHUD();drawMinimap();
+  if(typeof checkRotateGate==="function")checkRotateGate();
 }
 function endMatch(won){
   if(state!=="playing")return;
-  state="ended";firing=false;gun.ads=false;
+  state="ended";clearFire();clearAds();
   if(document.exitPointerLock)document.exitPointerLock();
   $("hud").classList.remove("on");$("respawn").classList.remove("on");
   $("scope").style.display="none";
@@ -2357,7 +2563,7 @@ function endMatch(won){
   if(won){sfx.kill();setTimeout(function(){sfx.roar();},350);}
 }
 function toLobby(){
-  state="lobby";firing=false;
+  state="lobby";clearFire();clearAds();
   if(document.exitPointerLock)document.exitPointerLock();
   $("hud").classList.remove("on");$("endOv").classList.remove("on");$("pauseOv").classList.remove("on");
   $("respawn").classList.remove("on");$("lobby").style.display="flex";
@@ -2380,13 +2586,13 @@ $("gunCards").addEventListener("click",function(e){
   audio();sfx.click();selGun=card.getAttribute("data-gun");
   selectCard("gunCards","data-gun",selGun);buildViewGun(selGun);
 });
-$("playBtn").addEventListener("click",startMatch);
-$("againBtn").addEventListener("click",startMatch);
+$("playBtn").addEventListener("click",playPressed);
+$("againBtn").addEventListener("click",playPressed);
 $("lobbyBtn").addEventListener("click",toLobby);
 $("quitBtn").addEventListener("click",toLobby);
-$("resumeBtn").addEventListener("click",function(){state="playing";$("pauseOv").classList.remove("on");});
+$("resumeBtn").addEventListener("click",function(){state="playing";$("pauseOv").classList.remove("on");if(typeof lockPointer==="function"&&inputMode==="desktop")lockPointer();checkRotateGate();});
 $("pauseBtn").addEventListener("click",function(){
-  if(state!=="playing")return;state="paused";firing=false;
+  if(state!=="playing")return;state="paused";clearFire();
   if(document.exitPointerLock)document.exitPointerLock();
   $("pauseOv").classList.add("on");
 });
@@ -2465,14 +2671,14 @@ renderer.domElement.addEventListener("pointerdown",function(e){
   audio();
   if(state!=="playing")return;
   if(e.pointerType==="mouse"){
-    if(e.button===2){gun.ads=true;return;}
+    if(e.button===2){mouseAds=true;syncAds();return;}
     if(e.button!==0)return;
     if(document.pointerLockElement!==renderer.domElement&&window.matchMedia("(pointer:fine)").matches){
       renderer.domElement.requestPointerLock();
     }
     dragging=true;lastPX=e.clientX;lastPY=e.clientY;
-    firing=true;tryShoot();
-    if(!GUNS[selGun].auto)firing=false;
+    mouseFire=true;syncFire();tryShoot();
+    if(!GUNS[selGun].auto){mouseFire=false;syncFire();}
   }else{
     dragging=true;lastPX=e.clientX;lastPY=e.clientY;
   }
@@ -2490,8 +2696,8 @@ window.addEventListener("pointermove",function(e){
   swayY=clamp(swayY+dy*0.00018,-0.035,0.035);
 });
 window.addEventListener("pointerup",function(e){
-  if(e.pointerType==="mouse"&&e.button===2)gun.ads=false;
-  if(e.pointerType==="mouse"&&e.button===0)firing=false;
+  if(e.pointerType==="mouse"&&e.button===2){mouseAds=false;syncAds();}
+  if(e.pointerType==="mouse"&&e.button===0){mouseFire=false;syncFire();}
   dragging=false;
 });
 window.addEventListener("contextmenu",function(e){e.preventDefault();});
@@ -2503,12 +2709,12 @@ function holdBtn(id,on,off){
     el.addEventListener(ev,function(e){e.preventDefault();if(off)off();});
   });
 }
-holdBtn("fireBtn",function(){firing=true;tryShoot();if(!GUNS[selGun].auto)firing=false;},
-  function(){firing=false;});
+holdBtn("fireBtn",function(){touchFire=true;syncFire();tryShoot();if(!GUNS[selGun].auto){touchFire=false;syncFire();}},
+  function(){touchFire=false;syncFire();});
 holdBtn("jumpBtn",function(){jump();});
 holdBtn("reloadBtn",function(){startReload();});
 holdBtn("aimBtn",function(){
-  gun.ads=!gun.ads;$("aimBtn").classList.toggle("on",gun.ads);
+  touchAds=!touchAds;syncAds();
 });
 holdBtn("nadeBtn",function(){throwGrenade();});
 holdBtn("crouchBtn",function(){
@@ -2548,6 +2754,7 @@ function loop(now){
   requestAnimationFrame(loop);
   try{
     var dt=Math.min(0.033,(now-lastT)/1000);lastT=now;elapsed+=dt;
+    if(typeof pollGamepad==="function")pollGamepad(dt);
     animProps.forEach(function(a){a.fn(elapsed,dt);});
     updateFx(dt);
     if(state!=="paused"){updatePhysics(dt);updateRemote(dt);syncPeer(dt);}
@@ -2634,7 +2841,7 @@ function closeOv(id){$(id).classList.remove("on");}
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){closeOv(b.getAttribute("data-close"));});
 });
-["profileOv","roomOv","boardOv"].forEach(function(id){
+["profileOv","roomOv","boardOv","controlsOv"].forEach(function(id){
   $(id).addEventListener("click",function(e){if(e.target===$(id))closeOv(id);});
 });
 
@@ -3411,6 +3618,269 @@ setRoomStatus("⚪ Connected na. Niche theke room banao ba join koro.");
 chatLogAdd("System","Squad chat ready! Bondhu connect hole ekhane kotha hobe. Ekla khelle squad bot-ra reply dibe 😄",false,true);
 initWebGPU();
 
+
+/* ================================================================
+   v4 SUPPORT: desktop (WASD+mouse) · controller (Gamepad API) ·
+   mobile landscape (fullscreen + orientation lock + rotate gate)
+   ================================================================ */
+var coarsePointer=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+var finePointer=window.matchMedia&&window.matchMedia("(pointer:fine)").matches;
+var isTouchDevice=coarsePointer||(navigator.maxTouchPoints||0)>0;
+var inputMode=(coarsePointer&&!finePointer)?"touch":"desktop";
+var portraitAnyway=false,landscapeGraceUntil=0;
+function setInputMode(mode){
+  if(inputMode===mode&&document.body.classList.contains("input-"+mode))return;
+  inputMode=mode;
+  document.body.classList.remove("input-desktop","input-touch","input-pad");
+  document.body.classList.add("input-"+mode);
+}
+document.body.classList.toggle("is-touch",isTouchDevice);
+setInputMode(inputMode);
+window.addEventListener("pointerdown",function(e){
+  if(e.pointerType==="touch"||e.pointerType==="pen")setInputMode("touch");
+  else if(e.pointerType==="mouse"&&inputMode!=="pad")setInputMode("desktop");
+},true);
+window.addEventListener("keydown",function(e){
+  if(/^(KeyW|KeyA|KeyS|KeyD|Arrow|Space|Shift)/.test(e.code)&&inputMode!=="pad")setInputMode("desktop");
+});
+window.addEventListener("blur",function(){keys={};clearFire();mouseAds=false;syncAds();});
+window.addEventListener("pointercancel",function(e){
+  if(e.pointerType==="mouse"){mouseFire=false;mouseAds=false;syncFire();syncAds();}
+});
+
+function isLandscapeNow(){return window.innerWidth>=window.innerHeight;}
+var supportCache="";
+function updateSupportUI(){
+  var land=isLandscapeNow();
+  document.body.classList.toggle("is-landscape",land);
+  document.body.classList.toggle("is-portrait",!land);
+  var deskSt=finePointer?"WASD + Mouse ✓":"Mouse lagao";
+  var padSt=padConnected?("✓ "+padName):"Button chapao";
+  var mobSt=!isTouchDevice?"Landscape best":(land?"Landscape ✓":"Rotate koro ⚠️");
+  var key=deskSt+"|"+padSt+"|"+mobSt+"|"+land;
+  if(key===supportCache)return;supportCache=key;
+  $("supDesktopSt").textContent=deskSt;
+  $("supPadSt").textContent=padSt;
+  $("supMobileSt").textContent=mobSt;
+  $("supDesktop").classList.toggle("ok",!!finePointer);
+  $("supPad").classList.toggle("ok",padConnected);
+  $("supMobile").classList.toggle("ok",isTouchDevice&&land);
+  $("supMobile").classList.toggle("warn",isTouchDevice&&!land);
+  $("landscapeBtn").textContent=land?"↔ Landscape ✓":"↔ Landscape Mode";
+  $("padHud").textContent="🎮 "+(padName||"Controller");
+}
+function checkRotateGate(){
+  var land=isLandscapeNow();
+  if(land)portraitAnyway=false;
+  var show=isTouchDevice&&!land&&!portraitAnyway&&
+    (state==="playing"||state==="paused")&&Date.now()>landscapeGraceUntil;
+  $("rotateGate").classList.toggle("on",show);
+  updateSupportUI();
+}
+function enterLandscape(fromBtn){
+  landscapeGraceUntil=Date.now()+2000;
+  var land=isLandscapeNow();
+  function tryLock(){
+    if(screen.orientation&&screen.orientation.lock){
+      var lp=screen.orientation.lock("landscape");
+      if(lp&&lp.catch)lp.catch(function(){
+        if(fromBtn&&!isLandscapeNow())toast("📱 Phone-ta haate landscape kore ghurao — browser lock dicche na.");
+      });
+    }else if(fromBtn&&!isLandscapeNow()){
+      toast("📱 Phone-ta haate landscape kore ghurao.");
+    }
+  }
+  try{
+    if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
+      var fp;
+      try{fp=document.documentElement.requestFullscreen({navigationUI:"hide"});}
+      catch(e){fp=document.documentElement.requestFullscreen();}
+      if(fp&&fp.then)fp.then(tryLock).catch(function(){tryLock();});
+      else tryLock();
+    }else tryLock();
+  }catch(e){tryLock();}
+  if(fromBtn&&land)toast("↔ Landscape mode on — fullscreen-e khela cholbe!");
+  setTimeout(checkRotateGate,2150);
+}
+function lockPointer(){
+  try{
+    if(finePointer&&document.pointerLockElement!==renderer.domElement){
+      var lp=renderer.domElement.requestPointerLock();
+      if(lp&&lp.catch)lp.catch(function(){});
+    }
+  }catch(e){}
+}
+function playPressed(){
+  var wasTouch=inputMode==="touch"||(isTouchDevice&&coarsePointer&&!finePointer);
+  startMatch();
+  if(wasTouch)enterLandscape(false);       /* mobile: fullscreen + landscape lock */
+  else if(inputMode==="desktop")lockPointer(); /* desktop: shathe shathe mouse lock */
+  checkRotateGate();
+}
+$("landscapeBtn").addEventListener("click",function(){audio();sfx.click();enterLandscape(true);});
+$("rgLandscapeBtn").addEventListener("click",function(){audio();sfx.click();enterLandscape(true);});
+$("rgAnyBtn").addEventListener("click",function(){
+  audio();sfx.click();portraitAnyway=true;checkRotateGate();
+  toast("📱 Thik ache, portrait-ei choluk — landscape-e aro bhalo hobe kintu!");
+});
+$("controlsBtn").addEventListener("click",function(){audio();sfx.click();openOv("controlsOv");});
+window.addEventListener("resize",checkRotateGate);
+setInterval(checkRotateGate,700); /* rAF slow holeo rotate gate asbe */
+window.addEventListener("orientationchange",function(){setTimeout(checkRotateGate,120);});
+document.addEventListener("fullscreenchange",function(){setTimeout(checkRotateGate,120);});
+
+/* ---------- controller (Gamepad API) ---------- */
+var padIndex=null,padConnected=false,padName="",padPrev=[],padBoardShown=false,lastVibAt=0;
+function shortPadName(id){
+  return String(id||"Controller").split("(")[0].trim().slice(0,30)||"Controller";
+}
+function getPad(){
+  if(!navigator.getGamepads)return null;
+  var pads=navigator.getGamepads();
+  if(padIndex!==null&&pads[padIndex]&&pads[padIndex].connected)return pads[padIndex];
+  for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected)return pads[i];
+  return null;
+}
+function padAdopt(gp,announce){
+  var first=!padConnected||padIndex!==gp.index;
+  padIndex=gp.index;padConnected=true;padName=shortPadName(gp.id);
+  document.body.classList.add("has-pad");
+  if(first){
+    supportCache="";updateSupportUI();
+    if(announce)toast("🎮 Controller connected: "+padName+" — RT fire, LT aim, Start pause!");
+    padVibrate(90,0.4,0.25);
+  }
+}
+function padDrop(announce){
+  padIndex=null;padConnected=false;padName="";padPrev=[];
+  padVec={x:0,y:0};padCrouch=false;padSprint=false;
+  padFire=false;padAds=false;syncFire();syncAds();
+  document.body.classList.remove("has-pad");
+  if(padBoardShown){$("tabBoard").classList.remove("on");padBoardShown=false;}
+  if(inputMode==="pad")setInputMode((coarsePointer&&!finePointer)?"touch":"desktop");
+  supportCache="";updateSupportUI();
+  if(announce)toast("🎮 Controller disconnect hoye geche.");
+}
+window.addEventListener("gamepadconnected",function(e){audio();padAdopt(e.gamepad,true);});
+window.addEventListener("gamepaddisconnected",function(e){
+  if(padIndex===e.gamepad.index)padDrop(true);
+});
+function padVibrate(duration,weak,strong){
+  var gp=getPad();if(!gp||!gp.vibrationActuator)return;
+  var now=performance.now();
+  if(now-lastVibAt<70&&strong<0.5)return;
+  lastVibAt=now;
+  try{
+    var p=gp.vibrationActuator.playEffect("dual-rumble",{
+      duration:duration,startDelay:0,weakMagnitude:clamp(weak,0,1),strongMagnitude:clamp(strong,0,1)});
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+function dz(v,dead){
+  dead=dead||0.16;
+  if(Math.abs(v)<dead)return 0;
+  return Math.sign(v)*Math.min(1,(Math.abs(v)-dead)/(1-dead));
+}
+function anyOverlayOpen(){
+  return ["profileOv","roomOv","boardOv","controlsOv"].some(function(id){return $(id).classList.contains("on");});
+}
+function closeAllOverlays(){
+  ["profileOv","roomOv","boardOv","controlsOv"].forEach(closeOv);
+}
+var MAP_ORDER=["mirpur","hatirjheel","puran","cox"],GUN_ORDER=["bengal","kalboishakhi","shapla"];
+function cycleMap(dir){
+  if(state!=="lobby")return;
+  var i=(MAP_ORDER.indexOf(selMap)+dir+MAP_ORDER.length)%MAP_ORDER.length;
+  selMap=MAP_ORDER[i];selectCard("mapCards","data-map",selMap);loadMap(selMap);
+  sfx.click();toast("🗺️ Map: "+MAP_NAMES[selMap]);
+}
+function cycleGun(dir){
+  if(state!=="lobby")return;
+  var i=(GUN_ORDER.indexOf(selGun)+dir+GUN_ORDER.length)%GUN_ORDER.length;
+  selGun=GUN_ORDER[i];selectCard("gunCards","data-gun",selGun);buildViewGun(selGun);
+  sfx.click();toast("🔫 Gun: "+GUNS[selGun].name);
+}
+function pollGamepad(dt){
+  checkRotateGate();
+  var gp=getPad();
+  if(!gp){if(padConnected)padDrop(false);return;}
+  if(!padConnected||padIndex!==gp.index)padAdopt(gp,true);
+  var ax=gp.axes||[],bt=gp.buttons||[];
+  function val(i){return bt[i]?bt[i].value:0;}
+  function down(i){return bt[i]?(bt[i].pressed||bt[i].value>0.45):false;}
+  function edge(i){return down(i)&&!padPrev[i];}
+  var lx=dz(ax[0]||0),ly=dz(ax[1]||0),rx=dz(ax[2]||0,0.14),ry=dz(ax[3]||0,0.14);
+  var active=Math.abs(lx)+Math.abs(ly)+Math.abs(rx)+Math.abs(ry)>0.05||
+    bt.some(function(b){return b&&b.pressed;});
+  if(active&&inputMode!=="pad")setInputMode("pad");
+  padVec={x:lx,y:ly};
+  /* right stick look (curve + ADS slow-down) */
+  if(state==="playing"&&player.alive&&(rx||ry)){
+    var lookScale=gun.ads?0.5:1;
+    var cx=Math.sign(rx)*Math.pow(Math.abs(rx),1.55);
+    var cy=Math.sign(ry)*Math.pow(Math.abs(ry),1.55);
+    player.yaw-=cx*2.9*lookScale*dt;
+    player.pitch=clamp(player.pitch-cy*2.15*lookScale*dt,-1.35,1.35);
+    swayX=clamp(swayX-cx*dt*0.05,-0.045,0.045);
+    swayY=clamp(swayY+cy*dt*0.04,-0.035,0.035);
+  }
+  /* triggers: LT aim (hold), RT fire */
+  var lt=val(6)>0.32||down(6);
+  if(lt!==padAds){padAds=lt;syncAds();}
+  var rt=val(7)>0.32||down(7);
+  if(state==="playing"){
+    if(rt&&!padPrev[7]){padFire=true;syncFire();tryShoot();
+      if(!GUNS[selGun].auto){padFire=false;syncFire();}}
+    else if(rt&&GUNS[selGun].auto&&!padFire){padFire=true;syncFire();}
+    else if(!rt&&padFire){padFire=false;syncFire();}
+  }else if(padFire){padFire=false;syncFire();}
+  padSprint=down(5)||down(10);              /* RB / L3 */
+  /* face + system buttons */
+  if(edge(0)){                              /* A */
+    audio();
+    if(anyOverlayOpen())closeAllOverlays();
+    else if(state==="lobby")startMatch();
+    else if(state==="paused")$("resumeBtn").click();
+    else if(state==="ended")startMatch();
+    else if(state==="playing")jump();
+  }
+  if(edge(1)){                              /* B */
+    if(anyOverlayOpen())closeAllOverlays();
+    else if(state==="playing"){padCrouch=!padCrouch;sfx.click();}
+    else if(state==="paused"||state==="ended")toLobby();
+  }
+  if(edge(2)){                              /* X */
+    if(state==="playing")startReload();
+    else if(state==="lobby")cycleGun(1);
+  }
+  if(edge(3)){                              /* Y */
+    if(state==="playing")airstrike();
+    else if(state==="lobby")cycleMap(1);
+  }
+  if(edge(4)&&state==="playing")throwGrenade();          /* LB */
+  if(edge(9)){                                           /* Start */
+    audio();
+    if(anyOverlayOpen())closeAllOverlays();
+    else if(state==="playing")$("pauseBtn").click();
+    else if(state==="paused")$("resumeBtn").click();
+    else if(state==="lobby"||state==="ended")startMatch();
+  }
+  if(edge(11)&&state==="playing"){padCrouch=!padCrouch;sfx.click();}  /* R3 */
+  if(edge(12)){if(state==="lobby")cycleGun(-1);else if(state==="playing")airstrike();}   /* D-up */
+  if(edge(13)){if(state==="lobby")cycleGun(1);else if(state==="playing")$("voiceBtn").click();} /* D-down */
+  if(edge(14)&&state==="lobby")cycleMap(-1);             /* D-left */
+  if(edge(15)&&state==="lobby")cycleMap(1);              /* D-right */
+  /* Back hold = leaderboard */
+  var back=down(8);
+  if(back&&state==="playing"){
+    if(!padBoardShown){renderBoard();$("tabBoard").classList.add("on");padBoardShown=true;}
+  }else if(padBoardShown){$("tabBoard").classList.remove("on");padBoardShown=false;}
+  padPrev=bt.map(function(b,i){return i===7?rt:down(i);});
+}
+updateSupportUI();
+checkRotateGate();
+/* button edges jate slow frame-e miss na hoy — look/move frame-ei thake (dt=0) */
+setInterval(function(){pollGamepad(0);},40);
 
 loadMap("mirpur");
 buildViewGun("bengal");
