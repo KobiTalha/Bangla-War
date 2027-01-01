@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.3.0 — Ranked System & 3D Model Upgrade (2027-01-01)
+
+PUBG / CODM-style ranked play plus a full 3D modelling pass:
+
+- 🏅 **Season 1 Dhaka Ranked** — Rookie (Bronze) → Veteran (Silver) → Elite (Gold) → Pro (Platinum) → Master (Diamond) → Grandmaster (Crown) → Legendary (Ace) → Conqueror
+- 🔢 **Divisions & Rank Points** — every tier has V→I divisions; lobby rank strip opens the full Ranked Ladder with protection rules
+- 📊 **RP breakdown** — end-of-match Rank Points from win/kills/headshots/MVP/streak/accuracy, promotion banner, rank protection and win-streak bonus
+- 🎖 **Rank emblems** — shown in HUD, leaderboard and profile
+- 🪖 **Soldier model** — camo uniform, articulated arms, helmet/NVG/radio/chest-rig kit
+- 🔫 **View-gun** — rails, red-dot sight, sling and camo sleeves
+- 🚌 **World models** — bus/CNG/rickshaw mirrors, grille, cage, spokes and mudguards; building parapets, shopfronts, rooftop dishes/solar/railings; branched layered trees, detailed wheels, contact shadows
+- ✨ **Graphics polish** — 512px textures, camera-tracking crisp shadows, sky haze + sun halo, aerial-perspective fog and sharpening on top of the HDR bloom/SSAO/PBR pipeline
+
+### Notes
+- Rank Points/profile live for the session only (no account backend yet)
+- Post effects still activate on a real GPU with WebGL fallback
+
 ## v2.2.0 — Graphics Overhaul (2027-01-01)
 
 Full HDR graphics pipeline, still a single file with no download:
