@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.1.0 — Desktop, Controller & Mobile Landscape Controls (2027-01-01)
+
+Three-way control support, so the game plays properly on every device:
+
+- 🖥 **Desktop** — WASD + mouse with pointer lock on Play; touch buttons hidden on desktop
+- 🎮 **Controller** — left stick move, right stick look, RT fire, LT aim, A jump/Play, B crouch, X reload, Y airstrike, LB grenade, RB/L3 sprint, Start pause, Back leaderboard, D-pad changes map/gun in the lobby, vibration on shoot/hurt/kill, connected-controller status chip
+- 📱 **Mobile landscape** — Play tries fullscreen + landscape lock; compact landscape lobby and notch-safe HUD; joystick pushed fully = sprint
+- 🔄 **Portrait rotate prompt** — playing in portrait shows a rotate-to-landscape prompt, with a "play in portrait anyway" option
+- Lobby now shows Desktop / Controller / Mobile status chips, a Landscape button, and a 🕹 Controls overlay with the full mapping for all three
+
+### Notes
+- Orientation lock depends on the browser (no lock on iOS — the rotate prompt guides you instead)
+- Verified with a simulated Xbox controller and portrait/landscape touch layouts; real-device feel may vary
+
 ## v2.0.0 — Squad, Voice & Cox's Bazar (2027-01-01)
 
 Eight improvements shipped in one release:
