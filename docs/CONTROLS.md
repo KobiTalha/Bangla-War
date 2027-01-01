@@ -11,6 +11,7 @@ Three ways to play: desktop, controller, and mobile landscape. The lobby shows a
 - **Shift** — sprint
 - **R** — reload
 - **G** — grenade
+- **E** — airstrike (when unlocked)
 - **C** — crouch
 - **V** — push-to-talk (voice chat)
 - **Tab** (hold) — live leaderboard standings
