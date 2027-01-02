@@ -9,7 +9,7 @@
 **A browser FPS set in Bangladesh. No download, no install — open the link and play.**
 
 [![Play Now](https://img.shields.io/badge/▶_PLAY_NOW-kobitalha.github.io%2FBangla--War-0a7a3d?style=for-the-badge)](https://kobitalha.github.io/Bangla-War/)
-![Version](https://img.shields.io/badge/version-v3.0.1-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v3.0.2-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-Browser%20%7C%20PC%20%7C%20Mobile%20%7C%20Controller-orange?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Three.js-WebGL%20%2F%20WebGPU-purple?style=for-the-badge)
 

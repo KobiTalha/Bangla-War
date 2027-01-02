@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.0.2 — Playtest Fix (2027-01-02)
+
+Self-playtest fixes after v3.0.1.
+
+- 🧍 **Lobby hero full character** — hero now framed full-body in the lobby
+- 🔫 **Weapon viewmodel** — shrunk and glow reduced
+- ⚽ **Spawn ball** — physics ball moved away from spawn
+- 📱 **Portrait HUD** — overlap fixed on portrait phones
+- 🏷 **Version label** — lobby shows v3.0.2
+- 💬 **Toast clear** — stale toasts cleared when returning to lobby
+
 ## v3.0.1 — Playtest Bugfix + Optimization (2027-01-02)
 
 Self-playtest found enemies stuck at base, chess-pawn-looking character models and broken/glitchy graphics — all fixed and optimized.
