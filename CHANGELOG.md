@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.0.1 — Playtest Bugfix + Optimization (2027-01-02)
+
+Self-playtest found enemies stuck at base, chess-pawn-looking character models and broken/glitchy graphics — all fixed and optimized.
+
+- 🤖 **Enemy AI unstuck** — bots now leave base, move, aim, shoot and play plant/defuse properly
+- ♟ **Chess-pawn fix** — character model scale/orientation/animation corrected; heroes and bots read as proper fighters
+- ✨ **Graphics enhanced** — glitches cleaned up, visuals polished so the game no longer looks buggy
+- ⚡ **Best optimization** — draw calls cut from ~3,376 to ~1,100 for smoother FPS on phone and PC
+- 📱 All v3.0.0 features kept: lobby, 6 characters, Ballot Box competitive, buy economy, pass/clan/shop, ranked, mobile fixes
+
+### Notes
+- Progression (RP, pass, clan, coins) is session-only — no account backend yet
+- Real-phone feel still needs playtest confirmation per device
+
 ## v3.0.0 — Live-Service Update (2027-01-02)
 
 Bangla War goes live-service: professional lobby, Blender characters, competitive plant/defuse and a full retention loop.

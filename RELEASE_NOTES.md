@@ -1,18 +1,16 @@
-# Bangla War v3.0.0 — Release Notes
+# Bangla War v3.0.1 — Release Notes
 
 **Play now:** https://kobitalha.github.io/Bangla-War/
 **Date:** 2027-01-02
 
-তোমার শহর, তোমার যুদ্ধ — v3.0.0 is the Live-Service Update. Bangla War now opens into a professional lobby with six Blender-modeled Bangladeshi characters, a competitive plant/defuse mode, a buy economy, battle pass, clan and skin shop — while keeping the maps, guns, ranked season and mobile fixes you already know.
+তোমার শহর, তোমার যুদ্ধ — v3.0.1 is the Playtest Bugfix + Optimization update. We played it ourselves, found the bugs, and fixed them: enemies no longer get stuck at base, characters no longer look like chess pawns, graphics glitches are cleaned up, and draw calls dropped from ~3,376 to ~1,100 for best optimization on phone and PC.
 
-## What's new
-1. **Professional lobby** — 3D character lobby, red/gold theme, Bangla-first UI, profile/level/coins, daily reward, missions and wheel.
-2. **6 characters** — Bengal Tiger, Rickshawala, Chacha, Apa, Netri, Don, each with passive + active ability + ultimate (Q/E/X) and outfit select. Models in `assets/characters/`.
-3. **Competitive Ballot Box** — 5v5 plant/defuse, A/B sites, first to 7.
-4. **Buy economy** — B-key menu for weapons, armor and utility with taka economy and round bonuses.
-5. **Battle Pass + missions** — free track with daily/weekly missions.
-6. **Clan, leaderboard, skin shop** — full retention UI.
-7. **Polish** — HUD editor, FOV slider, separate sensitivity, loading %, Bangla/English toggle.
+## What's fixed
+1. **Enemy AI** — bots leave base, move, aim, shoot, plant/defuse.
+2. **Character models** — scale/orientation/animation corrected.
+3. **Graphics** — enhanced and de-glitched; no more buggy look.
+4. **Optimization** — ~3,376 → ~1,100 draw calls, smoother FPS.
+5. All v3.0.0 content kept: professional lobby, 6 characters with abilities/ultimates/outfits, Competitive Ballot Box 5v5 plant/defuse, buy economy, Battle Pass, clan, leaderboard, skin shop, ranked Season 1, mobile fixes.
 
 ## Known limits
 - Progression (Rank Points, pass, clan, coins, profile) lives for the session only — no account backend yet.
