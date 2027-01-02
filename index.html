@@ -921,7 +921,7 @@ body.input-desktop #abilityBar{bottom:calc(18px + max(env(safe-area-inset-bottom
   <div id="killfeed"></div>
   <div id="scorebar">
     <div class="side you"><small>তুমি · YOU</small><b id="scoreYou">0</b></div>
-    <div class="mid"><b id="timer">3:00</b><small id="targetLab">FIRST TO 12</small><small class="ver-lab">v3.0.2</small></div>
+    <div class="mid"><b id="timer">3:00</b><small id="targetLab">FIRST TO 12</small><small class="ver-lab">v3.0.3</small></div>
     <div class="side foe"><small>শত্রু · FOE</small><b id="scoreFoe">0</b></div>
   </div>
   <div id="minimapWrap"><canvas id="minimap" width="236" height="236"></canvas><div class="mlab" id="mapLab">মিরপুর সার্কেল</div></div>
@@ -985,11 +985,11 @@ body.input-desktop #abilityBar{bottom:calc(18px + max(env(safe-area-inset-bottom
 <div id="lobby">
   <div class="top">
     <div class="logo">
-      <div class="bn">বাংলা ওয়ার · BANGLADESH <span class="ver-chip">v3.0.2</span></div>
+      <div class="bn">বাংলা ওয়ার · BANGLADESH <span class="ver-chip">v3.0.3</span></div>
       <h1>Bangla <span>War</span> <span class="ver-chip" style="font-size:.42em;vertical-align:super">v3.0.2</span></h1>
       <div class="tag">তোমার শহর, তোমার যুদ্ধ — Your city, your war.</div>
     </div>
-    <div class="mode-chip"><b id="modeChipText">🏆 Competitive · ব্যালট বক্স · <span class="ver-chip">v3.0.2</span></b><small>5v5 plant/defuse · first to 7 · B = buy menu<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
+    <div class="mode-chip"><b id="modeChipText">🏆 Competitive · ব্যালট বক্স · <span class="ver-chip">v3.0.3</span></b><small>5v5 plant/defuse · first to 7 · B = buy menu<br><span id="roomChip">Room: offline — 👥 Room theke connect koro</span></small></div>
   </div>
   <div class="panel">
         <div class="action-bar" aria-label="Lobby menu">
@@ -1258,7 +1258,7 @@ body.input-desktop #abilityBar{bottom:calc(18px + max(env(safe-area-inset-bottom
       <li>Portrait-e khela para — tai rotate prompt asbe, chaile “tobuo khelo” o ache</li>
     </ul></div>
   </div>
-  <div class="f-note"><b>v3.0.2 · Playtest Fix:</b> lobby hero full-frame, viewmodel choto + glow kom, spawn ball dure, portrait HUD overlap fix, toast lobby-te clear. <b>v2.4.1 · Result Fix:</b> result screen compact — landscape-e two column (rank + standings pasapasi), Next / Quit button sobsomoy niche fixed, scroll charai dekha jay. <b>v2.4.0 · Mobile Fix:</b> sensitivity barano + slider, aim assist, floating joystick, boro FIRE/AIM button, gyro aim option, rank-up message choto corner card, frame drop hole auto smooth graphics, mobile-e bot halka easy.</div>
+  <div class="f-note"><b>v3.0.3 · ADS Fire Fix:</b> right-button aim kore left-click guli ekhon kaj kore. <b>v3.0.2 · Playtest Fix:</b> lobby hero full-frame, viewmodel choto + glow kom, spawn ball dure, portrait HUD overlap fix, toast lobby-te clear. <b>v2.4.1 · Result Fix:</b> result screen compact — landscape-e two column (rank + standings pasapasi), Next / Quit button sobsomoy niche fixed, scroll charai dekha jay. <b>v2.4.0 · Mobile Fix:</b> sensitivity barano + slider, aim assist, floating joystick, boro FIRE/AIM button, gyro aim option, rank-up message choto corner card, frame drop hole auto smooth graphics, mobile-e bot halka easy.</div>
   <div class="btn-row"><button class="btn-red" data-close="controlsOv">✔ Bujhlam · Khelay Firo</button></div>
 </div></div>
 
@@ -9280,15 +9280,24 @@ renderer.domElement.addEventListener("pointerdown",function(e){
   audio();
   if(state!=="playing")return;
   if(e.pointerType==="mouse"){
-    if(e.button===2){mouseAds=true;syncAds();return;}
+    if(e.button===2){mouseAds=true;syncAds();
+      if(document.pointerLockElement!==renderer.domElement&&!lockDenied&&window.matchMedia("(pointer:fine)").matches){
+        try{var _lp2=renderer.domElement.requestPointerLock();
+          if(_lp2&&_lp2.catch)_lp2.catch(function(){lockDenied=true;});}catch(err){lockDenied=true;}
+      }
+      return;}
     if(e.button!==0)return;
     if(document.pointerLockElement!==renderer.domElement&&!lockDenied&&window.matchMedia("(pointer:fine)").matches){
-      /* this click only re-locks the mouse (after chat/pause/Esc) —
-         it must not also fire a shot */
+      /* re-lock the mouse (after chat/pause/Esc). Normally this click only
+         re-locks and must not fire — BUT if right-button ADS is already
+         held, the player is aiming and this left click MUST shoot
+         (v3.0.3 ADS fire fix). */
       try{var _lp=renderer.domElement.requestPointerLock();
         if(_lp&&_lp.catch)_lp.catch(function(){lockDenied=true;});}catch(err){lockDenied=true;}
-      dragging=true;dragId=e.pointerId;lastPX=e.clientX;lastPY=e.clientY;
-      return;
+      if(!mouseAds&&!(e.buttons&2)){
+        dragging=true;dragId=e.pointerId;lastPX=e.clientX;lastPY=e.clientY;
+        return;
+      }
     }
     dragging=true;dragId=e.pointerId;lastPX=e.clientX;lastPY=e.clientY;
     mouseFire=true;syncFire();tryShoot();
@@ -9300,6 +9309,10 @@ renderer.domElement.addEventListener("pointerdown",function(e){
   }
 });
 window.addEventListener("pointermove",function(e){
+  if(e.pointerType==="mouse"&&state==="playing"&&typeof e.buttons==="number"){
+    var _adsHeld=(e.buttons&2)!==0;
+    if(_adsHeld!==mouseAds){mouseAds=_adsHeld;syncAds();}
+  }
   if(e.pointerId===joyActiveId){moveFloatingJoy(e);return;}
   if(state!=="playing")return;
   var dx=0,dy=0;
@@ -10763,7 +10776,7 @@ setTimeout(function(){
    abilities, Ballot Box competitive, retention, polish.
    Session-only progression (no server / no localStorage).
    ================================================================ */
-var BW_VERSION="v3.0.2";
+var BW_VERSION="v3.0.3";
 var baseFov=72,mouseSens=1,adsSens=1,gyroSens=1,lang="bn";
 var wallet={coins:2500,diamonds:120};
 var selMode="competitive",selChar="tiger";
