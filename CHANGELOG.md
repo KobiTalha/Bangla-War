@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.0.3 — ADS Fire Fix (2027-01-03)
+
+- 🎯 **ADS fire fix** — right mouse button diye aim kore left-click guli ekhon kaj kore; aim dhore rekheo, chere dileo fire hoy
+- 🖱 **Pointer-lock fix** — ADS held thakle left click sudhu mouse re-lock kore na, shot-o fire kore; buttons bitmask diye ADS state sync
+
+
 ## v3.0.2 — Playtest Fix (2027-01-02)
 
 Self-playtest fixes after v3.0.1.
