@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.1.0 — Phase A+B: Blender Characters, Animation, Graphics & Gameplay (2027-01-03)
+
+Beat-the-rivals update: characters, animation and presentation pushed past the competition, with gameplay polish across the competitive mode.
+
+- 🎭 **Blender character refine** — proportion, face, hair, cloth-fold and outfit detail upgraded for all 6 heroes (Bengal Tiger, Rickshawala, Chacha, Apa, Netri, Don)
+- 🏃 **Character animation** — idle, walk, run, reload, ability cast, death and victory emote animations
+- ✨ **Graphics enhance** — lighting, shadows, muzzle flash, bullet tracers, hit sparks, explosions, fog/sky/water polish
+- 🎯 **Gameplay polish** — plant/defuse flow, buy menu, weapon drop/pickup, armor, utility, killcam and MVP screen
+- 🖱 **ADS fire kept** — right-button aim + left-click fire from v3.0.3 retained
+- ⚡ **Best optimization kept** — smooth FPS on phone and PC, all modes/maps/ranked/mobile fixes retained
+
+### Notes
+- Progression (RP, pass, clan, coins) is session-only — account backend is Phase D (planned: Cloudflare Workers + D1 + Durable Objects + R2)
+- Real-phone feel still needs playtest confirmation per device
+
 ## v3.0.3 — ADS Fire Fix (2027-01-03)
 
 - 🎯 **ADS fire fix** — right mouse button diye aim kore left-click guli ekhon kaj kore; aim dhore rekheo, chere dileo fire hoy
