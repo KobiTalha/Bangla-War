@@ -1,7 +1,7 @@
 /* Bangla War service worker — caches the game shell for offline play.
    Note: some hosts serve this from assets/, which limits its scope;
    registration is attempted from index.html and fails gracefully. */
-var CACHE = "bangla-war-v3.0.2";
+var CACHE = "bangla-war-v3.1.0";
 var ASSETS = [
   "../index.html",
   "three.min.js","game.js",
