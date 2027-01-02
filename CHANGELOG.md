@@ -1,5 +1,22 @@
 # Changelog
 
+## v3.0.0 — Live-Service Update (2027-01-02)
+
+Bangla War goes live-service: professional lobby, Blender characters, competitive plant/defuse and a full retention loop.
+
+- 🏛 **Professional lobby** — 3D character lobby, red/gold theme, Bangla-first UI, profile/level/coin top bar, daily reward, missions, wheel
+- 🧑‍🤝‍🧑 **6 Blender characters** — Bengal Tiger, Rickshawala, Chacha, Apa, Netri, Don (GLB models in `assets/characters/`), passive + active ability + ultimate (Q/E/X), outfit select
+- 🎯 **Competitive Ballot Box** — 5v5 plant/defuse, A/B sites, first to 7
+- 💰 **Buy economy** — B-key buy menu: pistol/SMG/rifle/sniper/shotgun/armor/flash/smoke, taka economy, win/loss bonuses, surrender vote
+- 🎟 **Battle Pass + missions** — free pass track, daily/weekly missions
+- 🛡 **Clan, leaderboard, skin shop** — clan UI, standings, weapon skin locker/shop
+- ⚙️ **Polish** — HUD editor, FOV slider, separate sensitivity, loading %, Bangla/English toggle
+- 📱 Existing maps, guns, ranked Season 1 and v2.4.1 mobile fixes kept
+
+### Notes
+- Progression (RP, pass, clan, coins) is session-only — no account backend yet
+- Characters are stylized v1 Blender models; refinement ongoing
+
 ## v2.4.1 — Result Screen Fit (2027-01-02)
 
 Real-phone playtest showed the result screen still overflowed phone landscape — the rank card and standings pushed the buttons off-screen. Root cause was percentage max-height overflow; fixed properly.

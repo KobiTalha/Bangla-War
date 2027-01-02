@@ -1,23 +1,23 @@
-# Bangla War v2.4.1 — Release Notes
+# Bangla War v3.0.0 — Release Notes
 
 **Play now:** https://kobitalha.github.io/Bangla-War/
 **Date:** 2027-01-02
 
-তোমার শহর, তোমার যুদ্ধ — v2.4.1 is the Result Screen Fit release. After the v2.4.0 mobile fix, a real-phone playtest showed the end-of-match result screen still overflowed phone landscape: the big rank card and standings list pushed Next Match / Quit to Lobby off-screen. Root cause was percentage max-height overflow. This release makes the result screen fit properly.
+তোমার শহর, তোমার যুদ্ধ — v3.0.0 is the Live-Service Update. Bangla War now opens into a professional lobby with six Blender-modeled Bangladeshi characters, a competitive plant/defuse mode, a buy economy, battle pass, clan and skin shop — while keeping the maps, guns, ranked season and mobile fixes you already know.
 
-## What's fixed
-1. **Fits phone landscape** — the whole result screen fits a phone in landscape with no scrolling.
-2. **Compact rank card** — promotion and RP breakdown inline in one tight card.
-3. **Compact stats + top-5 standings** — slim stats row and only the top 5 players listed.
-4. **Two-column landscape layout** — rank + stats on the left, standings on the right.
-5. **Fixed footer** — Next Match / Quit to Lobby always visible and reachable.
-6. **Desktop compact too** — the same tighter result screen on Windows.
+## What's new
+1. **Professional lobby** — 3D character lobby, red/gold theme, Bangla-first UI, profile/level/coins, daily reward, missions and wheel.
+2. **6 characters** — Bengal Tiger, Rickshawala, Chacha, Apa, Netri, Don, each with passive + active ability + ultimate (Q/E/X) and outfit select. Models in `assets/characters/`.
+3. **Competitive Ballot Box** — 5v5 plant/defuse, A/B sites, first to 7.
+4. **Buy economy** — B-key menu for weapons, armor and utility with taka economy and round bonuses.
+5. **Battle Pass + missions** — free track with daily/weekly missions.
+6. **Clan, leaderboard, skin shop** — full retention UI.
+7. **Polish** — HUD editor, FOV slider, separate sensitivity, loading %, Bangla/English toggle.
 
 ## Known limits
-- Rank Points and profile live for the session only (no account backend yet).
-- Post effects activate on a real GPU; headless/software WebGL falls back to direct rendering.
-- WebGPU FX need a supporting browser/device; others get the WebGL fallback.
-- PWA offline service worker cannot be served from this single-file host.
+- Progression (Rank Points, pass, clan, coins, profile) lives for the session only — no account backend yet.
+- Characters are stylized v1 Blender models; hand-refinement is ongoing.
+- Post effects activate on a real GPU; software WebGL falls back to direct rendering.
 - Orientation lock depends on the browser; iOS has no lock, so the rotate prompt guides you there.
 - Gyro needs device-motion permission where the browser asks for it.
 
